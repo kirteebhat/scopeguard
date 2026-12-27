@@ -94,16 +94,16 @@ ScopeGuard contains 5 ordered, idempotent SQL migrations in `supabase/migrations
 2. Open the **SQL Editor** from the left navigation.
 3. Open each migration file from `supabase/migrations/` in order (1 through 5).
 4. Copy and paste the contents into the SQL Editor and click **Run**.
-5. *(Optional Demo Data)*: Run `supabase/seed.sql` to populate sample projects and change requests.
+Do not load demo data into a hosted project. For demo data, use the local environment below.
 
-### Option B: Local Supabase CLI
+### Option B: Local Supabase with demo data
 ```bash
-# Initialize and start local containers (requires Docker)
-npx supabase start
-
-# Apply all migrations and seed data
-npx supabase db reset
+# Requires Docker Desktop. Starts a local stack, applies all migrations and loads demo data.
+npm run demo:start
+npm run demo:reset
+npm run demo:dev
 ```
+Details, demo accounts and safety rules: [docs/LOCAL-DEMO.md](docs/LOCAL-DEMO.md).
 
 ### Verification Checklist After Database Setup
 Execute this query in the Supabase SQL Editor to confirm table creation and RLS coverage:

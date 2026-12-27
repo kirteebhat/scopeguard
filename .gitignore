@@ -10,6 +10,7 @@
 
 # Next.js build output
 /.next/
+/.next-demo/
 /out/
 /build
 *.tsbuildinfo

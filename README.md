@@ -177,6 +177,8 @@ Apply them sequentially via the Supabase Dashboard SQL Editor or via the Supabas
 npx supabase db reset
 ```
 
+For a ready-made local environment with demo accounts and data, see [docs/LOCAL-DEMO.md](docs/LOCAL-DEMO.md).
+
 ### Step 5: Start Local Development Server
 ```bash
 npm run dev
