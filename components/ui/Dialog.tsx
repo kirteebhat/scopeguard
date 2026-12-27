@@ -25,6 +25,13 @@ export function Dialog({
   const dialogRef = useRef<HTMLDivElement>(null);
   const previousActiveElement = useRef<HTMLElement | null>(null);
 
+  // Callers pass inline onClose handlers, which change on every parent render. Reading it through a
+  // ref keeps the focus effect below tied to open/close only, so typing in the dialog keeps focus.
+  const onCloseRef = useRef(onClose);
+  useEffect(() => {
+    onCloseRef.current = onClose;
+  }, [onClose]);
+
   // Close on Escape, Trap Tab focus, Lock body scroll, and Restore Focus
   useEffect(() => {
     if (!isOpen) return;
@@ -36,7 +43,7 @@ export function Dialog({
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
         e.preventDefault();
-        onClose();
+        onCloseRef.current();
         return;
       }
 
@@ -74,9 +81,10 @@ export function Dialog({
     const originalOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
 
-    // Auto-focus first focusable element or the dialog container
+    // Auto-focus first focusable element or the dialog container, unless a field inside
+    // has already taken focus (autoFocus).
     const focusTimer = setTimeout(() => {
-      if (dialogRef.current) {
+      if (dialogRef.current && !dialogRef.current.contains(document.activeElement)) {
         const firstFocusable = dialogRef.current.querySelector<HTMLElement>(
           'button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
         );
@@ -95,7 +103,7 @@ export function Dialog({
       // Restore focus to triggering element
       previousActiveElement.current?.focus();
     };
-  }, [isOpen, onClose]);
+  }, [isOpen]);
 
   const shouldReduceMotion = useReducedMotion();
 
@@ -133,7 +141,7 @@ export function Dialog({
                 : { duration: 0.18, ease: [0.16, 1, 0.3, 1] }
             }
             className={cn(
-              "relative z-50 w-full max-w-lg max-h-[90vh] overflow-y-auto rounded-2xl bg-white p-6 text-left shadow-2xl border border-slate-200 focus:outline-none",
+              "relative z-50 w-full max-w-lg max-h-[90vh] overflow-y-auto overscroll-contain rounded-2xl bg-white p-6 text-left shadow-2xl border border-slate-200 focus:outline-none",
               className
             )}
           >
