@@ -1,14 +1,16 @@
 import React from "react";
 import Link from "next/link";
-import { ArrowRight, Clock } from "lucide-react";
+import { ArrowRight, Clock, ListChecks, Plus } from "lucide-react";
 import { Badge, type BadgeVariant } from "@/components/ui/Badge";
 import { ButtonLink } from "@/components/ui/ButtonLink";
 import { ScopeLine, ScopeLegend } from "@/components/projects/ScopeLine";
 import { formatMinorToCurrency } from "@/lib/domain/money";
 import type { DashboardProjectItem } from "@/lib/data/dashboard";
+import type { DeliverableProgress } from "@/lib/domain/overview";
 
 interface DashboardRecentProjectsProps {
   projects: DashboardProjectItem[];
+  progress?: Record<string, DeliverableProgress>;
 }
 
 const statusVariant: Record<string, BadgeVariant> = {
@@ -30,7 +32,7 @@ function formatRelativeTime(isoString: string): string {
 }
 
 /** Server component: relative times render once, so they cannot mismatch on hydration. */
-export function DashboardRecentProjects({ projects }: DashboardRecentProjectsProps) {
+export function DashboardRecentProjects({ projects, progress = {} }: DashboardRecentProjectsProps) {
   return (
     <section aria-labelledby="recent-projects-heading" className="panel overflow-hidden">
       <div className="flex flex-wrap items-start justify-between gap-3 border-b border-divider p-5 sm:px-6">
@@ -75,6 +77,28 @@ export function DashboardRecentProjects({ projects }: DashboardRecentProjectsPro
                   index={index}
                   className="mt-3.5"
                 />
+
+                <div className="mt-3 flex flex-wrap items-center justify-between gap-x-4 gap-y-2 text-xs text-ink-2">
+                  <ProjectCompletion progress={progress[p.id]} />
+                  {/* Sits above the stretched row link. */}
+                  <span className="relative z-10 flex items-center gap-1">
+                    <Link
+                      href={`/projects/${p.id}/changes`}
+                      className="rounded-md px-2 py-1.5 font-semibold text-brand-ink hover:bg-brand-soft"
+                      aria-label={`Change requests for ${p.name}`}
+                    >
+                      Changes
+                    </Link>
+                    <Link
+                      href={`/changes/new?projectId=${p.id}`}
+                      className="inline-flex items-center gap-1 rounded-md px-2 py-1.5 font-semibold text-brand-ink hover:bg-brand-soft"
+                      aria-label={`New change request for ${p.name}`}
+                    >
+                      <Plus aria-hidden="true" className="h-3.5 w-3.5" />
+                      New change
+                    </Link>
+                  </span>
+                </div>
 
                 <dl className="mt-3 flex flex-wrap items-baseline gap-x-6 gap-y-1.5 text-sm">
                   <div className="flex items-baseline gap-2">
@@ -122,5 +146,23 @@ export function DashboardRecentProjects({ projects }: DashboardRecentProjectsPro
         </>
       )}
     </section>
+  );
+}
+
+function ProjectCompletion({ progress }: { progress?: DeliverableProgress }) {
+  if (!progress || progress.percent === null) {
+    return <span className="text-ink-3">No deliverables yet</span>;
+  }
+  const total = progress.open + progress.completed;
+  return (
+    <span className="flex items-center gap-2">
+      <ListChecks aria-hidden="true" className="h-3.5 w-3.5 text-ink-3" />
+      <span aria-hidden="true" className="h-1.5 w-24 overflow-hidden rounded-full bg-surface-2">
+        <span className="block h-full rounded-full bg-chart-approved" style={{ width: `${progress.percent}%` }} />
+      </span>
+      <span className="tabular-nums">
+        {progress.completed} of {total} deliverables done
+      </span>
+    </span>
   );
 }

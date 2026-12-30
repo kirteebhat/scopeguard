@@ -3,67 +3,74 @@
 @tailwind utilities;
 
 /*
- * Design tokens. Two independently tuned themes: "Porcelain Studio" (light) and
- * "Midnight Atelier" (dark). Values are RGB channels so Tailwind opacity modifiers work.
- * Components use the semantic names only, never raw colours.
+ * Design tokens, neutral first. The palette is derived from the reference colours:
+ * #F0F0F0 and #111111 carry the layout, blue-grey (#B7C9D6) is the accent family,
+ * sand (#DBCDAE, #C6BA98) marks work that is waiting, olive (#51574E) is secondary
+ * text and #BD494E is reserved for problems. Each theme is tuned on its own.
+ * Values are RGB channels so Tailwind opacity modifiers work.
  */
 @layer base {
   :root {
     color-scheme: light;
 
-    --canvas: 244 245 247;
+    --canvas: 240 240 240;
     --surface: 255 255 255;
-    --surface-2: 234 237 242;
+    --surface-2: 234 234 232;
     --elevated: 255 255 255;
     --sidebar: 255 255 255;
 
-    --ink: 21 28 43;
-    --ink-2: 82 93 112;
-    --ink-3: 97 106 125;
-    --faint: 146 155 173; /* decorative only: below text contrast */
+    --ink: 17 17 17;
+    --ink-2: 81 87 78;
+    --ink-3: 102 103 100;
+    --faint: 141 141 140; /* decorative only: below text contrast */
 
-    --line: 224 228 235;
-    --line-strong: 176 184 198;
-    --divider: 234 237 242;
+    --line: 227 227 225;
+    --line-strong: 141 141 140; /* input and control edges: 3:1 on white */
+    --divider: 236 236 234;
 
-    --brand: 53 95 232;
-    --brand-hover: 39 75 204;
-    --brand-soft: 232 237 255;
-    --brand-ink: 39 75 204;
+    --brand: 53 88 111;
+    --brand-hover: 40 70 90;
+    --brand-soft: 226 235 241;
+    --brand-ink: 42 72 92;
     --on-brand: 255 255 255;
 
-    --accent: 12 148 136;
-    --accent-soft: 222 244 241;
-    --accent-ink: 9 111 102;
+    --accent: 63 114 100;
+    --accent-soft: 227 238 234;
+    --accent-ink: 48 89 78;
 
-    --success: 22 132 91;
-    --success-soft: 228 244 236;
-    --success-ink: 16 102 70;
+    --success: 54 118 80;
+    --success-soft: 228 240 231;
+    --success-ink: 41 93 62;
 
-    --warning: 183 121 31;
-    --warning-soft: 251 241 220;
-    --warning-ink: 133 84 12;
+    --warning: 150 118 40;
+    --warning-soft: 244 238 222;
+    --warning-ink: 105 82 28;
 
-    --danger: 214 75 88;
-    --danger-solid: 190 56 70;
-    --danger-soft: 252 234 236;
-    --danger-ink: 165 44 58;
+    --danger: 189 73 78;
+    --danger-solid: 173 61 67;
+    --danger-soft: 247 230 230;
+    --danger-ink: 147 49 55;
     --on-danger: 255 255 255;
 
-    --chart-baseline: 53 95 232;
-    --chart-approved: 12 148 136;
-    --chart-pending: 183 121 31;
+    --sky: 183 201 214;
+    --sand: 219 205 174;
 
-    --deep: 21 28 43;
-    --on-deep: 244 246 252;
-    --on-deep-2: 176 186 204;
+    --chart-baseline: 53 88 111;
+    --chart-approved: 31 154 138;
+    --chart-pending: 150 118 40;
+    --chart-raised: 47 111 175;
+    --chart-declined: 196 72 78;
 
-    --overlay: 21 28 43;
-    --overlay-alpha: 0.42;
-    --shadow-color: 21 28 43;
-    --shadow-card: 0 1px 2px rgb(var(--shadow-color) / 0.05), 0 1px 1px rgb(var(--shadow-color) / 0.03);
-    --shadow-lift: 0 10px 24px -12px rgb(var(--shadow-color) / 0.18), 0 2px 6px -2px rgb(var(--shadow-color) / 0.06);
-    --shadow-pop: 0 24px 56px -20px rgb(var(--shadow-color) / 0.32), 0 6px 16px -8px rgb(var(--shadow-color) / 0.14);
+    --deep: 17 17 17;
+    --on-deep: 240 240 240;
+    --on-deep-2: 183 201 214;
+
+    --overlay: 17 17 17;
+    --overlay-alpha: 0.4;
+    --shadow-color: 17 17 17;
+    --shadow-card: 0 1px 2px rgb(var(--shadow-color) / 0.04);
+    --shadow-lift: 0 10px 24px -14px rgb(var(--shadow-color) / 0.2), 0 2px 6px -2px rgb(var(--shadow-color) / 0.06);
+    --shadow-pop: 0 24px 56px -20px rgb(var(--shadow-color) / 0.3), 0 6px 16px -8px rgb(var(--shadow-color) / 0.14);
 
     --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   }
@@ -71,59 +78,64 @@
   :root[data-theme="dark"] {
     color-scheme: dark;
 
-    --canvas: 10 14 23;
-    --surface: 17 24 39;
-    --surface-2: 23 33 49;
-    --elevated: 28 40 58;
-    --sidebar: 13 19 31;
+    --canvas: 17 17 17;
+    --surface: 27 27 26;
+    --surface-2: 37 37 35;
+    --elevated: 43 43 41;
+    --sidebar: 22 22 21;
 
-    --ink: 244 246 252;
-    --ink-2: 163 174 193;
-    --ink-3: 133 145 167;
-    --faint: 115 128 150;
+    --ink: 240 240 240;
+    --ink-2: 186 188 182;
+    --ink-3: 150 152 146;
+    --faint: 111 112 108;
 
-    --line: 40 52 72;
-    --line-strong: 68 84 112;
-    --divider: 32 43 59;
+    --line: 49 49 47;
+    --line-strong: 108 109 105;
+    --divider: 40 40 38;
 
-    --brand: 117 149 255;
-    --brand-hover: 145 169 255;
-    --brand-soft: 32 47 84;
-    --brand-ink: 160 182 255;
-    --on-brand: 10 14 23;
+    --brand: 183 201 214;
+    --brand-hover: 206 219 229;
+    --brand-soft: 38 49 58;
+    --brand-ink: 201 216 228;
+    --on-brand: 17 17 17;
 
-    --accent: 56 189 176;
-    --accent-soft: 17 55 58;
-    --accent-ink: 104 214 202;
+    --accent: 143 181 167;
+    --accent-soft: 30 46 41;
+    --accent-ink: 168 204 190;
 
-    --success: 69 201 154;
-    --success-soft: 18 52 46;
-    --success-ink: 110 219 177;
+    --success: 127 191 146;
+    --success-soft: 29 47 35;
+    --success-ink: 156 211 172;
 
-    --warning: 232 182 94;
-    --warning-soft: 58 45 24;
-    --warning-ink: 240 198 122;
+    --warning: 219 205 174;
+    --warning-soft: 52 46 31;
+    --warning-ink: 229 217 188;
 
-    --danger: 240 120 131;
-    --danger-solid: 240 120 131;
-    --danger-soft: 62 31 42;
-    --danger-ink: 248 162 170;
-    --on-danger: 10 14 23;
+    --danger: 229 135 139;
+    --danger-solid: 229 135 139;
+    --danger-soft: 59 33 34;
+    --danger-ink: 241 164 167;
+    --on-danger: 17 17 17;
 
-    --chart-baseline: 91 124 240;
-    --chart-approved: 36 163 147;
-    --chart-pending: 192 138 46;
+    --sky: 183 201 214;
+    --sand: 198 186 152;
 
-    --deep: 28 40 58;
-    --on-deep: 244 246 252;
-    --on-deep-2: 176 186 204;
+    --chart-baseline: 112 140 160;
+    --chart-approved: 31 163 142;
+    --chart-pending: 198 186 152;
+    --chart-raised: 74 132 204;
+    --chart-declined: 212 88 94;
 
-    --overlay: 3 6 12;
-    --overlay-alpha: 0.72;
+    --deep: 37 37 35;
+    --on-deep: 240 240 240;
+    --on-deep-2: 183 201 214;
+
+    --overlay: 0 0 0;
+    --overlay-alpha: 0.7;
     --shadow-color: 0 0 0;
     --shadow-card: 0 1px 2px rgb(var(--shadow-color) / 0.4);
     --shadow-lift: 0 14px 30px -14px rgb(var(--shadow-color) / 0.7);
-    --shadow-pop: 0 30px 64px -20px rgb(var(--shadow-color) / 0.82), 0 0 0 1px rgb(255 255 255 / 0.03);
+    --shadow-pop: 0 30px 64px -20px rgb(var(--shadow-color) / 0.82), 0 0 0 1px rgb(255 255 255 / 0.04);
   }
 
   html {
@@ -180,7 +192,7 @@
   /* Card surface shared by Card and by hand-built panels. */
   .panel {
     border: 1px solid rgb(var(--line));
-    border-radius: 18px;
+    border-radius: 16px;
     background-color: rgb(var(--surface));
     box-shadow: var(--shadow-card);
   }
@@ -239,6 +251,17 @@
     transform-origin: left center;
   }
 
+  .grow-y {
+    animation: grow-y 600ms var(--ease-out) backwards;
+    animation-delay: calc(var(--i, 0) * 60ms + 120ms);
+    transform-origin: center bottom;
+  }
+
+  /* The entrance sequence plays on the first view only (see IntroOnce). */
+  [data-intro-seen] .intro {
+    animation: none;
+  }
+
   /* Stroke that draws itself once; the element needs pathLength="1". */
   .draw-stroke {
     stroke-dasharray: 1;
@@ -276,6 +299,12 @@
 @keyframes grow-x {
   from {
     transform: scaleX(0);
+  }
+}
+
+@keyframes grow-y {
+  from {
+    transform: scaleY(0);
   }
 }
 

@@ -9,7 +9,13 @@ import {
   DashboardEmptyWorkspace,
 } from "@/components/dashboard";
 import { ActivityFeed } from "@/components/activity/ActivityFeed";
+import { AttentionPanel } from "@/components/dashboard/AttentionPanel";
+import { ChangeActivityChart } from "@/components/dashboard/ChangeActivityChart";
+import { DeliverableProgressPanel, ProjectStatusPanel } from "@/components/dashboard/ProjectHealth";
+import { IntroOnce } from "@/components/motion/IntroOnce";
 import { getDashboardData } from "@/lib/data/dashboard";
+import { getDashboardOverview } from "@/lib/data/overview";
+import { getAuthenticatedContext } from "@/lib/data/auth-context";
 import { Plus, FileEdit } from "lucide-react";
 
 export const metadata: Metadata = {
@@ -18,13 +24,29 @@ export const metadata: Metadata = {
 };
 
 export default async function DashboardPage() {
-  const data = await getDashboardData();
+  const [data, overview, { workspace }] = await Promise.all([
+    getDashboardData(),
+    getDashboardOverview(),
+    getAuthenticatedContext(),
+  ]);
+
+  const asOf = new Date(overview.asOf).toLocaleDateString("en-GB", {
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+    timeZone: "UTC",
+  });
+  const longestWaitingDays = overview.attention.reduce<number | null>(
+    (longest, item) => (item.kind === "approval" ? Math.max(longest ?? 0, item.days) : longest),
+    null
+  );
 
   return (
-    <div className="space-y-7">
+    <div className="space-y-6">
+      <IntroOnce />
       <PageHeader
         title="Dashboard"
-        description="Monitor active projects, draft change requests, and client approval statuses."
+        description={`${overview.firstName ? `Welcome back, ${overview.firstName}. ` : ""}${workspace.name}, as of ${asOf}.`}
         actions={
           <div className="flex flex-wrap items-center gap-2.5">
             {data.hasProjects && (
@@ -57,23 +79,49 @@ export default async function DashboardPage() {
           )}
         </div>
       ) : (
-        /* Active Workspace Dashboard with Real Metrics */
-        <div className="space-y-5">
-          {/* Key Metrics */}
-          <DashboardMetricsGrid metrics={data.metrics} />
+        <div className="space-y-4">
+          <DashboardMetricsGrid
+            metrics={data.metrics}
+            deliverables={overview.deliverables}
+            thisMonth={overview.months[overview.months.length - 1]}
+            longestWaitingDays={longestWaitingDays}
+          />
 
-          {/* 2-Column Responsive Layout: Projects & Audit Stream */}
-          <div className="grid grid-cols-1 items-start gap-5 xl:grid-cols-3">
-            <div className="min-w-0 xl:col-span-2">
-              <DashboardRecentProjects projects={data.recentProjects} />
+          <div className="grid grid-cols-1 gap-4 xl:grid-cols-3">
+            <div className="enter intro min-w-0 xl:col-span-2" style={{ "--i": 4 } as React.CSSProperties}>
+              <ChangeActivityChart months={overview.months} />
             </div>
+            <div className="enter intro min-w-0" style={{ "--i": 5 } as React.CSSProperties}>
+              <AttentionPanel items={overview.attention} />
+            </div>
+          </div>
 
-            <div className="min-w-0 space-y-5 xl:col-span-1">
+          <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
+            <div className="min-w-0">
+              <ProjectStatusPanel counts={overview.projectStatus} />
+            </div>
+            <div className="min-w-0">
+              <DeliverableProgressPanel progress={overview.deliverables} />
+            </div>
+            <div className="min-w-0 md:col-span-2 xl:col-span-1">
               <ApprovedCharges metrics={data.metrics} />
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 items-start gap-4 xl:grid-cols-3">
+            <div className="min-w-0 xl:col-span-2">
+              <DashboardRecentProjects
+                projects={data.recentProjects}
+                progress={overview.deliverablesByProject}
+              />
+            </div>
+            <div className="min-w-0">
               <ActivityFeed
-                activities={data.recentActivity}
+                activities={data.recentActivity.slice(0, 6)}
                 title="Recent Activity"
                 emptyMessage="No recent activity in this workspace."
+                viewAllHref="/activity"
+                linkResources
               />
             </div>
           </div>

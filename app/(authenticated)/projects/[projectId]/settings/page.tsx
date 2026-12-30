@@ -5,6 +5,7 @@ import { getProjectById } from "@/lib/data/projects";
 import { getProjectDeliverables } from "@/lib/data/deliverables";
 import { getWorkspaceContextOrRedirect } from "@/lib/data/auth-context";
 import { PageHeader } from "@/components/ui/PageHeader";
+import { ProjectTabs } from "@/components/projects/ProjectTabs";
 import { ProjectSettingsForm } from "./ProjectSettingsForm";
 import { DeliverablesManager } from "./DeliverablesManager";
 import { endSentence } from "@/lib/utils";
@@ -52,6 +53,8 @@ export default async function ProjectSettingsPage({ params }: ProjectSettingsPag
         backHref={`/projects/${project.id}`}
         backLabel="Back to Project"
       />
+
+      <ProjectTabs projectId={project.id} />
 
       {/* Main Settings Form */}
       <ProjectSettingsForm project={project} userRole={context.role} />

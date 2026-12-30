@@ -1,107 +1,130 @@
 import React from "react";
 import Link from "next/link";
-import { ArrowUpRight, CheckCircle2, Clock, FolderKanban, XCircle } from "lucide-react";
+import { CheckCircle2, Clock, FolderKanban, ListChecks, XCircle } from "lucide-react";
+import { CountUp } from "@/components/motion/CountUp";
 import { cn } from "@/lib/utils";
 import type { DashboardMetrics } from "@/lib/data/dashboard";
+import type { DeliverableProgress, MonthBucket } from "@/lib/domain/overview";
 
 interface DashboardMetricsGridProps {
   metrics: DashboardMetrics;
+  deliverables: DeliverableProgress;
+  thisMonth: MonthBucket;
+  /** Days the oldest pending proposal has been with a client; null when none is pending. */
+  longestWaitingDays: number | null;
 }
 
-export function DashboardMetricsGrid({ metrics }: DashboardMetricsGridProps) {
+const days = (count: number) => `${count} ${count === 1 ? "day" : "days"}`;
+
+export function DashboardMetricsGrid({
+  metrics,
+  deliverables,
+  thisMonth,
+  longestWaitingDays,
+}: DashboardMetricsGridProps) {
   const figures = [
     {
       label: "Active Projects",
       value: metrics.activeProjectsCount,
-      detail: `${metrics.totalProjectsCount} total ${metrics.totalProjectsCount === 1 ? "project" : "projects"} in workspace`,
+      detail: `of ${metrics.totalProjectsCount} ${metrics.totalProjectsCount === 1 ? "project" : "projects"} in total`,
       icon: FolderKanban,
-      tone: "text-brand",
+      chip: "bg-brand-soft text-brand-ink",
       href: "/projects",
     },
     {
       label: "Pending Approvals",
       value: metrics.pendingApprovalsCount,
-      detail: "Awaiting client approval decision",
+      detail:
+        longestWaitingDays === null
+          ? "Nothing waiting on a client"
+          : longestWaitingDays === 0
+            ? "Sent today"
+            : `Oldest sent ${days(longestWaitingDays)} ago`,
       icon: Clock,
-      tone: "text-warning",
-      href: undefined,
+      chip: "bg-sand/50 text-warning-ink",
+      href: "/change-requests?status=pending_approval",
+    },
+    {
+      label: "Open Deliverables",
+      value: deliverables.open,
+      detail:
+        deliverables.percent === null
+          ? "No deliverables yet"
+          : `${deliverables.percent}% of deliverables complete`,
+      icon: ListChecks,
+      chip: "bg-accent-soft text-accent-ink",
+      href: "/deliverables",
     },
     {
       label: "Approved Changes",
       value: metrics.approvedChangesCount,
-      detail: "Client-accepted scope expansions",
+      detail: `${thisMonth.approved} approved this month`,
       icon: CheckCircle2,
-      tone: "text-success",
-      href: undefined,
+      chip: "bg-success-soft text-success-ink",
+      href: "/change-requests?status=approved",
     },
     {
       label: "Rejected Changes",
       value: metrics.rejectedChangesCount,
-      detail: "Declined client scope proposals",
+      detail: `${thisMonth.declined} declined this month`,
       icon: XCircle,
-      tone: "text-danger",
-      href: undefined,
+      chip: "bg-danger-soft text-danger-ink",
+      href: "/change-requests?status=rejected",
     },
   ];
 
   return (
-    // One band of figures rather than four separate cards.
-    <div className="panel enter grid grid-cols-2 overflow-hidden lg:grid-cols-4">
-        {figures.map((figure, index) => {
-          const Icon = figure.icon;
-          const body = (
-            <>
-              <span className="flex items-center gap-2 text-sm font-medium text-ink-2">
-                <Icon className={cn("h-4 w-4 shrink-0", figure.tone)} aria-hidden="true" />
-                {figure.label}
-                {figure.href && (
-                  <ArrowUpRight
-                    aria-hidden="true"
-                    className="ml-auto h-4 w-4 text-ink-3 transition-transform duration-200 ease-out group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-brand"
-                  />
-                )}
-              </span>
-              <span className="mt-2 block font-display text-4xl font-extrabold leading-none tracking-[-0.03em] text-ink tabular-nums sm:text-5xl">
-                {figure.value}
-              </span>
-              <span className="mt-2 block text-xs text-ink-2">{figure.detail}</span>
-            </>
-          );
-          // 2x2 on small screens, one row from lg.
-          const cellClass = cn(
-            "block p-5 sm:p-6",
-            index % 2 === 1 && "border-l border-divider",
-            index > 1 && "border-t border-divider lg:border-t-0",
-            index > 0 && "lg:border-l"
-          );
-          return figure.href ? (
+    <ul className="grid grid-cols-2 gap-3 md:grid-cols-6 xl:grid-cols-5 xl:gap-4">
+      {figures.map((figure, index) => {
+        const Icon = figure.icon;
+        return (
+          <li
+            key={figure.label}
+            className={cn(
+              "enter intro xl:col-span-1",
+              index < 3 ? "md:col-span-2" : "md:col-span-3",
+              index === figures.length - 1 && "col-span-2"
+            )}
+            style={{ "--i": index } as React.CSSProperties}
+          >
             <Link
-              key={figure.label}
               href={figure.href}
-              className={cn(cellClass, "group transition-colors hover:bg-surface-2/50 focus-visible:-outline-offset-2")}
+              className="panel group flex h-full flex-col p-4 transition-[transform,box-shadow,border-color] duration-200 ease-out hover:-translate-y-0.5 hover:border-line-strong hover:shadow-lift sm:p-5"
             >
-              {body}
+              <span className="flex items-start justify-between gap-2">
+                <span className="min-h-10 text-sm font-medium text-ink-2">{figure.label}</span>
+                <span
+                  aria-hidden="true"
+                  className={cn(
+                    "-mt-1 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg transition-transform duration-200 ease-out group-hover:scale-110",
+                    figure.chip
+                  )}
+                >
+                  <Icon className="h-4 w-4" aria-hidden="true" />
+                </span>
+              </span>
+              <CountUp
+                value={figure.value}
+                className="mt-2 block font-display text-4xl font-extrabold leading-none tracking-[-0.03em] text-ink tabular-nums"
+              />
+              <span className="mt-2 block text-xs text-ink-2">{figure.detail}</span>
             </Link>
-          ) : (
-            <div key={figure.label} className={cellClass}>
-              {body}
-            </div>
-          );
-        })}
-      </div>
+          </li>
+        );
+      })}
+    </ul>
   );
 }
 
 /** Approved additional charges, one line per currency. Currencies are never summed. */
-export function ApprovedCharges({ metrics }: DashboardMetricsGridProps) {
+export function ApprovedCharges({ metrics }: { metrics: DashboardMetrics }) {
   const charges = metrics.approvedChargesByCurrency;
   const hasMultipleCurrencies = charges.length > 1;
 
   return (
     <section
       aria-labelledby="approved-charges-heading"
-      className="enter rounded-2xl bg-deep p-5 text-on-deep shadow-lift sm:p-6"
-      style={{ "--i": 1 } as React.CSSProperties}
+      className="flex h-full flex-col rounded-2xl bg-deep p-5 text-on-deep shadow-lift sm:p-6"
     >
       <h2 id="approved-charges-heading" className="text-base font-bold tracking-tight">
         Approved Additional Scope Charges
@@ -109,10 +132,9 @@ export function ApprovedCharges({ metrics }: DashboardMetricsGridProps) {
       <p className="mt-1 text-xs text-on-deep-2">From accepted change requests only.</p>
 
       {charges.length === 0 ? (
-        <div className="pt-5">
-          <p className="font-display text-4xl font-extrabold tracking-[-0.03em]">$0.00</p>
-          <p className="mt-1 text-xs text-on-deep-2">0 approved scope expansions recorded</p>
-        </div>
+        <p className="mt-auto pt-6 text-sm text-on-deep-2">
+          No change request has been approved yet.
+        </p>
       ) : (
         <ul className="pt-4">
           {charges.map((item) => (
@@ -141,7 +163,7 @@ export function ApprovedCharges({ metrics }: DashboardMetricsGridProps) {
       )}
 
       {hasMultipleCurrencies && (
-        <p className="mt-4 text-xs text-on-deep-2">
+        <p className="mt-auto pt-4 text-xs text-on-deep-2">
           Currencies are listed separately and never added together.
         </p>
       )}

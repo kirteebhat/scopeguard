@@ -1,4 +1,5 @@
 import React from "react";
+import Link from "next/link";
 import {
   FileText,
   CheckCircle2,
@@ -10,6 +11,7 @@ import {
   Edit3,
   Globe,
   Clock,
+  ListChecks,
 } from "lucide-react";
 import { formatMinorToCurrency } from "@/lib/domain/money";
 import type { ActivityLogItem } from "@/lib/data/activity";
@@ -18,12 +20,18 @@ interface ActivityFeedProps {
   activities: ActivityLogItem[];
   title?: string;
   emptyMessage?: string;
+  /** Set when this is a shortened list; adds a link to the full one. */
+  viewAllHref?: string;
+  /** Adds a link from each event to the project or change request it is about. */
+  linkResources?: boolean;
 }
 
 export function ActivityFeed({
   activities,
   title = "Activity & Audit Trail",
   emptyMessage = "No activity recorded yet.",
+  viewAllHref,
+  linkResources = false,
 }: ActivityFeedProps) {
   if (!activities || activities.length === 0) {
     return (
@@ -39,14 +47,39 @@ export function ActivityFeed({
 
   return (
     <section className="panel overflow-hidden">
-      <div className="border-b border-divider p-5 sm:px-6">
-        <h2 className="text-lg font-bold tracking-tight text-ink">
-          {title} ({activities.length})
-        </h2>
-        <p className="mt-0.5 text-sm text-ink-2">Immutable audit log</p>
+      <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-divider p-5 sm:px-6">
+        <div>
+          <h2 className="text-lg font-bold tracking-tight text-ink">
+            {viewAllHref ? title : `${title} (${activities.length})`}
+          </h2>
+          <p className="mt-0.5 text-sm text-ink-2">
+            {viewAllHref ? "The latest events in this workspace." : "Immutable audit log"}
+          </p>
+        </div>
+        {viewAllHref && (
+          <Link href={viewAllHref} className="rounded text-sm font-semibold text-brand-ink hover:underline">
+            View all
+          </Link>
+        )}
       </div>
 
-      <ol className="p-5 sm:px-6">
+      <ActivityList activities={activities} linkResources={linkResources} className="p-5 sm:px-6" />
+    </section>
+  );
+}
+
+/** The events themselves, shared by the feed and the workspace activity page. */
+export function ActivityList({
+  activities,
+  linkResources = false,
+  className,
+}: {
+  activities: ActivityLogItem[];
+  linkResources?: boolean;
+  className?: string;
+}) {
+  return (
+    <ol className={className}>
         {activities.map((log, index) => {
           const config = getActionConfig(log);
           const actorDisplay = formatActor(log);
@@ -89,14 +122,35 @@ export function ActivityFeed({
                       timeStyle: "short",
                     })}
                   </time>
+                  {linkResources && resourceFor(log) && (
+                    <Link
+                      href={resourceFor(log)!.href}
+                      className="rounded font-semibold text-brand-ink underline-offset-2 hover:underline"
+                    >
+                      {resourceFor(log)!.label}
+                    </Link>
+                  )}
                 </p>
               </div>
             </li>
           );
         })}
-      </ol>
-    </section>
+    </ol>
   );
+}
+
+function resourceFor(log: ActivityLogItem): { href: string; label: string } | null {
+  if (log.entityType === "change_request") {
+    return { href: `/changes/${log.entityId}`, label: "Open request" };
+  }
+  if (log.entityType === "project") {
+    return { href: `/projects/${log.entityId}`, label: "Open project" };
+  }
+  const projectId = log.metadata?.projectId;
+  if (log.entityType === "deliverable" && typeof projectId === "string") {
+    return { href: `/projects/${projectId}`, label: "Open project" };
+  }
+  return null;
 }
 
 /**
@@ -295,6 +349,23 @@ function getActionConfig(log: ActivityLogItem): {
           <>declined scope modification Version {String(meta.version_number || "1")}.</>
         ),
       };
+
+    case "deliverable_created":
+    case "deliverable_updated":
+    case "deliverable_deleted": {
+      const verb = log.action === "deliverable_created" ? "added" : log.action === "deliverable_updated" ? "updated" : "removed";
+      return {
+        icon: <ListChecks aria-hidden="true" className="w-3.5 h-3.5" />,
+        iconBg: "border-accent/25 bg-accent-soft",
+        iconColor: "text-accent-ink",
+        label: `Deliverable ${verb[0].toUpperCase()}${verb.slice(1)}`,
+        sentence: (
+          <>
+            {verb} deliverable <strong>{String(meta.title || "Deliverable")}</strong>.
+          </>
+        ),
+      };
+    }
 
     default:
       return {

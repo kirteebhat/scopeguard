@@ -11,18 +11,20 @@ import { Badge } from "@/components/ui/Badge";
 import { EmptyState } from "@/components/ui/EmptyState";
 import { ButtonLink } from "@/components/ui/ButtonLink";
 import { ScopeLine, ScopeLegend } from "@/components/projects/ScopeLine";
-import { Search, FolderKanban, ArrowRight, Plus } from "lucide-react";
+import { Search, FolderKanban, Plus, ListChecks } from "lucide-react";
+import type { DeliverableProgress } from "@/lib/domain/overview";
 
 import { useSearchParams, useRouter, usePathname } from "next/navigation";
 
 interface ProjectsClientListProps {
   initialProjects: ProjectListItem[];
   canCreate: boolean;
+  progress?: Record<string, DeliverableProgress>;
 }
 
 type SortOption = "newest" | "deadline_asc" | "deadline_desc" | "name_asc" | "budget_desc";
 
-export function ProjectsClientList({ initialProjects, canCreate }: ProjectsClientListProps) {
+export function ProjectsClientList({ initialProjects, canCreate, progress = {} }: ProjectsClientListProps) {
   const searchParams = useSearchParams();
   const router = useRouter();
   const pathname = usePathname();
@@ -194,7 +196,7 @@ export function ProjectsClientList({ initialProjects, canCreate }: ProjectsClien
           }
         />
       ) : (
-        <ul className="panel divide-y divide-divider overflow-hidden">
+        <ul className="grid gap-4 xl:grid-cols-2">
           {filteredProjects.map((project, index) => {
             const hasApprovedExtra = project.approvedExtraMinor > 0;
             const hasExtendedDeadline = project.deltaDays > 0;
@@ -203,11 +205,12 @@ export function ProjectsClientList({ initialProjects, canCreate }: ProjectsClien
             return (
               <li
                 key={project.id}
-                className="group relative grid gap-4 p-5 transition-colors hover:bg-surface-2/40 sm:px-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)_auto] lg:items-center lg:gap-8"
+                className="panel enter group relative flex min-w-0 flex-col gap-4 p-5 transition-[transform,box-shadow,border-color] duration-200 ease-out hover:-translate-y-0.5 hover:border-line-strong/70 hover:shadow-lift sm:p-6"
+                style={{ "--i": Math.min(index, 5) } as React.CSSProperties}
               >
                 {/* Identity */}
                 <div className="min-w-0 space-y-1.5">
-                  <h2 className="text-base font-bold tracking-tight">
+                  <h2 className="text-lg font-bold tracking-tight">
                     {/* The stretched link makes the whole row open the project. */}
                     <Link
                       href={`/projects/${project.id}`}
@@ -231,7 +234,7 @@ export function ProjectsClientList({ initialProjects, canCreate }: ProjectsClien
                 </div>
 
                 {/* Scope and schedule */}
-                <div className="min-w-0 space-y-3">
+                <div className="min-w-0 flex-1 space-y-3">
                   <ScopeLine
                     baselineMinor={project.budgetMinor}
                     approvedMinor={project.approvedExtraMinor}
@@ -277,10 +280,28 @@ export function ProjectsClientList({ initialProjects, canCreate }: ProjectsClien
                   </dl>
                 </div>
 
-                <ArrowRight
-                  aria-hidden="true"
-                  className="hidden h-5 w-5 text-faint transition-[transform,color] duration-200 ease-out group-hover:translate-x-1 group-hover:text-brand lg:block"
-                />
+                <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-t border-divider pt-3 text-xs text-ink-2">
+                  <Completion progress={progress[project.id]} />
+                  {/* Sits above the stretched card link. */}
+                  <span className="relative z-10 flex items-center gap-1">
+                    <Link
+                      href={`/projects/${project.id}/changes`}
+                      aria-label={`Change requests for ${project.name}`}
+                      className="rounded-md px-2 py-2 font-semibold text-brand-ink hover:bg-brand-soft"
+                    >
+                      Changes
+                    </Link>
+                    {canCreate && (
+                      <Link
+                        href={`/projects/${project.id}/settings`}
+                        aria-label={`Settings of ${project.name}`}
+                        className="rounded-md px-2 py-2 font-semibold text-brand-ink hover:bg-brand-soft"
+                      >
+                        Settings
+                      </Link>
+                    )}
+                  </span>
+                </div>
               </li>
             );
           })}
@@ -289,5 +310,22 @@ export function ProjectsClientList({ initialProjects, canCreate }: ProjectsClien
 
       {filteredProjects.length > 0 && <ScopeLegend showPending />}
     </div>
+  );
+}
+
+function Completion({ progress }: { progress?: DeliverableProgress }) {
+  if (!progress || progress.percent === null) {
+    return <span className="text-ink-3">No deliverables yet</span>;
+  }
+  return (
+    <span className="flex items-center gap-2">
+      <ListChecks aria-hidden="true" className="h-3.5 w-3.5 text-ink-3" />
+      <span aria-hidden="true" className="h-1.5 w-24 overflow-hidden rounded-full bg-surface-2">
+        <span className="block h-full rounded-full bg-chart-approved" style={{ width: `${progress.percent}%` }} />
+      </span>
+      <span className="tabular-nums">
+        {progress.completed} of {progress.open + progress.completed} deliverables done
+      </span>
+    </span>
   );
 }

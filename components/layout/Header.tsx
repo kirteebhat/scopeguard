@@ -25,7 +25,7 @@ export function Header({
   onLogout,
 }: HeaderProps) {
   return (
-    <header className="sticky top-0 z-30 flex h-16 items-center justify-between gap-3 border-b border-line bg-canvas/90 px-3 backdrop-blur-md sm:px-6 lg:px-10">
+    <header className="sticky top-0 z-30 flex h-14 items-center justify-between gap-3 border-b border-line bg-canvas/90 px-3 backdrop-blur-md sm:px-6 lg:px-10">
       {/* Mobile brand & toggle */}
       <div className="flex min-w-0 items-center gap-1.5 lg:hidden">
         <button

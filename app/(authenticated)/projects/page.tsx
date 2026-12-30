@@ -7,6 +7,8 @@ import { ButtonLink } from "@/components/ui/ButtonLink";
 import { Plus } from "lucide-react";
 import { Skeleton } from "@/components/ui/Skeleton";
 import { ProjectsClientList } from "./ProjectsClientList";
+import { getWorkspaceRecords } from "@/lib/data/overview";
+import { summarizeDeliverables } from "@/lib/domain/overview";
 
 export const metadata: Metadata = {
   title: "Projects - ScopeGuard",
@@ -15,7 +17,13 @@ export const metadata: Metadata = {
 
 export default async function ProjectsPage() {
   const { role } = await getWorkspaceContextOrRedirect();
-  const projects = await getWorkspaceProjects();
+  const [projects, { deliverables }] = await Promise.all([getWorkspaceProjects(), getWorkspaceRecords()]);
+  const progress = Object.fromEntries(
+    projects.map((project) => [
+      project.id,
+      summarizeDeliverables(deliverables.filter((d) => d.projectId === project.id).map((d) => d.status)),
+    ])
+  );
   const canCreate = role === "owner" || role === "manager";
 
   return (
@@ -33,7 +41,7 @@ export default async function ProjectsPage() {
       />
 
       <Suspense fallback={<Skeleton className="h-64 w-full rounded-2xl" />}>
-        <ProjectsClientList initialProjects={projects} canCreate={canCreate} />
+        <ProjectsClientList initialProjects={projects} canCreate={canCreate} progress={progress} />
       </Suspense>
     </div>
   );

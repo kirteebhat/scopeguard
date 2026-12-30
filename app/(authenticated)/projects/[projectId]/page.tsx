@@ -13,6 +13,9 @@ import { Card, CardHeader, CardTitle, CardDescription, CardContent } from "@/com
 import { Badge, type BadgeVariant } from "@/components/ui/Badge";
 import { EmptyState } from "@/components/ui/EmptyState";
 import { ProjectImpactCard } from "@/components/projects/ProjectImpactCard";
+import { ProjectTabs } from "@/components/projects/ProjectTabs";
+import { DeliverableProgressPanel } from "@/components/dashboard/ProjectHealth";
+import { summarizeDeliverables } from "@/lib/domain/overview";
 import { ActivityFeed } from "@/components/activity/ActivityFeed";
 import { getProjectActivityLogs } from "@/lib/data/activity";
 import {
@@ -153,19 +156,14 @@ export default async function ProjectDetailPage({ params }: ProjectDetailPagePro
         description={`Client: ${project.clientName}, billed in ${project.currency} from ${project.startDate}.`}
       />
 
+      <ProjectTabs projectId={project.id} />
+
       <div className="flex flex-wrap items-center gap-2.5">
         <ButtonLink
           href={`/changes/new?projectId=${project.id}`}
           leftIcon={<Plus className="h-4 w-4" aria-hidden="true" />}
         >
           New Change
-        </ButtonLink>
-        <ButtonLink
-          href={`/projects/${project.id}/changes`}
-          variant="outline"
-          leftIcon={<FileText className="h-4 w-4" aria-hidden="true" />}
-        >
-          Change Orders ({changeRequests.length})
         </ButtonLink>
         <ButtonLink
           href={`/projects/${project.id}/settings`}
@@ -323,6 +321,11 @@ export default async function ProjectDetailPage({ params }: ProjectDetailPagePro
         </div>
 
         <div className="min-w-0 space-y-5">
+          <DeliverableProgressPanel
+            progress={summarizeDeliverables(deliverables.map((d) => d.status))}
+            href={`/deliverables?project=${project.id}`}
+          />
+
           <Card>
             <CardHeader>
               <CardTitle>Contract Baseline</CardTitle>
@@ -346,9 +349,10 @@ export default async function ProjectDetailPage({ params }: ProjectDetailPagePro
             </CardContent>
           </Card>
 
-          <ActivityFeed activities={activities} title="Project Activity & Audit Trail" />
         </div>
       </div>
+
+      <ActivityFeed activities={activities} title="Project Activity & Audit Trail" linkResources />
     </div>
   );
 }

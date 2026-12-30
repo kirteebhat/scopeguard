@@ -1,12 +1,12 @@
 import React, { Suspense } from "react";
 import { Metadata } from "next";
-import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getProjectById } from "@/lib/data/projects";
 import { getProjectChangeRequests } from "@/lib/data/change-requests";
 import { getWorkspaceContextOrRedirect } from "@/lib/data/auth-context";
 import { PageHeader } from "@/components/ui/PageHeader";
-import { Plus, ArrowLeft, Settings, Download } from "lucide-react";
+import { ProjectTabs } from "@/components/projects/ProjectTabs";
+import { Plus, Settings, Download } from "lucide-react";
 import { ProjectChangesClientList } from "./ProjectChangesClientList";
 import { ButtonLink, buttonLinkClasses } from "@/components/ui/ButtonLink";
 import { endSentence } from "@/lib/utils";
@@ -48,14 +48,9 @@ export default async function ProjectChangesPage({ params }: ProjectChangesPageP
 
   return (
     <div className="space-y-6">
-      <div className="flex items-center gap-2 text-xs text-ink-2">
-        <Link href={`/projects/${project.id}`} className="hover:text-brand flex items-center gap-1">
-          <ArrowLeft aria-hidden="true" className="w-3.5 h-3.5" />
-          <span>Back to {project.name}</span>
-        </Link>
-      </div>
-
       <PageHeader
+        backHref={`/projects/${project.id}`}
+        backLabel={`Back to ${project.name}`}
         title="Scope Change Requests"
         description={endSentence(`Commercial scope modifications, additional billing proposals, and deadline extensions for ${project.clientName}`)}
         actions={
@@ -88,6 +83,8 @@ export default async function ProjectChangesPage({ params }: ProjectChangesPageP
           </div>
         }
       />
+
+      <ProjectTabs projectId={project.id} />
 
       <Suspense fallback={<div className="h-40 bg-surface-2 rounded-xl animate-pulse" />}>
         <ProjectChangesClientList

@@ -1,72 +1,50 @@
 "use client";
 
-import React, { useEffect, useState, useRef } from "react";
-import { useReducedMotion } from "motion/react";
+import React, { useLayoutEffect, useRef } from "react";
 
 export interface CountUpProps {
   value: number;
   duration?: number;
-  prefix?: string;
-  suffix?: string;
   className?: string;
-  formatter?: (val: number) => string;
 }
 
-export function CountUp({
-  value,
-  duration = 800,
-  prefix = "",
-  suffix = "",
-  className,
-  formatter,
-}: CountUpProps) {
-  const shouldReduceMotion = useReducedMotion();
-  const [displayValue, setDisplayValue] = useState(() => (shouldReduceMotion ? value : 0));
-  const hasAnimatedRef = useRef(false);
+/**
+ * Counts up to a figure on the first view of a page in this session.
+ *
+ * The server renders the real number, so it is right without JavaScript and never mismatches on
+ * hydration. Later visits, data refreshes and reduced motion show the number straight away.
+ */
+export function CountUp({ value, duration = 700, className }: CountUpProps) {
+  const ref = useRef<HTMLSpanElement>(null);
 
-  useEffect(() => {
-    if (shouldReduceMotion || hasAnimatedRef.current) {
-      setDisplayValue(value);
-      return;
-    }
+  useLayoutEffect(() => {
+    const node = ref.current;
+    if (!node || value === 0) return;
+    if (document.documentElement.dataset.introSeen !== undefined) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
-    hasAnimatedRef.current = true;
-    let startTime: number | null = null;
-    let animId: number;
-
-    const startVal = 0;
-    const endVal = value;
-
-    const step = (timestamp: number) => {
-      if (!startTime) startTime = timestamp;
-      const elapsed = timestamp - startTime;
-      const progress = Math.min(elapsed / duration, 1);
-
-      // Ease out cubic: 1 - (1 - t)^3
-      const easeProgress = 1 - Math.pow(1 - progress, 3);
-      const current = Math.round(startVal + (endVal - startVal) * easeProgress);
-
-      setDisplayValue(current);
-
-      if (progress < 1) {
-        animId = requestAnimationFrame(step);
-      } else {
-        setDisplayValue(endVal);
-      }
+    const final = node.textContent;
+    let frame = 0;
+    let start: number | null = null;
+    const step = (time: number) => {
+      start ??= time;
+      const progress = Math.min((time - start) / duration, 1);
+      node.textContent = Math.round(value * (1 - (1 - progress) ** 3)).toLocaleString("en-US");
+      if (progress < 1) frame = requestAnimationFrame(step);
     };
+    node.textContent = "0";
+    frame = requestAnimationFrame(step);
 
-    animId = requestAnimationFrame(step);
-    return () => cancelAnimationFrame(animId);
-  }, [value, duration, shouldReduceMotion]);
+    return () => {
+      cancelAnimationFrame(frame);
+      node.textContent = final;
+    };
+  }, [value, duration]);
 
-  const formatted = formatter ? formatter(displayValue) : displayValue.toLocaleString();
-
+  // Keyed so a changed figure replaces the node this effect may have written to.
   return (
-    <span className={className}>
-      {prefix}
-      {formatted}
-      {suffix}
+    <span key={value} ref={ref} className={className}>
+      {value.toLocaleString("en-US")}
     </span>
   );
 }
-
