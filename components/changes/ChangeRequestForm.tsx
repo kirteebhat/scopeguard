@@ -1,7 +1,6 @@
 "use client";
 
 import React, { useState, useTransition, useMemo } from "react";
-import { useRouter } from "next/navigation";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
@@ -13,7 +12,7 @@ import {
   updateChangeRequestDraftAction,
   publishChangeRequestAction,
 } from "@/app/actions/change-requests";
-import { PublishedLinkDialog } from "./PublishedLinkDialog";
+import { useShowPublishedLink } from "./PublishedLinkHost";
 import { useUnsavedChangesWarning } from "@/lib/hooks/useUnsavedChangesWarning";
 import type { ProjectDetail } from "@/lib/data/projects";
 import type { DeliverableItem } from "@/lib/data/deliverables";
@@ -74,17 +73,11 @@ export function ChangeRequestForm({
   initialData,
   isNew = false,
 }: ChangeRequestFormProps) {
-  const router = useRouter();
   const [isPending, startTransition] = useTransition();
   const [isPublishing, setIsPublishing] = useState(false);
   const [feedback, setFeedback] = useState<{ text: string; isError: boolean } | null>(null);
   const [isPreviewOpen, setIsPreviewOpen] = useState(false);
-  const [publishedLink, setPublishedLink] = useState<{
-    shareUrl: string;
-    rawToken?: string;
-    expiresAt: string;
-    versionNumber: number;
-  } | null>(null);
+  const showPublishedLink = useShowPublishedLink();
 
   const handleSubmitForApproval = async () => {
     if (!initialData?.id) return;
@@ -99,11 +92,21 @@ export function ChangeRequestForm({
         return;
       }
 
-      setPublishedLink({
+      // Shown by the page, which outlives this form once the status changes.
+      showPublishedLink({
         shareUrl: res.data.shareUrl,
         rawToken: res.data.rawToken,
         expiresAt: res.data.expiresAt,
         versionNumber: res.data.versionNumber,
+        changeRequestId: initialData.id,
+        projectName: project.name,
+        changeRequestTitle: watchedTitle,
+        changeRequestDescription: watchedDescription,
+        additionalCostFormatted: formatMinorToCurrency(liveCostMinor, project.currency),
+        currency: project.currency,
+        proposedDeadline: watchedDeadline || null,
+        clientContactEmail: project.clientContactEmail,
+        clientContactName: project.clientContactName,
       });
     } catch (err: unknown) {
       const errorMsg = err instanceof Error ? err.message : "Failed to publish proposal";
@@ -111,11 +114,6 @@ export function ChangeRequestForm({
     } finally {
       setIsPublishing(false);
     }
-  };
-
-  const handleClosePublishedDialog = () => {
-    setPublishedLink(null);
-    router.refresh();
   };
 
   // Form initialization
@@ -717,27 +715,6 @@ export function ChangeRequestForm({
         proposedDeadline={watchedDeadline || null}
         deltaDays={liveDeltaDays}
       />
-
-      {/* Client Published Link Dialog */}
-      {publishedLink && (
-        <PublishedLinkDialog
-          isOpen={true}
-          onClose={handleClosePublishedDialog}
-          shareUrl={publishedLink.shareUrl}
-          rawToken={publishedLink.rawToken}
-          expiresAt={publishedLink.expiresAt}
-          versionNumber={publishedLink.versionNumber}
-          changeRequestId={initialData?.id}
-          projectName={project.name}
-          changeRequestTitle={watchedTitle}
-          changeRequestDescription={watchedDescription}
-          additionalCostFormatted={formatMinorToCurrency(liveCostMinor, project.currency)}
-          currency={project.currency}
-          proposedDeadline={watchedDeadline || null}
-          clientContactEmail={project.clientContactEmail}
-          clientContactName={project.clientContactName}
-        />
-      )}
     </div>
   );
 }

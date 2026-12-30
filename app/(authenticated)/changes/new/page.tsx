@@ -4,6 +4,7 @@ import { getProjectById, getWorkspaceProjects } from "@/lib/data/projects";
 import { getProjectDeliverables } from "@/lib/data/deliverables";
 import { getWorkspaceContextOrRedirect } from "@/lib/data/auth-context";
 import { PageHeader } from "@/components/ui/PageHeader";
+import { PublishedLinkHost } from "@/components/changes/PublishedLinkHost";
 import { ButtonLink } from "@/components/ui/ButtonLink";
 import { EmptyState } from "@/components/ui/EmptyState";
 import { ChangeRequestForm } from "@/components/changes/ChangeRequestForm";
@@ -51,19 +52,21 @@ export default async function NewChangePage({ searchParams }: NewChangePageProps
   const deliverables = await getProjectDeliverables(targetProjectId);
 
   return (
-    <div className="space-y-6">
-      <PageHeader
-        backHref={`/projects/${project.id}/changes`}
-        backLabel="Back to Change Requests"
-        title="Draft Change Request"
-        description={`Propose a commercial scope adjustment for ${project.name} (${project.clientName}).`}
-      />
+    <PublishedLinkHost>
+      <div className="space-y-6">
+        <PageHeader
+          backHref={`/projects/${project.id}/changes`}
+          backLabel="Back to Change Requests"
+          title="Draft Change Request"
+          description={`Propose a commercial scope adjustment for ${project.name} (${project.clientName}).`}
+        />
 
-      <ChangeRequestForm
-        project={project}
-        deliverables={deliverables}
-        isNew={true}
-      />
-    </div>
+        <ChangeRequestForm
+          project={project}
+          deliverables={deliverables}
+          isNew={true}
+        />
+      </div>
+    </PublishedLinkHost>
   );
 }
