@@ -13,12 +13,12 @@ export function Label({
 }: LabelProps) {
   return (
     <label
-      className={cn("block text-sm font-medium text-slate-800 mb-1", className)}
+      className={cn("block text-sm font-semibold text-ink mb-1", className)}
       {...props}
     >
       {children}
       {required && (
-        <span className="text-rose-600 ml-1" aria-hidden="true">
+        <span className="text-danger ml-1" aria-hidden="true">
           *
         </span>
       )}

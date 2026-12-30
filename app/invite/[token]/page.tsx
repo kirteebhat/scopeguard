@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { createClient } from "@/lib/supabase/server";
 import { getInvitationByToken } from "@/lib/data/invitations";
 import { InviteAcceptView } from "./InviteAcceptView";
+import { PublicShell } from "@/components/layout/PublicShell";
 
 export const dynamic = "force-dynamic";
 export const revalidate = 0;
@@ -38,14 +39,8 @@ export default async function InviteTokenPage({ params }: InviteTokenPageProps) 
   const currentUser = user && user.email ? { id: user.id, email: user.email } : null;
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-slate-50 via-slate-50 to-slate-100 flex flex-col justify-center py-12 px-4 sm:px-6 lg:px-8">
-      <div className="sm:mx-auto sm:w-full sm:max-w-md">
-        <InviteAcceptView
-          token={token}
-          invitation={invitation}
-          currentUser={currentUser}
-        />
-      </div>
-    </div>
+    <PublicShell>
+      <InviteAcceptView token={token} invitation={invitation} currentUser={currentUser} />
+    </PublicShell>
   );
 }

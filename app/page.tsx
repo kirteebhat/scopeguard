@@ -40,7 +40,10 @@ export default async function HomePage() {
   } = await supabase.auth.getUser();
 
   return (
-    <div className="min-h-screen flex flex-col bg-slate-50 text-slate-900 selection:bg-indigo-100 selection:text-indigo-900">
+    <div className="min-h-screen flex flex-col bg-surface-2/60 text-ink selection:bg-brand-soft selection:text-brand-ink">
+      <a href="#main-content" className="skip-to-content">
+        Skip to main content
+      </a>
       <LandingHeader isAuthenticated={!!user} />
 
       <main id="main-content" className="grow">

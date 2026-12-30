@@ -1,15 +1,13 @@
 import React from "react";
 import { Metadata } from "next";
-import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getProjectById } from "@/lib/data/projects";
 import { getProjectDeliverables } from "@/lib/data/deliverables";
 import { getWorkspaceContextOrRedirect } from "@/lib/data/auth-context";
 import { PageHeader } from "@/components/ui/PageHeader";
-import { Button } from "@/components/ui/Button";
 import { ProjectSettingsForm } from "./ProjectSettingsForm";
 import { DeliverablesManager } from "./DeliverablesManager";
-import { ArrowLeft } from "lucide-react";
+import { endSentence } from "@/lib/utils";
 
 interface ProjectSettingsPageProps {
   params: Promise<{ projectId: string }>;
@@ -50,14 +48,9 @@ export default async function ProjectSettingsPage({ params }: ProjectSettingsPag
     <div className="max-w-5xl mx-auto space-y-6">
       <PageHeader
         title={`Settings: ${project.name}`}
-        description={`Manage contractual baselines, client credentials, and deliverable commitments for ${project.clientName}.`}
-        actions={
-          <Link href={`/projects/${project.id}`}>
-            <Button variant="secondary" size="sm" leftIcon={<ArrowLeft className="w-4 h-4" />}>
-              Back to Project
-            </Button>
-          </Link>
-        }
+        description={endSentence(`Manage contractual baselines, client credentials, and deliverable commitments for ${project.clientName}`)}
+        backHref={`/projects/${project.id}`}
+        backLabel="Back to Project"
       />
 
       {/* Main Settings Form */}

@@ -3,65 +3,63 @@
 import React from "react";
 import { Menu, Shield } from "lucide-react";
 import Link from "next/link";
+import { ThemeSwitcher } from "@/components/theme/ThemeSwitcher";
+import { Breadcrumbs } from "./Breadcrumbs";
+import { UserMenu } from "./UserMenu";
 
 export interface HeaderProps {
   onOpenMobileNav: () => void;
   workspaceName?: string;
+  userEmail?: string;
+  userRole?: string;
   pageTitle?: string;
+  onLogout?: () => void;
 }
 
 export function Header({
   onOpenMobileNav,
-  workspaceName: _workspaceName = "Acme Agency",
+  workspaceName = "Workspace",
+  userEmail = "",
+  userRole = "member",
   pageTitle,
+  onLogout,
 }: HeaderProps) {
   return (
-    <header className="sticky top-0 z-30 flex h-14 items-center justify-between border-b border-slate-200 bg-white/95 px-4 backdrop-blur-xs sm:px-6 lg:px-8">
+    <header className="sticky top-0 z-30 flex h-16 items-center justify-between gap-3 border-b border-line bg-canvas/90 px-3 backdrop-blur-md sm:px-6 lg:px-10">
       {/* Mobile brand & toggle */}
-      <div className="flex items-center gap-3 lg:hidden">
+      <div className="flex min-w-0 items-center gap-1.5 lg:hidden">
         <button
           type="button"
           onClick={onOpenMobileNav}
           aria-label="Open navigation menu"
-          className="rounded-lg p-1.5 text-slate-500 hover:bg-slate-100 hover:text-slate-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
+          className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg text-ink-2 hover:bg-surface-2 hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"
         >
-          <Menu className="w-5 h-5" />
+          <Menu className="h-5 w-5" aria-hidden="true" />
         </button>
 
-        <Link href="/dashboard" className="flex items-center gap-2">
-          <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-indigo-600 text-white">
-            <Shield className="w-4 h-4" />
-          </div>
-          <span className="text-sm font-bold text-slate-900">ScopeGuard</span>
+        <Link href="/dashboard" className="flex min-w-0 items-center gap-2" aria-label="ScopeGuard dashboard">
+          <span aria-hidden="true" className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-brand text-on-brand">
+            <Shield aria-hidden="true" className="h-4 w-4" />
+          </span>
+          <span className="hidden truncate font-display text-base font-extrabold tracking-[-0.02em] text-ink min-[420px]:block" translate="no">
+            ScopeGuard
+          </span>
         </Link>
       </div>
 
-      {/* Desktop breadcrumb or title */}
-      <div className="hidden lg:flex lg:items-center lg:gap-2">
-        <Link
-          href="/dashboard"
-          className="text-xs font-medium text-slate-500 hover:text-indigo-600 transition-colors"
-        >
-          Dashboard
-        </Link>
-        {pageTitle && (
-          <>
-            <span className="text-slate-300">/</span>
-            <span className="text-xs font-semibold text-slate-900">
-              {pageTitle}
-            </span>
-          </>
-        )}
+      <div className="hidden min-w-0 lg:block">
+        <Breadcrumbs pageTitle={pageTitle} />
       </div>
 
-      {/* Right area slot - clean status indicator and quick actions */}
-      <div className="flex items-center gap-3">
-        <div className="hidden sm:flex items-center gap-2 px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200/60 text-[11px] font-medium">
-          <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 animate-pulse" />
-          <span>System Healthy</span>
-        </div>
+      <div className="flex shrink-0 items-center gap-2 sm:gap-3">
+        <ThemeSwitcher />
+        <UserMenu
+          email={userEmail}
+          role={userRole}
+          workspaceName={workspaceName}
+          onLogout={onLogout}
+        />
       </div>
     </header>
   );
 }
-

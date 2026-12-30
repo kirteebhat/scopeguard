@@ -1,9 +1,8 @@
 "use client";
 
 import React from "react";
-import Link from "next/link";
 import { Check, Info } from "lucide-react";
-import { Button } from "@/components/ui/Button";
+import { ButtonLink } from "@/components/ui/ButtonLink";
 
 export function LandingPricing() {
   const tiers = [
@@ -80,26 +79,26 @@ export function LandingPricing() {
   ];
 
   return (
-    <section id="pricing" className="py-16 sm:py-24 bg-slate-50/70 border-b border-slate-200">
+    <section id="pricing" className="scroll-mt-24 border-b border-line bg-canvas py-20 sm:py-28">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
         <div className="max-w-3xl mx-auto text-center space-y-4 mb-10 sm:mb-14">
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-amber-50 text-amber-800 border border-amber-200">
-            <Info className="w-3.5 h-3.5 text-amber-600" />
+          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-warning-soft text-warning-ink border border-warning/25">
+            <Info aria-hidden="true" className="w-3.5 h-3.5 text-warning-ink" />
             <span>Launch Hypotheses · Payments Not Yet Connected</span>
           </div>
 
-          <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
+          <h2 className="text-3xl sm:text-5xl font-extrabold text-ink tracking-tight">
             Transparent, Predictable Pricing
           </h2>
 
-          <p className="text-base sm:text-lg text-slate-600">
+          <p className="text-base sm:text-lg text-ink-2">
             Pricing plans designed to scale with your active client project volume.
           </p>
 
           {/* Explicit Notice (Per Section 10 & Rule 2.4) */}
-          <div className="p-3 rounded-xl bg-white border border-slate-200 text-xs text-slate-600 max-w-xl mx-auto shadow-2xs">
-            <span className="font-semibold text-slate-900">Note: </span>
+          <div className="p-3 rounded-xl bg-surface border border-line text-xs text-ink-2 max-w-xl mx-auto shadow-2xs">
+            <span className="font-semibold text-ink">Note: </span>
             These pricing tiers represent our planned commercial structure. Payments are not yet connected, and all features are currently free during the launch preview period. No credit card is required.
           </div>
         </div>
@@ -109,41 +108,41 @@ export function LandingPricing() {
           {tiers.map((tier) => (
             <div
               key={tier.name}
-              className={`relative p-6 sm:p-7 rounded-2xl bg-white border transition-all duration-200 flex flex-col justify-between ${
+              className={`relative p-6 sm:p-7 rounded-2xl bg-surface border transition-[border-color,box-shadow] duration-200 flex flex-col justify-between ${
                 tier.popular
-                  ? "border-indigo-600 shadow-md ring-1 ring-indigo-600"
-                  : "border-slate-200 shadow-xs hover:border-slate-300"
+                  ? "border-brand shadow-md ring-1 ring-brand"
+                  : "border-line shadow-xs hover:border-line-strong/70"
               }`}
             >
               {tier.popular && (
-                <div className="absolute -top-3 left-1/2 -translate-x-1/2 px-3 py-0.5 rounded-full bg-indigo-600 text-white text-[11px] font-bold uppercase tracking-wider shadow-xs">
+                <div className="absolute -top-3 left-1/2 -translate-x-1/2 px-3 py-0.5 rounded-full bg-brand text-on-brand text-xs font-bold shadow-xs">
                   Most Popular
                 </div>
               )}
 
               <div className="space-y-5">
                 <div>
-                  <h3 className="text-lg font-bold text-slate-900">{tier.name}</h3>
-                  <p className="text-xs text-slate-500 mt-1 min-h-[32px]">{tier.description}</p>
+                  <h3 className="text-lg font-bold text-ink">{tier.name}</h3>
+                  <p className="text-xs text-ink-2 mt-1 min-h-[32px]">{tier.description}</p>
                 </div>
 
-                <div className="pt-2 pb-3 border-b border-slate-100">
+                <div className="pt-2 pb-3 border-b border-divider">
                   <div className="flex items-baseline gap-1">
-                    <span className="text-3xl sm:text-4xl font-extrabold text-slate-900 font-mono tracking-tight">
+                    <span className="text-3xl sm:text-4xl font-extrabold text-ink font-mono tracking-tight">
                       {tier.price}
                     </span>
                     {tier.price !== "Custom" && (
-                      <span className="text-xs text-slate-500 font-medium">/{tier.period.split(" ")[1] || "mo"}</span>
+                      <span className="text-xs text-ink-2 font-medium">/{tier.period.split(" ")[1] || "mo"}</span>
                     )}
                   </div>
-                  <span className="text-[11px] text-slate-600 font-medium block mt-0.5 capitalize">{tier.period}</span>
+                  <span className="text-xs text-ink-2 font-medium block mt-0.5 capitalize">{tier.period}</span>
                 </div>
 
                 {/* Features List */}
-                <ul className="space-y-2.5 text-xs text-slate-600">
+                <ul className="space-y-2.5 text-xs text-ink-2">
                   {tier.features.map((feature, idx) => (
                     <li key={idx} className="flex items-start gap-2.5">
-                      <Check className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
+                      <Check aria-hidden="true" className="w-4 h-4 text-success shrink-0 mt-0.5" />
                       <span>{feature}</span>
                     </li>
                   ))}
@@ -151,16 +150,15 @@ export function LandingPricing() {
               </div>
 
               {/* Action Button */}
-              <div className="pt-6 mt-6 border-t border-slate-100">
-                <Link href={tier.ctaHref} className="block w-full">
-                  <Button
-                    variant={tier.variant}
-                    size="md"
-                    className="w-full justify-center text-xs font-semibold"
-                  >
-                    {tier.ctaText}
-                  </Button>
-                </Link>
+              <div className="pt-6 mt-6 border-t border-divider">
+                <ButtonLink
+                  href={tier.ctaHref}
+                  variant={tier.variant}
+                  size="md"
+                  className="w-full justify-center text-xs font-semibold"
+                >
+                  {tier.ctaText}
+                </ButtonLink>
               </div>
             </div>
           ))}

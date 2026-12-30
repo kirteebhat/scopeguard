@@ -292,27 +292,27 @@ export function ChangeRequestForm({
       />
 
       {/* Project Baseline Header Card */}
-      <Card className="bg-slate-50 border-slate-200/80">
+      <Card className="bg-surface-2/60 border-line/80">
         <CardContent className="p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
           <div>
-            <span className="text-slate-500 font-medium">Project Context</span>
-            <h2 className="text-sm font-bold text-slate-900 mt-0.5">{project.name}</h2>
-            <p className="text-slate-500">Client: {project.clientName}</p>
+            <span className="text-ink-2 font-medium">Project Context</span>
+            <h2 className="text-sm font-bold text-ink mt-0.5">{project.name}</h2>
+            <p className="text-ink-2">Client: {project.clientName}</p>
           </div>
-          <div className="flex items-center gap-4 text-slate-600 sm:border-l sm:border-slate-200 sm:pl-4">
+          <div className="flex items-center gap-4 text-ink-2 sm:border-l sm:border-line sm:pl-4">
             <div>
-              <span className="text-slate-400 block text-[11px]">Contract Budget</span>
-              <span className="font-semibold text-slate-800">
+              <span className="text-ink-3 block text-xs">Contract Budget</span>
+              <span className="font-semibold text-ink">
                 {formatMinorToCurrency(project.budgetMinor, project.currency)}
               </span>
             </div>
             <div>
-              <span className="text-slate-400 block text-[11px]">Baseline Deadline</span>
-              <span className="font-semibold text-slate-800">{project.originalDeadline}</span>
+              <span className="text-ink-3 block text-xs">Baseline Deadline</span>
+              <span className="font-semibold text-ink">{project.originalDeadline}</span>
             </div>
             <div>
-              <span className="text-slate-400 block text-[11px]">Default Rate</span>
-              <span className="font-semibold text-slate-800">
+              <span className="text-ink-3 block text-xs">Default Rate</span>
+              <span className="font-semibold text-ink">
                 {formatMinorToCurrency(project.hourlyRateMinor, project.currency)}/hr
               </span>
             </div>
@@ -326,14 +326,14 @@ export function ChangeRequestForm({
           role={feedback.isError ? "alert" : "status"}
           className={`p-3.5 rounded-xl text-xs flex items-start gap-2.5 ${
             feedback.isError
-              ? "bg-rose-50 border border-rose-200 text-rose-800"
-              : "bg-emerald-50 border border-emerald-200 text-emerald-800"
+              ? "bg-danger-soft border border-danger/25 text-danger-ink"
+              : "bg-success-soft border border-success/25 text-success-ink"
           }`}
         >
           {feedback.isError ? (
-            <AlertCircle className="w-4 h-4 shrink-0 text-rose-600 mt-0.5" />
+            <AlertCircle aria-hidden="true" className="w-4 h-4 shrink-0 text-danger mt-0.5" />
           ) : (
-            <CheckCircle2 className="w-4 h-4 shrink-0 text-emerald-600 mt-0.5" />
+            <CheckCircle2 aria-hidden="true" className="w-4 h-4 shrink-0 text-success mt-0.5" />
           )}
           <span>{feedback.text}</span>
         </div>
@@ -346,8 +346,8 @@ export function ChangeRequestForm({
             {/* Section 1: Scope Identification */}
             <Card>
               <CardHeader>
-                <CardTitle className="text-base text-slate-900 flex items-center gap-2">
-                  <FileText className="w-4 h-4 text-indigo-600" />
+                <CardTitle className="text-base text-ink flex items-center gap-2">
+                  <FileText aria-hidden="true" className="w-4 h-4 text-brand" />
                   Scope Details & Justification
                 </CardTitle>
                 <CardDescription className="text-xs">
@@ -374,7 +374,7 @@ export function ChangeRequestForm({
                   <Textarea
                     id="descriptionInput"
                     rows={4}
-                    placeholder="Describe what is being added, modified, or re-scoped in detail..."
+                    placeholder="Describe what is being added, modified, or re-scoped in detail…"
                     {...register("description")}
                     disabled={isPending}
                   />
@@ -417,8 +417,8 @@ export function ChangeRequestForm({
             {/* Section 2: Commercial Pricing Terms */}
             <Card>
               <CardHeader>
-                <CardTitle className="text-base text-slate-900 flex items-center gap-2">
-                  <DollarSign className="w-4 h-4 text-indigo-600" />
+                <CardTitle className="text-base text-ink flex items-center gap-2">
+                  <DollarSign aria-hidden="true" className="w-4 h-4 text-brand" />
                   Commercial Pricing Method
                 </CardTitle>
                 <CardDescription className="text-xs">
@@ -432,8 +432,8 @@ export function ChangeRequestForm({
                     htmlFor="pricingMethodHourly"
                     className={`flex items-center gap-3 p-3 rounded-xl border cursor-pointer transition-colors text-xs ${
                       watchedPricingMethod === "hourly"
-                        ? "border-indigo-600 bg-indigo-50/50 font-semibold text-indigo-950"
-                        : "border-slate-200 hover:bg-slate-50 text-slate-700"
+                        ? "border-brand bg-brand-soft/50 font-semibold text-brand-ink"
+                        : "border-line hover:bg-surface-2/60 text-ink-2"
                     }`}
                   >
                     <input
@@ -442,11 +442,11 @@ export function ChangeRequestForm({
                       value="hourly"
                       {...register("pricingMethod")}
                       disabled={isPending}
-                      className="text-indigo-600 focus:ring-indigo-500"
+                      className="text-brand focus:ring-brand"
                     />
                     <div>
                       <span className="block font-medium">Hourly Billing</span>
-                      <span className="text-[11px] text-slate-500 font-normal">
+                      <span className="text-xs text-ink-2 font-normal">
                         Calculated from hours × hourly rate
                       </span>
                     </div>
@@ -456,8 +456,8 @@ export function ChangeRequestForm({
                     htmlFor="pricingMethodFixed"
                     className={`flex items-center gap-3 p-3 rounded-xl border cursor-pointer transition-colors text-xs ${
                       watchedPricingMethod === "fixed"
-                        ? "border-indigo-600 bg-indigo-50/50 font-semibold text-indigo-950"
-                        : "border-slate-200 hover:bg-slate-50 text-slate-700"
+                        ? "border-brand bg-brand-soft/50 font-semibold text-brand-ink"
+                        : "border-line hover:bg-surface-2/60 text-ink-2"
                     }`}
                   >
                     <input
@@ -466,11 +466,11 @@ export function ChangeRequestForm({
                       value="fixed"
                       {...register("pricingMethod")}
                       disabled={isPending}
-                      className="text-indigo-600 focus:ring-indigo-500"
+                      className="text-brand focus:ring-brand"
                     />
                     <div>
                       <span className="block font-medium">Fixed Fee Charge</span>
-                      <span className="text-[11px] text-slate-500 font-normal">
+                      <span className="text-xs text-ink-2 font-normal">
                         Pre-agreed lump sum for the change
                       </span>
                     </div>
@@ -539,8 +539,8 @@ export function ChangeRequestForm({
             {/* Section 3: Timeline & Schedule */}
             <Card>
               <CardHeader>
-                <CardTitle className="text-base text-slate-900 flex items-center gap-2">
-                  <Calendar className="w-4 h-4 text-indigo-600" />
+                <CardTitle className="text-base text-ink flex items-center gap-2">
+                  <Calendar aria-hidden="true" className="w-4 h-4 text-brand" />
                   Proposed Milestone Deadline
                 </CardTitle>
                 <CardDescription className="text-xs">
@@ -585,13 +585,13 @@ export function ChangeRequestForm({
             </Card>
 
             {/* Section 4: Internal Agency Notes */}
-            <Card className="border-amber-200/80 bg-amber-50/20">
+            <Card className="border-warning/25 bg-warning-soft/20">
               <CardHeader>
-                <CardTitle className="text-base text-slate-900 flex items-center gap-2">
-                  <Lock className="w-4 h-4 text-amber-600" />
+                <CardTitle className="text-base text-ink flex items-center gap-2">
+                  <Lock aria-hidden="true" className="w-4 h-4 text-warning-ink" />
                   Internal Agency Notes
                 </CardTitle>
-                <CardDescription className="text-xs text-amber-800">
+                <CardDescription className="text-xs text-warning-ink">
                   <strong>CONFIDENTIAL:</strong> These notes are stored exclusively for internal team review and are NEVER displayed on client proposals or approval pages.
                 </CardDescription>
               </CardHeader>
@@ -639,7 +639,7 @@ export function ChangeRequestForm({
                   className="w-full"
                   isLoading={isPending}
                   disabled={isPending}
-                  leftIcon={<Save className="w-4 h-4" />}
+                  leftIcon={<Save aria-hidden="true" className="w-4 h-4" />}
                   id="saveDraftButton"
                 >
                   {isNew ? "Save Draft Proposal" : "Save Draft Changes"}
@@ -650,43 +650,43 @@ export function ChangeRequestForm({
                   variant="secondary"
                   className="w-full"
                   onClick={() => setIsPreviewOpen(true)}
-                  leftIcon={<Eye className="w-4 h-4" />}
+                  leftIcon={<Eye aria-hidden="true" className="w-4 h-4" />}
                   id="previewProposalButton"
                 >
                   Preview Client Proposal
                 </Button>
 
                 {isNew ? (
-                  <div className="pt-2 border-t border-slate-100">
+                  <div className="pt-2 border-t border-divider">
                     <Button
                       type="button"
                       variant="outline"
                       className="w-full opacity-60 cursor-not-allowed"
                       disabled={true}
-                      leftIcon={<Send className="w-4 h-4" />}
+                      leftIcon={<Send aria-hidden="true" className="w-4 h-4" />}
                       id="submitForApprovalButton"
                     >
                       Submit for Approval
                     </Button>
-                    <p className="text-[11px] text-slate-400 mt-1.5 text-center leading-tight" id="submitForApprovalHelpText">
+                    <p className="text-xs text-ink-3 mt-1.5 text-center leading-tight" id="submitForApprovalHelpText">
                       Client approval dispatch and signing links will be enabled once this draft is saved.
                     </p>
                   </div>
                 ) : (
-                  <div className="pt-2 border-t border-slate-100">
+                  <div className="pt-2 border-t border-divider">
                     <Button
                       type="button"
                       variant="primary"
-                      className="w-full bg-emerald-600 hover:bg-emerald-700 text-white"
+                      className="w-full bg-success hover:bg-success/90 text-on-brand"
                       onClick={handleSubmitForApproval}
                       isLoading={isPublishing}
                       disabled={isPublishing || isPending}
-                      leftIcon={<Send className="w-4 h-4" />}
+                      leftIcon={<Send aria-hidden="true" className="w-4 h-4" />}
                       id="submitForApprovalButton"
                     >
                       Submit for Approval
                     </Button>
-                    <p className="text-[11px] text-slate-500 mt-1.5 text-center leading-tight" id="submitForApprovalHelpText">
+                    <p className="text-xs text-ink-2 mt-1.5 text-center leading-tight" id="submitForApprovalHelpText">
                       Freezes draft into Version {((initialData?.currentVersion || 0) + 1)} and generates client sign-off link.
                     </p>
                   </div>

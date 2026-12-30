@@ -1,15 +1,13 @@
 import React from "react";
 import { Metadata } from "next";
-import Link from "next/link";
 import { getProjectById, getWorkspaceProjects } from "@/lib/data/projects";
 import { getProjectDeliverables } from "@/lib/data/deliverables";
 import { getWorkspaceContextOrRedirect } from "@/lib/data/auth-context";
 import { PageHeader } from "@/components/ui/PageHeader";
-import { Button } from "@/components/ui/Button";
-import { Card, CardContent } from "@/components/ui/Card";
+import { ButtonLink } from "@/components/ui/ButtonLink";
 import { EmptyState } from "@/components/ui/EmptyState";
 import { ChangeRequestForm } from "@/components/changes/ChangeRequestForm";
-import { Plus, ArrowLeft, FolderKanban } from "lucide-react";
+import { Plus, FolderKanban } from "lucide-react";
 
 export const metadata: Metadata = {
   title: "New Change Request - ScopeGuard",
@@ -33,22 +31,16 @@ export default async function NewChangePage({ searchParams }: NewChangePageProps
           title="New Change Request"
           description="Create a client-approved scope change order."
         />
-        <Card>
-          <CardContent className="pt-8 pb-8">
-            <EmptyState
-              icon={<FolderKanban className="w-10 h-10 text-slate-400" />}
-              title="No projects found"
-              description="A project contract baseline is required before creating scope change requests."
-              action={
-                <Link href="/projects/new">
-                  <Button variant="primary" leftIcon={<Plus className="w-4 h-4" />}>
-                    Create Project First
-                  </Button>
-                </Link>
-              }
-            />
-          </CardContent>
-        </Card>
+        <EmptyState
+          icon={<FolderKanban aria-hidden="true" className="h-6 w-6" />}
+          title="No projects found"
+          description="A project contract baseline is required before creating scope change requests."
+          action={
+            <ButtonLink href="/projects/new" leftIcon={<Plus className="h-4 w-4" aria-hidden="true" />}>
+              Create Project First
+            </ButtonLink>
+          }
+        />
       </div>
     );
   }
@@ -60,17 +52,9 @@ export default async function NewChangePage({ searchParams }: NewChangePageProps
 
   return (
     <div className="space-y-6">
-      <div className="flex items-center gap-2 text-xs text-slate-500">
-        <Link
-          href={`/projects/${project.id}/changes`}
-          className="hover:text-indigo-600 flex items-center gap-1"
-        >
-          <ArrowLeft className="w-3.5 h-3.5" />
-          <span>Back to Change Requests</span>
-        </Link>
-      </div>
-
       <PageHeader
+        backHref={`/projects/${project.id}/changes`}
+        backLabel="Back to Change Requests"
         title="Draft Change Request"
         description={`Propose a commercial scope adjustment for ${project.name} (${project.clientName}).`}
       />

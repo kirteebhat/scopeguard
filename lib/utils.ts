@@ -11,3 +11,7 @@ export function cn(...inputs: (ClassValue | ClassValue[])[]): string {
     .join(" ");
 }
 
+/** Ends a sentence with exactly one full stop, for names such as "Harbor & Co.". */
+export function endSentence(text: string): string {
+  return `${text.replace(/\.+$/, "")}.`;
+}

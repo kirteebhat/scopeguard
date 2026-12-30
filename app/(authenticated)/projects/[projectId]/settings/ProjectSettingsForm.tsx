@@ -154,8 +154,8 @@ export function ProjectSettingsForm({ project, userRole }: ProjectSettingsFormPr
   return (
     <Card className="mb-6">
       <CardHeader>
-        <CardTitle className="text-base text-slate-900 flex items-center gap-2">
-          <Sliders className="w-4 h-4 text-indigo-600" />
+        <CardTitle className="text-base text-ink flex items-center gap-2">
+          <Sliders aria-hidden="true" className="w-4 h-4 text-brand" />
           General Settings & Commercial Terms
         </CardTitle>
         <CardDescription className="text-xs">
@@ -170,14 +170,14 @@ export function ProjectSettingsForm({ project, userRole }: ProjectSettingsFormPr
               role={feedback.isError ? "alert" : "status"}
               className={`p-3.5 rounded-lg text-xs flex items-start gap-2.5 ${
                 feedback.isError
-                  ? "bg-rose-50 border border-rose-200 text-rose-800"
-                  : "bg-emerald-50 border border-emerald-200 text-emerald-800"
+                  ? "bg-danger-soft border border-danger/25 text-danger-ink"
+                  : "bg-success-soft border border-success/25 text-success-ink"
               }`}
             >
               {feedback.isError ? (
-                <AlertCircle className="w-4 h-4 shrink-0 text-rose-600 mt-0.5" />
+                <AlertCircle aria-hidden="true" className="w-4 h-4 shrink-0 text-danger mt-0.5" />
               ) : (
-                <CheckCircle2 className="w-4 h-4 shrink-0 text-emerald-600 mt-0.5" />
+                <CheckCircle2 aria-hidden="true" className="w-4 h-4 shrink-0 text-success mt-0.5" />
               )}
               <span>{feedback.text}</span>
             </div>
@@ -187,6 +187,7 @@ export function ProjectSettingsForm({ project, userRole }: ProjectSettingsFormPr
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <FormField label="Project Name" error={errors.name?.message} required>
               <Input
+                autoComplete="off"
                 {...register("name")}
                 placeholder="e.g. ScopeGuard SaaS MVP"
                 disabled={isPending}
@@ -196,6 +197,7 @@ export function ProjectSettingsForm({ project, userRole }: ProjectSettingsFormPr
 
             <FormField label="Client Name" error={errors.clientName?.message} required>
               <Input
+                autoComplete="off"
                 {...register("clientName")}
                 placeholder="e.g. Acme Corporation"
                 disabled={isPending}
@@ -212,6 +214,7 @@ export function ProjectSettingsForm({ project, userRole }: ProjectSettingsFormPr
               hint="Lead reviewer for proposal approvals (optional)"
             >
               <Input
+                autoComplete="off"
                 {...register("clientContactName")}
                 placeholder="e.g. Jonathan Miller"
                 disabled={isPending}
@@ -226,6 +229,7 @@ export function ProjectSettingsForm({ project, userRole }: ProjectSettingsFormPr
             >
               <Input
                 type="email"
+                autoComplete="off"
                 {...register("clientContactEmail")}
                 placeholder="e.g. jonathan@acme.com"
                 disabled={isPending}
@@ -285,22 +289,22 @@ export function ProjectSettingsForm({ project, userRole }: ProjectSettingsFormPr
             <Textarea
               {...register("description")}
               rows={3}
-              placeholder="Outline what was contracted in the original scope agreement..."
+              placeholder="Outline what was contracted in the original scope agreement…"
               disabled={isPending}
               id="projectDescriptionInput"
             />
           </FormField>
 
           {/* Financial Section */}
-          <div className="pt-2 border-t border-slate-100">
+          <div className="pt-2 border-t border-divider">
             <div className="flex items-center justify-between mb-3">
-              <span className="text-xs font-semibold text-slate-800 uppercase tracking-wider flex items-center gap-1.5">
-                <DollarSign className="w-3.5 h-3.5 text-indigo-600" />
+              <span className="text-xs font-semibold text-ink flex items-center gap-1.5">
+                <DollarSign aria-hidden="true" className="w-3.5 h-3.5 text-brand" />
                 Contract Financial Baselines
               </span>
               {isMember && (
-                <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[11px] font-medium bg-amber-50 text-amber-700 border border-amber-200">
-                  <Lock className="w-3 h-3" />
+                <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded text-xs font-medium bg-warning-soft text-warning-ink border border-warning/25">
+                  <Lock aria-hidden="true" className="w-3 h-3" />
                   Read-only for team members
                 </span>
               )}
@@ -308,10 +312,10 @@ export function ProjectSettingsForm({ project, userRole }: ProjectSettingsFormPr
 
             {isMember && (
               <div
-                className="mb-4 p-3 bg-slate-50 border border-slate-200 rounded-lg text-xs text-slate-600 flex items-start gap-2"
+                className="mb-4 p-3 bg-surface-2/60 border border-line rounded-lg text-xs text-ink-2 flex items-start gap-2"
                 data-testid="member-money-warning"
               >
-                <Lock className="w-4 h-4 text-slate-400 shrink-0 mt-0.5" />
+                <Lock aria-hidden="true" className="w-4 h-4 text-ink-3 shrink-0 mt-0.5" />
                 <span>
                   <strong>Access restricted:</strong> Only project managers and owners can modify contractual budget baselines, hourly rates, or currency.
                 </span>
@@ -372,13 +376,13 @@ export function ProjectSettingsForm({ project, userRole }: ProjectSettingsFormPr
           </div>
         </CardContent>
 
-        <CardFooter className="flex justify-end gap-3 bg-slate-50/50 border-t border-slate-100">
+        <CardFooter className="flex justify-end gap-3 bg-surface-2/40 border-t border-divider">
           <Button
             type="submit"
             variant="primary"
             isLoading={isPending}
             disabled={isPending}
-            leftIcon={<Save className="w-4 h-4" />}
+            leftIcon={<Save aria-hidden="true" className="w-4 h-4" />}
             id="saveProjectSettingsButton"
           >
             Save Settings

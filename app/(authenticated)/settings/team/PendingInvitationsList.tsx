@@ -110,32 +110,32 @@ export function PendingInvitationsList({
     <>
       <Card>
         <CardHeader>
-          <CardTitle className="text-sm font-semibold flex items-center justify-between text-slate-900">
+          <CardTitle className="text-sm font-semibold flex items-center justify-between text-ink">
             <span className="flex items-center gap-2">
-              <Mail className="w-4 h-4 text-indigo-600" />
+              <Mail aria-hidden="true" className="w-4 h-4 text-brand" />
               Pending Invitations ({activeInvitations.length})
             </span>
           </CardTitle>
-          <CardDescription className="text-xs text-slate-500">
+          <CardDescription className="text-xs text-ink-2">
             Outstanding invites awaiting acceptance. Links are valid for 7 days from generation.
           </CardDescription>
         </CardHeader>
-        <CardContent className="p-0 sm:p-6 sm:pt-0">
+        <CardContent className="p-0">
           {actionError && (
             <div
               role="alert"
-              className="m-4 sm:m-0 sm:mb-4 p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-800 text-xs flex items-start gap-2"
+              className="m-4 p-3 rounded-xl bg-danger-soft border border-danger/25 text-danger-ink text-xs flex items-start gap-2"
             >
-              <AlertCircle className="w-4 h-4 text-rose-600 shrink-0 mt-0.5" />
+              <AlertCircle aria-hidden="true" className="w-4 h-4 text-danger shrink-0 mt-0.5" />
               <span>{actionError}</span>
             </div>
           )}
 
           {invitations.length === 0 ? (
             <div className="p-8 text-center space-y-2">
-              <Clock className="w-6 h-6 text-slate-300 mx-auto" />
-              <p className="text-xs font-semibold text-slate-700">No pending invitations</p>
-              <p className="text-xs text-slate-400">
+              <Clock aria-hidden="true" className="w-6 h-6 text-faint mx-auto" />
+              <p className="text-xs font-semibold text-ink-2">No pending invitations</p>
+              <p className="text-xs text-ink-3">
                 New invites will appear here until accepted, expired, or revoked.
               </p>
             </div>
@@ -143,7 +143,7 @@ export function PendingInvitationsList({
             <>
               {/* Desktop Table View */}
               <div className="hidden sm:block overflow-x-auto">
-                <Table>
+                <Table containerClassName="rounded-none border-0 shadow-none">
                   <TableHeader>
                     <TableRow>
                       <TableHead>Recipient</TableHead>
@@ -160,31 +160,31 @@ export function PendingInvitationsList({
                       const isPendingState = inv.status === "pending";
                       return (
                         <TableRow key={inv.id}>
-                          <TableCell className="font-mono text-xs text-slate-900 font-medium">
+                          <TableCell className="font-mono text-xs text-ink font-medium">
                             {inv.email}
                           </TableCell>
                           <TableCell>
-                            <span className="text-[11px] font-semibold text-slate-700 capitalize">
+                            <span className="text-xs font-semibold text-ink-2 capitalize">
                               {inv.role}
                             </span>
                           </TableCell>
-                          <TableCell className="text-xs text-slate-600">
+                          <TableCell className="text-xs text-ink-2">
                             {inv.inviterName}
                           </TableCell>
-                          <TableCell className="text-xs text-slate-500">
-                            <span title={new Date(inv.lastSentAt).toLocaleString()}>
+                          <TableCell className="text-xs text-ink-2">
+                            <span title={new Date(inv.lastSentAt).toLocaleString()} suppressHydrationWarning>
                               {new Date(inv.lastSentAt).toLocaleDateString(undefined, {
                                 month: "short",
                                 day: "numeric",
                               })}
                             </span>
                             {inv.sendCount > 1 && (
-                              <span className="ml-1 text-[10px] text-slate-400 font-mono">
+                              <span className="ml-1 text-xs text-ink-3 font-mono">
                                 ({inv.sendCount}x)
                               </span>
                             )}
                           </TableCell>
-                          <TableCell className="text-xs text-slate-500">
+                          <TableCell className="text-xs text-ink-2" suppressHydrationWarning>
                             {new Date(inv.expiresAt).toLocaleDateString(undefined, {
                               month: "short",
                               day: "numeric",
@@ -207,9 +207,9 @@ export function PendingInvitationsList({
                                     onClick={() => handleResend(inv)}
                                     disabled={isPending}
                                     title="Resend email and generate a fresh link"
-                                    className="text-[11px] h-7 px-2 gap-1"
+                                    className="text-xs h-7 px-2 gap-1"
                                   >
-                                    <RefreshCw className={`w-3 h-3 ${isPending ? "animate-spin" : ""}`} />
+                                    <RefreshCw aria-hidden="true" className={`w-3 h-3 ${isPending ? "animate-spin" : ""}`} />
                                     Resend
                                   </Button>
                                   <Button
@@ -219,14 +219,14 @@ export function PendingInvitationsList({
                                     onClick={() => setRevokeTarget(inv)}
                                     disabled={isPending}
                                     title="Revoke this invitation"
-                                    className="text-[11px] h-7 px-2 text-rose-600 hover:text-rose-700 hover:border-rose-300"
+                                    className="text-xs h-7 px-2 text-danger hover:text-danger-ink hover:border-danger/45"
                                   >
-                                    <Trash2 className="w-3 h-3" />
+                                    <Trash2 aria-hidden="true" className="w-3 h-3" />
                                     Revoke
                                   </Button>
                                 </div>
                               ) : (
-                                <span className="text-[11px] text-slate-400 italic">No actions</span>
+                                <span className="text-xs text-ink-3 italic">No actions</span>
                               )}
                             </TableCell>
                           )}
@@ -238,13 +238,13 @@ export function PendingInvitationsList({
               </div>
 
               {/* Mobile Card View (Adaptable at 360px without horizontal overflow) */}
-              <div className="block sm:hidden divide-y divide-slate-100">
+              <div className="block sm:hidden divide-y divide-divider">
                 {invitations.map((inv) => {
                   const isPendingState = inv.status === "pending";
                   return (
                     <div key={inv.id} className="p-4 space-y-3">
                       <div className="flex items-center justify-between gap-2">
-                        <span className="font-mono text-xs font-semibold text-slate-900 truncate">
+                        <span className="font-mono text-xs font-semibold text-ink truncate">
                           {inv.email}
                         </span>
                         {inv.status === "pending" && <Badge variant="pending">Pending</Badge>}
@@ -253,18 +253,18 @@ export function PendingInvitationsList({
                         {inv.status === "expired" && <Badge variant="draft">Expired</Badge>}
                       </div>
 
-                      <div className="grid grid-cols-2 gap-2 text-xs text-slate-600">
+                      <div className="grid grid-cols-2 gap-2 text-xs text-ink-2">
                         <div>
-                          <span className="text-[10px] text-slate-400 block font-medium">Role</span>
+                          <span className="text-xs text-ink-3 block font-medium">Role</span>
                           <span className="capitalize font-medium">{inv.role}</span>
                         </div>
                         <div>
-                          <span className="text-[10px] text-slate-400 block font-medium">Invited By</span>
+                          <span className="text-xs text-ink-3 block font-medium">Invited By</span>
                           <span className="truncate block">{inv.inviterName}</span>
                         </div>
                         <div>
-                          <span className="text-[10px] text-slate-400 block font-medium">Sent</span>
-                          <span>
+                          <span className="text-xs text-ink-3 block font-medium">Sent</span>
+                          <span suppressHydrationWarning>
                             {new Date(inv.lastSentAt).toLocaleDateString(undefined, {
                               month: "short",
                               day: "numeric",
@@ -272,8 +272,8 @@ export function PendingInvitationsList({
                           </span>
                         </div>
                         <div>
-                          <span className="text-[10px] text-slate-400 block font-medium">Expires</span>
-                          <span>
+                          <span className="text-xs text-ink-3 block font-medium">Expires</span>
+                          <span suppressHydrationWarning>
                             {new Date(inv.expiresAt).toLocaleDateString(undefined, {
                               month: "short",
                               day: "numeric",
@@ -283,7 +283,7 @@ export function PendingInvitationsList({
                       </div>
 
                       {isOwnerOrManager && isPendingState && (
-                        <div className="flex items-center gap-2 pt-2 border-t border-slate-100">
+                        <div className="flex items-center gap-2 pt-2 border-t border-divider">
                           <Button
                             type="button"
                             variant="outline"
@@ -292,7 +292,7 @@ export function PendingInvitationsList({
                             disabled={isPending}
                             className="flex-1 text-xs h-8 gap-1.5"
                           >
-                            <RefreshCw className="w-3.5 h-3.5" />
+                            <RefreshCw aria-hidden="true" className="w-3.5 h-3.5" />
                             Resend / New Link
                           </Button>
                           <Button
@@ -301,9 +301,10 @@ export function PendingInvitationsList({
                             size="sm"
                             onClick={() => setRevokeTarget(inv)}
                             disabled={isPending}
-                            className="text-xs h-8 px-2.5 text-rose-600 hover:text-rose-700 hover:border-rose-300"
+                            className="text-xs h-8 px-2.5 text-danger hover:text-danger-ink hover:border-danger/45"
+                            aria-label={`Revoke invitation for ${inv.email}`}
                           >
-                            <Trash2 className="w-3.5 h-3.5" />
+                            <Trash2 aria-hidden="true" className="w-3.5 h-3.5" />
                           </Button>
                         </div>
                       )}
@@ -324,9 +325,9 @@ export function PendingInvitationsList({
         description="Are you sure you want to revoke this invitation? Any existing link will be immediately invalidated and cannot be used to join."
       >
         <div className="space-y-4">
-          <div className="p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs space-y-1">
-            <p className="font-semibold text-slate-800">Target Recipient:</p>
-            <p className="font-mono text-slate-600">{revokeTarget?.email}</p>
+          <div className="p-3 rounded-xl bg-surface-2/60 border border-line text-xs space-y-1">
+            <p className="font-semibold text-ink">Target Recipient:</p>
+            <p className="font-mono text-ink-2">{revokeTarget?.email}</p>
           </div>
 
           <div className="flex items-center justify-end gap-2 pt-2">
@@ -361,12 +362,12 @@ export function PendingInvitationsList({
         description="A fresh invitation link has been generated. The previous link has been revoked."
       >
         <div className="space-y-4">
-          <div className="p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs space-y-1">
-            <p className="font-semibold text-slate-800">Recipient:</p>
-            <p className="font-mono text-slate-600">{newLinkResult?.email}</p>
+          <div className="p-3 rounded-xl bg-surface-2/60 border border-line text-xs space-y-1">
+            <p className="font-semibold text-ink">Recipient:</p>
+            <p className="font-mono text-ink-2">{newLinkResult?.email}</p>
           </div>
 
-          <div className="p-3 rounded-xl bg-slate-100 border border-slate-200 font-mono text-xs break-all text-indigo-700 flex items-center justify-between gap-2">
+          <div className="p-3 rounded-xl bg-surface-2 border border-line font-mono text-xs break-all text-brand-ink flex items-center justify-between gap-2">
             <span className="truncate">{newLinkResult?.url}</span>
             <Button
               type="button"
@@ -377,12 +378,12 @@ export function PendingInvitationsList({
             >
               {copiedUrl === newLinkResult?.url ? (
                 <>
-                  <Check className="w-3 h-3 text-emerald-600" />
+                  <Check aria-hidden="true" className="w-3 h-3 text-success" />
                   Copied
                 </>
               ) : (
                 <>
-                  <Copy className="w-3 h-3" />
+                  <Copy aria-hidden="true" className="w-3 h-3" />
                   Copy
                 </>
               )}

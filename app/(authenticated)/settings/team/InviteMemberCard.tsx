@@ -85,9 +85,9 @@ export function InviteMemberCard({
     <>
       <Card>
         <CardHeader>
-          <CardTitle className="text-sm font-semibold flex items-center justify-between text-slate-900">
+          <CardTitle className="text-sm font-semibold flex items-center justify-between text-ink">
             <span className="flex items-center gap-2">
-              <UserPlus className="w-4 h-4 text-indigo-600" />
+              <UserPlus aria-hidden="true" className="w-4 h-4 text-brand" />
               Invite Team Members
             </span>
             <Button
@@ -97,11 +97,11 @@ export function InviteMemberCard({
               onClick={() => setIsPreviewOpen(true)}
               className="text-xs gap-1.5"
             >
-              <Eye className="w-3.5 h-3.5" />
+              <Eye aria-hidden="true" className="w-3.5 h-3.5" />
               Preview Email
             </Button>
           </CardTitle>
-          <CardDescription className="text-xs text-slate-500">
+          <CardDescription className="text-xs text-ink-2">
             Invite colleagues to collaborate in your workspace. Recipients receive a secure link to join.
           </CardDescription>
         </CardHeader>
@@ -114,14 +114,14 @@ export function InviteMemberCard({
                 aria-live="polite"
                 className={`p-3.5 rounded-xl text-xs flex items-start gap-2.5 ${
                   state.success
-                    ? "bg-emerald-50 border border-emerald-200 text-emerald-800"
-                    : "bg-rose-50 border border-rose-200 text-rose-800"
+                    ? "bg-success-soft border border-success/25 text-success-ink"
+                    : "bg-danger-soft border border-danger/25 text-danger-ink"
                 }`}
               >
                 {state.success ? (
-                  <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
+                  <CheckCircle2 aria-hidden="true" className="w-4 h-4 text-success shrink-0 mt-0.5" />
                 ) : (
-                  <AlertCircle className="w-4 h-4 text-rose-600 shrink-0 mt-0.5" />
+                  <AlertCircle aria-hidden="true" className="w-4 h-4 text-danger shrink-0 mt-0.5" />
                 )}
                 <span className="leading-relaxed font-medium">{state.message}</span>
               </div>
@@ -150,7 +150,7 @@ export function InviteMemberCard({
 
             {/* Role Selection */}
             <div>
-              <label className="text-xs font-semibold text-slate-700 block mb-2">
+              <label className="text-xs font-semibold text-ink-2 block mb-2">
                 Workspace Role
               </label>
 
@@ -158,10 +158,10 @@ export function InviteMemberCard({
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   {/* Member Role Option */}
                   <label
-                    className={`relative flex items-start p-3.5 rounded-xl border cursor-pointer transition-all ${
+                    className={`relative flex items-start p-3.5 rounded-xl border cursor-pointer transition-[border-color,background-color] ${
                       role === "member"
-                        ? "border-indigo-600 bg-indigo-50/40 ring-1 ring-indigo-600"
-                        : "border-slate-200 hover:border-slate-300 bg-white"
+                        ? "border-brand bg-brand-soft/40 ring-1 ring-brand"
+                        : "border-line hover:border-line-strong/70 bg-surface"
                     }`}
                   >
                     <input
@@ -174,11 +174,11 @@ export function InviteMemberCard({
                       className="sr-only"
                     />
                     <div className="space-y-1">
-                      <div className="flex items-center gap-1.5 font-medium text-xs text-slate-900">
-                        <UserCheck className="w-3.5 h-3.5 text-slate-600" />
+                      <div className="flex items-center gap-1.5 font-medium text-xs text-ink">
+                        <UserCheck aria-hidden="true" className="w-3.5 h-3.5 text-ink-2" />
                         Member
                       </div>
-                      <p className="text-[11px] text-slate-500 leading-normal">
+                      <p className="text-xs text-ink-2 leading-normal">
                         Can view assigned projects and draft change requests. Cannot publish proposals or view billing.
                       </p>
                     </div>
@@ -186,10 +186,10 @@ export function InviteMemberCard({
 
                   {/* Manager Role Option */}
                   <label
-                    className={`relative flex items-start p-3.5 rounded-xl border cursor-pointer transition-all ${
+                    className={`relative flex items-start p-3.5 rounded-xl border cursor-pointer transition-[border-color,background-color] ${
                       role === "manager"
-                        ? "border-indigo-600 bg-indigo-50/40 ring-1 ring-indigo-600"
-                        : "border-slate-200 hover:border-slate-300 bg-white"
+                        ? "border-brand bg-brand-soft/40 ring-1 ring-brand"
+                        : "border-line hover:border-line-strong/70 bg-surface"
                     }`}
                   >
                     <input
@@ -202,11 +202,11 @@ export function InviteMemberCard({
                       className="sr-only"
                     />
                     <div className="space-y-1">
-                      <div className="flex items-center gap-1.5 font-medium text-xs text-slate-900">
-                        <Shield className="w-3.5 h-3.5 text-indigo-600" />
+                      <div className="flex items-center gap-1.5 font-medium text-xs text-ink">
+                        <Shield aria-hidden="true" className="w-3.5 h-3.5 text-brand" />
                         Manager
                       </div>
-                      <p className="text-[11px] text-slate-500 leading-normal">
+                      <p className="text-xs text-ink-2 leading-normal">
                         Operational lead: can create projects, adjust budgets, and publish client proposals.
                       </p>
                     </div>
@@ -214,17 +214,17 @@ export function InviteMemberCard({
                 </div>
               ) : (
                 /* Manager View: Locked to Member only */
-                <div className="p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs flex items-center justify-between">
+                <div className="p-3 rounded-xl bg-surface-2/60 border border-line text-xs flex items-center justify-between">
                   <div className="flex items-center gap-2">
-                    <UserCheck className="w-4 h-4 text-slate-600" />
+                    <UserCheck aria-hidden="true" className="w-4 h-4 text-ink-2" />
                     <div>
-                      <span className="font-semibold text-slate-800">Member</span>
-                      <p className="text-[11px] text-slate-500">
+                      <span className="font-semibold text-ink">Member</span>
+                      <p className="text-xs text-ink-2">
                         Technical contributors and designers drafting change requests.
                       </p>
                     </div>
                   </div>
-                  <span className="text-[10px] text-slate-400 bg-slate-200/60 px-2 py-0.5 rounded font-medium">
+                  <span className="text-xs text-ink-3 bg-line/60 px-2 py-0.5 rounded font-medium">
                     Owner required for Manager role
                   </span>
                 </div>
@@ -240,45 +240,45 @@ export function InviteMemberCard({
                 disabled={isPending || !emails.trim()}
                 className="gap-2 text-xs"
               >
-                <Send className="w-3.5 h-3.5" />
-                {isPending ? "Sending Invitations..." : "Send Invitations"}
+                <Send aria-hidden="true" className="w-3.5 h-3.5" />
+                {isPending ? "Sending Invitations…" : "Send Invitations"}
               </Button>
             </div>
 
             {/* Per-Email Dispatch Results */}
             {state?.results && state.results.length > 0 && (
-              <div className="mt-4 pt-4 border-t border-slate-100 space-y-2">
-                <p className="text-xs font-semibold text-slate-700">Dispatch Details</p>
-                <div className="divide-y divide-slate-100 border border-slate-200 rounded-xl overflow-hidden bg-slate-50/50">
+              <div className="mt-4 pt-4 border-t border-divider space-y-2">
+                <p className="text-xs font-semibold text-ink-2">Dispatch Details</p>
+                <div className="divide-y divide-divider border border-line rounded-xl overflow-hidden bg-surface-2/40">
                   {state.results.map((res, idx) => (
                     <div
                       key={idx}
                       className="p-3 text-xs flex flex-col sm:flex-row sm:items-center justify-between gap-2"
                     >
                       <div className="flex items-center gap-2 min-w-0">
-                        <span className="font-mono text-slate-800 truncate">{res.email}</span>
+                        <span className="font-mono text-ink truncate">{res.email}</span>
                         {res.status === "sent" && (
-                          <Badge variant="success" className="text-[10px]">
+                          <Badge variant="success" className="text-xs">
                             Sent
                           </Badge>
                         )}
                         {res.status === "not_configured" && (
-                          <Badge variant="warning" className="text-[10px]">
+                          <Badge variant="warning" className="text-xs">
                             Email Not Configured
                           </Badge>
                         )}
                         {res.status === "already_member" && (
-                          <Badge variant="default" className="text-[10px]">
+                          <Badge variant="default" className="text-xs">
                             Already Member
                           </Badge>
                         )}
                         {res.status === "already_invited" && (
-                          <Badge variant="pending" className="text-[10px]">
+                          <Badge variant="pending" className="text-xs">
                             Pending Invite Exists
                           </Badge>
                         )}
                         {res.status === "failed" && (
-                          <Badge variant="error" className="text-[10px]">
+                          <Badge variant="error" className="text-xs">
                             Failed
                           </Badge>
                         )}
@@ -286,7 +286,7 @@ export function InviteMemberCard({
 
                       <div className="flex items-center gap-2 shrink-0">
                         {res.message && (
-                          <span className="text-[11px] text-slate-500">{res.message}</span>
+                          <span className="text-xs text-ink-2">{res.message}</span>
                         )}
                         {res.inviteUrl && (
                           <Button
@@ -294,16 +294,16 @@ export function InviteMemberCard({
                             variant="outline"
                             size="sm"
                             onClick={() => handleCopyLink(res.inviteUrl!)}
-                            className="text-[11px] h-7 gap-1 px-2 font-mono"
+                            className="text-xs h-7 gap-1 px-2 font-mono"
                           >
                             {copiedLink === res.inviteUrl ? (
                               <>
-                                <Check className="w-3 h-3 text-emerald-600" />
+                                <Check aria-hidden="true" className="w-3 h-3 text-success" />
                                 Copied
                               </>
                             ) : (
                               <>
-                                <Copy className="w-3 h-3" />
+                                <Copy aria-hidden="true" className="w-3 h-3" />
                                 Copy Link
                               </>
                             )}
@@ -328,11 +328,11 @@ export function InviteMemberCard({
         className="max-w-2xl"
       >
         <div className="space-y-4">
-          <div className="p-3 rounded-lg bg-slate-100 text-slate-600 text-xs font-mono border border-slate-200">
+          <div className="p-3 rounded-lg bg-surface-2 text-ink-2 text-xs font-mono border border-line">
             <strong>Subject:</strong> {currentUserName} invited you to join {workspaceName} on ScopeGuard
           </div>
           <div
-            className="border border-slate-200 rounded-xl overflow-hidden bg-slate-50 max-h-[500px] overflow-y-auto"
+            className="border border-line rounded-xl overflow-hidden bg-surface-2/60 max-h-[500px] overflow-y-auto"
             dangerouslySetInnerHTML={{ __html: previewHtml }}
           />
           <div className="flex justify-end pt-2">

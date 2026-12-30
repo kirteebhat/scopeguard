@@ -1,11 +1,11 @@
 import React, { Suspense } from "react";
 import { Metadata } from "next";
-import Link from "next/link";
 import { getWorkspaceProjects } from "@/lib/data/projects";
 import { getWorkspaceContextOrRedirect } from "@/lib/data/auth-context";
 import { PageHeader } from "@/components/ui/PageHeader";
-import { Button } from "@/components/ui/Button";
+import { ButtonLink } from "@/components/ui/ButtonLink";
 import { Plus } from "lucide-react";
+import { Skeleton } from "@/components/ui/Skeleton";
 import { ProjectsClientList } from "./ProjectsClientList";
 
 export const metadata: Metadata = {
@@ -25,16 +25,14 @@ export default async function ProjectsPage() {
         description="Manage project baselines, deliverable milestones, and change proposals."
         actions={
           canCreate ? (
-            <Link href="/projects/new">
-              <Button variant="primary" leftIcon={<Plus className="w-4 h-4" />} id="newProjectButton">
-                New Project
-              </Button>
-            </Link>
+            <ButtonLink href="/projects/new" leftIcon={<Plus className="w-4 h-4" aria-hidden="true" />} id="newProjectButton">
+              New Project
+            </ButtonLink>
           ) : undefined
         }
       />
 
-      <Suspense fallback={<div className="h-40 bg-slate-100 rounded-xl animate-pulse" />}>
+      <Suspense fallback={<Skeleton className="h-64 w-full rounded-2xl" />}>
         <ProjectsClientList initialProjects={projects} canCreate={canCreate} />
       </Suspense>
     </div>

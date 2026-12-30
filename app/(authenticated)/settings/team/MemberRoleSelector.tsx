@@ -31,7 +31,7 @@ export function MemberRoleSelector({
     return (
       <div className="flex items-center gap-2">
         <Badge variant="info">Owner</Badge>
-        <span className="text-[11px] text-slate-500 italic">Primary Administrator</span>
+        <span className="text-xs text-ink-2 italic">Primary Administrator</span>
       </div>
     );
   }
@@ -75,7 +75,7 @@ export function MemberRoleSelector({
       )}
 
       {state?.message && !state.success && (
-        <span className="text-[11px] text-rose-600 font-medium">
+        <span className="text-xs text-danger font-medium">
           {state.message}
         </span>
       )}

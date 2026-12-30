@@ -45,35 +45,36 @@ export function ProposalEmailHistory({
   }
 
   return (
-    <Card className="border-slate-200 shadow-none">
+    <Card className="border-line shadow-none">
       <CardHeader className="flex flex-row items-center justify-between pb-3">
-        <CardTitle className="text-xs font-semibold text-slate-900 flex items-center gap-1.5">
-          <Mail className="w-3.5 h-3.5 text-indigo-600" />
+        <CardTitle className="text-xs font-semibold text-ink flex items-center gap-1.5">
+          <Mail aria-hidden="true" className="w-3.5 h-3.5 text-brand" />
           Proposal Email History
         </CardTitle>
         <Button
+          aria-label="Refresh email history"
           type="button"
           variant="ghost"
           size="sm"
           onClick={loadHistory}
           disabled={isPending}
-          className="h-7 px-2 text-slate-500 hover:text-slate-800"
+          className="h-7 px-2 text-ink-2 hover:text-ink"
           title="Refresh delivery history"
         >
-          <RefreshCw className={`w-3 h-3 ${isPending ? "animate-spin text-indigo-600" : ""}`} />
+          <RefreshCw aria-hidden="true" className={`w-3 h-3 ${isPending ? "animate-spin text-brand" : ""}`} />
         </Button>
       </CardHeader>
       <CardContent className="pt-0 pb-4">
         {emails.length === 0 ? (
-          <div className="text-center py-4 px-2 bg-slate-50 rounded-xl border border-dashed border-slate-200">
-            <Mail className="w-6 h-6 text-slate-300 mx-auto mb-1.5" />
-            <p className="text-xs font-medium text-slate-700">No emails sent yet</p>
-            <p className="text-[11px] text-slate-500 mt-0.5">
+          <div className="text-center py-4 px-2 bg-surface-2/60 rounded-xl border border-dashed border-line">
+            <Mail aria-hidden="true" className="w-6 h-6 text-faint mx-auto mb-1.5" />
+            <p className="text-xs font-medium text-ink-2">No emails sent yet</p>
+            <p className="text-xs text-ink-2 mt-0.5">
               Use &ldquo;Send to client&rdquo; to dispatch a formal proposal email directly.
             </p>
           </div>
         ) : (
-          <div className="divide-y divide-slate-100 text-xs">
+          <div className="divide-y divide-divider text-xs">
             {emails.map((attempt) => {
               const formattedDate = new Date(attempt.createdAt).toLocaleDateString(undefined, {
                 month: "short",
@@ -86,11 +87,11 @@ export function ProposalEmailHistory({
                 <div key={attempt.id} className="py-2.5 space-y-1.5 first:pt-0 last:pb-0">
                   <div className="flex items-center justify-between gap-2">
                     <div className="flex items-center gap-2 min-w-0">
-                      <span className="font-mono text-slate-800 font-medium truncate">
+                      <span className="font-mono text-ink font-medium truncate">
                         {attempt.recipientEmailMasked}
                       </span>
                       {attempt.recipientName && (
-                        <span className="text-slate-500 text-[11px] truncate">
+                        <span className="text-ink-2 text-xs truncate">
                           ({attempt.recipientName})
                         </span>
                       )}
@@ -106,23 +107,23 @@ export function ProposalEmailHistory({
                     </div>
                   </div>
 
-                  <div className="flex items-center justify-between text-[11px] text-slate-500">
+                  <div className="flex items-center justify-between text-xs text-ink-2">
                     <span className="flex items-center gap-1">
-                      <Clock className="w-3 h-3 text-slate-400" />
+                      <Clock aria-hidden="true" className="w-3 h-3 text-ink-3" />
                       {formattedDate} • by {attempt.senderName || "Team"}
                     </span>
 
                     {attempt.personalNotePresent && (
-                      <span className="inline-flex items-center gap-1 text-indigo-600 bg-indigo-50 px-1.5 py-0.5 rounded text-[10px]">
-                        <MessageSquare className="w-2.5 h-2.5" />
+                      <span className="inline-flex items-center gap-1 text-brand bg-brand-soft px-1.5 py-0.5 rounded text-xs">
+                        <MessageSquare aria-hidden="true" className="w-2.5 h-2.5" />
                         With Note
                       </span>
                     )}
                   </div>
 
                   {attempt.status === "failed" && attempt.errorCode && (
-                    <div className="flex items-center gap-1.5 text-[11px] text-rose-600 bg-rose-50 px-2 py-1 rounded">
-                      <AlertCircle className="w-3 h-3 shrink-0" />
+                    <div className="flex items-center gap-1.5 text-xs text-danger bg-danger-soft px-2 py-1 rounded">
+                      <AlertCircle aria-hidden="true" className="w-3 h-3 shrink-0" />
                       <span>Reason: {attempt.errorCode.replace(/_/g, " ")}</span>
                     </div>
                   )}

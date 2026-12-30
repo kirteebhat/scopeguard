@@ -1,12 +1,13 @@
 "use client";
 
-import React, { useEffect } from "react";
+import React, { useEffect, useRef } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { motion, AnimatePresence, useReducedMotion } from "motion/react";
+import { motion, AnimatePresence } from "motion/react";
 import { cn } from "@/lib/utils";
 import { Shield, X, LogOut } from "lucide-react";
-import { NAV_ITEMS } from "./Sidebar";
+import { NAV_SECTIONS, getActiveHref } from "./Sidebar";
+import { Avatar } from "./Avatar";
 
 export interface MobileNavProps {
   isOpen: boolean;
@@ -20,33 +21,50 @@ export interface MobileNavProps {
 export function MobileNav({
   isOpen,
   onClose,
-  workspaceName = "Acme Agency",
-  userEmail = "founder@acme.agency",
-  userRole = "owner",
+  workspaceName = "Workspace",
+  userEmail = "",
+  userRole = "member",
   onLogout,
 }: MobileNavProps) {
   const pathname = usePathname();
-  const shouldReduceMotion = useReducedMotion();
+  const activeHref = getActiveHref(pathname);
+  const drawerRef = useRef<HTMLDivElement>(null);
+  const closeRef = useRef<HTMLButtonElement>(null);
 
+  // Scroll lock, Escape, focus trap and focus restore while the drawer is open.
   useEffect(() => {
     if (!isOpen) return;
 
+    const previous = document.activeElement as HTMLElement | null;
+    const origOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    closeRef.current?.focus();
+
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") onClose();
+      if (e.key !== "Tab" || !drawerRef.current) return;
+      const focusable = drawerRef.current.querySelectorAll<HTMLElement>("a[href], button:not([disabled])");
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last?.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first?.focus();
+      }
     };
 
     document.addEventListener("keydown", handleKeyDown);
-    const origOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-
     return () => {
       document.removeEventListener("keydown", handleKeyDown);
       document.body.style.overflow = origOverflow;
+      previous?.focus();
     };
   }, [isOpen, onClose]);
 
   // Close automatically on route change
-  const prevPathnameRef = React.useRef(pathname);
+  const prevPathnameRef = useRef(pathname);
   useEffect(() => {
     if (prevPathnameRef.current !== pathname) {
       prevPathnameRef.current = pathname;
@@ -63,108 +81,95 @@ export function MobileNav({
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            transition={shouldReduceMotion ? { duration: 0 } : { duration: 0.2 }}
-            className="fixed inset-0 bg-slate-900/50 backdrop-blur-xs"
+            transition={{ duration: 0.2 }}
+            className="fixed inset-0 bg-overlay"
             onClick={onClose}
             aria-hidden="true"
           />
 
           {/* Drawer */}
           <motion.div
+            ref={drawerRef}
             role="dialog"
             aria-modal="true"
             aria-label="Mobile Navigation"
-            initial={shouldReduceMotion ? { opacity: 0 } : { x: "-100%" }}
-            animate={{ opacity: 1, x: 0 }}
-            exit={shouldReduceMotion ? { opacity: 0 } : { x: "-100%" }}
-            transition={
-              shouldReduceMotion
-                ? { duration: 0 }
-                : { type: "spring", damping: 30, stiffness: 300 }
-            }
-            className="fixed inset-y-0 left-0 z-50 w-72 max-w-[80vw] bg-white shadow-2xl flex flex-col justify-between"
+            initial={{ x: "-100%" }}
+            animate={{ x: 0 }}
+            exit={{ x: "-100%", transition: { duration: 0.18 } }}
+            transition={{ type: "spring", damping: 34, stiffness: 340 }}
+            className="fixed inset-y-0 left-0 z-50 flex w-80 max-w-[85vw] flex-col overscroll-contain bg-sidebar shadow-pop"
           >
-            <div>
-              {/* Header */}
-              <div className="flex items-center justify-between p-4 border-b border-slate-100">
-                <div className="flex items-center gap-2">
-                  <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-indigo-600 text-white shadow-xs">
-                    <Shield className="w-4 h-4" />
-                  </div>
-                  <span className="text-base font-bold text-slate-900">ScopeGuard</span>
-                </div>
-                <button
-                  type="button"
-                  onClick={onClose}
-                  aria-label="Close menu"
-                  className="p-1.5 rounded-lg text-slate-400 hover:text-slate-600 hover:bg-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 transition-colors"
-                >
-                  <X className="w-5 h-5" />
-                </button>
-              </div>
-
-              {/* Workspace info */}
-              <div className="px-4 py-3 bg-slate-50 border-b border-slate-100 flex items-center justify-between">
-                <span className="text-xs font-semibold text-slate-800 truncate">
-                  {workspaceName}
+            <div className="flex h-16 shrink-0 items-center justify-between px-4">
+              <div className="flex items-center gap-2.5">
+                <span aria-hidden="true" className="flex h-9 w-9 items-center justify-center rounded-lg bg-brand text-on-brand">
+                  <Shield aria-hidden="true" className="h-5 w-5" />
                 </span>
-                <span className="text-[10px] font-bold uppercase tracking-wider px-1.5 py-0.5 rounded bg-indigo-50 text-indigo-700 border border-indigo-100">
-                  {userRole}
+                <span className="font-display text-lg font-extrabold tracking-[-0.02em] text-ink" translate="no">
+                  ScopeGuard
                 </span>
               </div>
-
-              {/* Nav links */}
-              <nav className="p-3 space-y-1" aria-label="Mobile Navigation Links">
-                {NAV_ITEMS.map((item) => {
-                  const isActive =
-                    pathname === item.href || pathname?.startsWith(item.href + "/");
-                  const Icon = item.icon;
-
-                  return (
-                    <Link
-                      key={item.href}
-                      href={item.href}
-                      aria-current={isActive ? "page" : undefined}
-                      className={cn(
-                        "flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-sm font-medium transition-colors",
-                        isActive
-                          ? "bg-indigo-50 text-indigo-700 font-semibold"
-                          : "text-slate-600 hover:bg-slate-50 hover:text-slate-900"
-                      )}
-                    >
-                      <Icon
-                        className={cn(
-                          "w-4 h-4 shrink-0",
-                          isActive ? "text-indigo-600" : "text-slate-400"
-                        )}
-                      />
-                      <span>{item.label}</span>
-                    </Link>
-                  );
-                })}
-              </nav>
+              <button
+                ref={closeRef}
+                type="button"
+                onClick={onClose}
+                aria-label="Close menu"
+                className="flex h-11 w-11 items-center justify-center rounded-lg text-ink-2 hover:bg-surface-2 hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"
+              >
+                <X className="h-5 w-5" aria-hidden="true" />
+              </button>
             </div>
 
-            {/* User profile & logout */}
-            <div className="p-4 border-t border-slate-100 bg-slate-50">
-              <div className="flex items-center justify-between">
-                <div className="min-w-0 pr-2">
-                  <p className="text-xs font-semibold text-slate-900 truncate">
-                    {userEmail}
-                  </p>
-                  <p className="text-[10px] text-slate-500 capitalize">
-                    Role: {userRole}
-                  </p>
+            <div className="mx-3 rounded-xl bg-surface-2/60 px-3 py-2.5">
+              <p className="truncate text-sm font-semibold text-ink">{workspaceName}</p>
+              <p className="text-xs capitalize text-ink-2">{userRole} access</p>
+            </div>
+
+            <nav className="flex-1 overflow-y-auto px-3 py-4" aria-label="Mobile Navigation Links">
+              {NAV_SECTIONS.map((section) => (
+                <div key={section.label} className="mb-5">
+                  <p className="mb-1.5 px-3 text-xs font-medium text-ink-3">{section.label}</p>
+                  <ul className="space-y-1">
+                    {section.items.map((item) => {
+                      const isActive = activeHref === item.href;
+                      const Icon = item.icon;
+                      return (
+                        <li key={item.href}>
+                          <Link
+                            href={item.href}
+                            aria-current={isActive ? "page" : undefined}
+                            onClick={isActive ? onClose : undefined}
+                            className={cn(
+                              "flex min-h-11 items-center gap-3 rounded-lg px-3 text-sm transition-colors",
+                              isActive
+                                ? "bg-brand-soft font-semibold text-brand-ink"
+                                : "font-medium text-ink-2 hover:bg-surface-2 hover:text-ink"
+                            )}
+                          >
+                            <Icon className={cn("h-[18px] w-[18px] shrink-0", isActive ? "text-brand" : "text-ink-3")} />
+                            <span>{item.label}</span>
+                          </Link>
+                        </li>
+                      );
+                    })}
+                  </ul>
                 </div>
-                <button
-                  type="button"
-                  onClick={onLogout || (() => {})}
-                  aria-label="Log out of application"
-                  className="p-1.5 rounded-md text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-500"
-                >
-                  <LogOut className="w-4 h-4" />
-                </button>
+              ))}
+            </nav>
+
+            <div className="flex shrink-0 items-center gap-2.5 border-t border-line p-4 pb-safe">
+              <Avatar email={userEmail} />
+              <div className="min-w-0 flex-1">
+                <p className="truncate text-xs font-semibold text-ink">{userEmail}</p>
+                <p className="text-xs capitalize text-ink-2">{userRole}</p>
               </div>
+              <button
+                type="button"
+                onClick={onLogout}
+                aria-label="Log out of application"
+                className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg text-ink-3 transition-colors hover:bg-danger-soft hover:text-danger-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-danger"
+              >
+                <LogOut className="h-4 w-4" aria-hidden="true" />
+              </button>
             </div>
           </motion.div>
         </div>

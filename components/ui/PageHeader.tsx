@@ -25,35 +25,35 @@ export function PageHeader({
   return (
     <div
       className={cn(
-        "flex flex-col gap-4 pb-6 border-b border-slate-200 sm:flex-row sm:items-center sm:justify-between",
+        "flex flex-col gap-4 pb-1 sm:flex-row sm:items-end sm:justify-between",
         className
       )}
     >
-      <div className="space-y-1">
+      <div className="min-w-0 space-y-1.5">
         {backHref && (
           <Link
             href={backHref}
-            className="inline-flex items-center gap-1 text-xs font-medium text-slate-500 hover:text-indigo-600 transition-colors mb-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 rounded"
+            className="group inline-flex min-h-8 items-center gap-1 rounded-md text-sm font-medium text-ink-2 transition-colors hover:text-brand-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"
           >
-            <ChevronLeft className="w-3.5 h-3.5" />
+            <ChevronLeft aria-hidden="true" className="w-4 h-4 transition-transform duration-200 ease-out group-hover:-translate-x-0.5" />
             <span>{backLabel}</span>
           </Link>
         )}
-        <div className="flex items-center gap-3">
-          <h1 className="text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
+        <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
+          <h1 className="text-3xl font-extrabold leading-tight tracking-[-0.03em] text-ink break-words sm:text-4xl">
             {title}
           </h1>
           {badge}
         </div>
         {description && (
-          <p className="text-sm text-slate-500 leading-relaxed max-w-2xl">
+          <p className="max-w-2xl text-base leading-relaxed text-ink-2">
             {description}
           </p>
         )}
       </div>
 
       {actions && (
-        <div className="flex items-center gap-2.5 flex-wrap sm:flex-nowrap">
+        <div className="flex flex-wrap items-center gap-2.5 sm:shrink-0">
           {actions}
         </div>
       )}

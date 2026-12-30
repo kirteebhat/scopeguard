@@ -9,18 +9,9 @@ import { Select } from "@/components/ui/Select";
 import { Button } from "@/components/ui/Button";
 import { Badge } from "@/components/ui/Badge";
 import { EmptyState } from "@/components/ui/EmptyState";
-import { Card, CardContent } from "@/components/ui/Card";
-import {
-  Search,
-  Filter,
-  ArrowUpDown,
-  FolderKanban,
-  Calendar,
-  ArrowRight,
-  TrendingUp,
-  FileQuestion,
-  Plus,
-} from "lucide-react";
+import { ButtonLink } from "@/components/ui/ButtonLink";
+import { ScopeLine, ScopeLegend } from "@/components/projects/ScopeLine";
+import { Search, FolderKanban, ArrowRight, Plus } from "lucide-react";
 
 import { useSearchParams, useRouter, usePathname } from "next/navigation";
 
@@ -124,51 +115,45 @@ export function ProjectsClientList({ initialProjects, canCreate }: ProjectsClien
 
   if (initialProjects.length === 0) {
     return (
-      <Card>
-        <CardContent className="pt-8 pb-8">
-          <EmptyState
-            icon={<FolderKanban className="w-10 h-10 text-slate-400" />}
-            title="No projects yet"
-            description="Create your first client contract baseline with budget, currency, and deliverable targets."
-            action={
-              canCreate ? (
-                <Link href="/projects/new">
-                  <Button variant="primary" leftIcon={<Plus className="w-4 h-4" />}>
-                    Create Project
-                  </Button>
-                </Link>
-              ) : undefined
-            }
-          />
-        </CardContent>
-      </Card>
+      <EmptyState
+        icon={<FolderKanban aria-hidden="true" className="h-6 w-6" />}
+        title="No projects yet"
+        description="Create your first client contract baseline with budget, currency, and deliverable targets."
+        action={
+          canCreate ? (
+            <ButtonLink href="/projects/new" leftIcon={<Plus className="h-4 w-4" aria-hidden="true" />}>
+              Create Project
+            </ButtonLink>
+          ) : undefined
+        }
+      />
     );
   }
 
   return (
     <div className="space-y-4">
       {/* Search, Filter, Sort Toolbar */}
-      <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 bg-white p-3.5 rounded-xl border border-slate-200/80 shadow-xs">
+      <div className="flex flex-col gap-2.5 md:flex-row md:items-center">
         <div className="relative flex-1">
-          <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
+          <Search aria-hidden="true" className="pointer-events-none absolute left-3.5 top-1/2 z-10 h-4 w-4 -translate-y-1/2 text-ink-3" />
           <Input
-            type="text"
-            placeholder="Search projects or clients..."
+            type="search"
+            name="search"
+            autoComplete="off"
+            placeholder="Search projects or clients…"
             value={search}
             onChange={(e) => handleSearchChange(e.target.value)}
-            className="pl-9 h-9 text-xs"
+            className="pl-10"
             id="projectSearchInput"
             aria-label="Search projects or clients"
           />
         </div>
 
-        <div className="flex items-center gap-2">
-          <div className="flex items-center gap-1.5 min-w-[140px]">
-            <Filter className="w-3.5 h-3.5 text-slate-400 shrink-0" />
+        <div className="grid grid-cols-2 gap-2.5 md:flex">
+          <div className="md:w-44">
             <Select
               value={statusFilter}
               onChange={(e) => handleStatusChange(e.target.value)}
-              className="h-9 text-xs py-1"
               id="projectStatusFilter"
               aria-label="Filter projects by status"
             >
@@ -179,13 +164,10 @@ export function ProjectsClientList({ initialProjects, canCreate }: ProjectsClien
               <option value="archived">Archived</option>
             </Select>
           </div>
-
-          <div className="flex items-center gap-1.5 min-w-[150px]">
-            <ArrowUpDown className="w-3.5 h-3.5 text-slate-400 shrink-0" />
+          <div className="md:w-52">
             <Select
               value={sortBy}
               onChange={(e) => handleSortChange(e.target.value as SortOption)}
-              className="h-9 text-xs py-1"
               id="projectSortBy"
               aria-label="Sort projects"
             >
@@ -201,126 +183,111 @@ export function ProjectsClientList({ initialProjects, canCreate }: ProjectsClien
 
       {/* Zero matches state */}
       {filteredProjects.length === 0 ? (
-        <Card>
-          <CardContent className="pt-8 pb-8">
-            <EmptyState
-              icon={<Search className="w-8 h-8 text-slate-400" />}
-              title="No matching projects"
-              description="No projects match your current search query or status filter."
-              action={
-                <Button
-                  variant="secondary"
-                  onClick={handleClearFilters}
-                >
-                  Clear Filters
-                </Button>
-              }
-            />
-          </CardContent>
-        </Card>
+        <EmptyState
+          icon={<Search aria-hidden="true" className="h-6 w-6" />}
+          title="No matching projects"
+          description="No projects match your current search query or status filter."
+          action={
+            <Button variant="secondary" onClick={handleClearFilters}>
+              Clear Filters
+            </Button>
+          }
+        />
       ) : (
-        /* Project Cards Grid / Table */
-        <div className="grid grid-cols-1 gap-3.5">
-          {filteredProjects.map((project) => {
+        <ul className="panel divide-y divide-divider overflow-hidden">
+          {filteredProjects.map((project, index) => {
             const hasApprovedExtra = project.approvedExtraMinor > 0;
             const hasExtendedDeadline = project.deltaDays > 0;
             const hasPending = project.pendingRequestsCount > 0;
 
             return (
-              <div
+              <li
                 key={project.id}
-                className="bg-white border border-slate-200/90 rounded-xl p-4 sm:p-5 hover:border-indigo-300 hover:shadow-xs transition-all flex flex-col md:flex-row md:items-center justify-between gap-4"
+                className="group relative grid gap-4 p-5 transition-colors hover:bg-surface-2/40 sm:px-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)_auto] lg:items-center lg:gap-8"
               >
-                {/* Left: Project identity & client */}
-                <div className="space-y-1.5 min-w-0 md:max-w-md">
-                  <div className="flex items-center gap-2 flex-wrap">
+                {/* Identity */}
+                <div className="min-w-0 space-y-1.5">
+                  <h2 className="text-base font-bold tracking-tight">
+                    {/* The stretched link makes the whole row open the project. */}
                     <Link
                       href={`/projects/${project.id}`}
-                      className="text-base font-semibold text-slate-900 hover:text-indigo-600 transition-colors truncate"
+                      className="break-words text-ink after:absolute after:inset-0 hover:text-brand-ink"
                     >
                       {project.name}
                     </Link>
+                  </h2>
+                  <p className="text-sm text-ink-2">
+                    Client: <span className="font-medium text-ink">{project.clientName}</span>
+                  </p>
+                  <div className="flex flex-wrap items-center gap-2 pt-0.5">
                     {getStatusBadge(project.status)}
                     {hasPending && (
-                      <span className="inline-flex items-center gap-1 text-[11px] font-medium text-amber-700 bg-amber-50 border border-amber-200 px-2 py-0.5 rounded-full">
-                        <FileQuestion className="w-3 h-3" />
+                      <Badge variant="pending">
                         {project.pendingRequestsCount} Pending Proposal
                         {project.pendingRequestsCount > 1 ? "s" : ""}
-                      </span>
+                      </Badge>
                     )}
                   </div>
-                  <p className="text-xs text-slate-500 flex items-center gap-2">
-                    <span>Client: <strong className="text-slate-700 font-medium">{project.clientName}</strong></span>
-                    <span>•</span>
-                    <span>Currency: <strong className="text-slate-700 font-medium">{project.currency}</strong></span>
-                  </p>
                 </div>
 
-                {/* Center / Financials */}
-                <div className="grid grid-cols-2 sm:grid-cols-3 gap-4 text-xs shrink-0 py-2 md:py-0 border-y md:border-y-0 border-slate-100">
-                  {/* Budget */}
-                  <div>
-                    <span className="text-[11px] text-slate-400 block font-medium">Original Budget</span>
-                    <span className="font-semibold text-slate-800 text-sm">
-                      {formatMinorToCurrency(project.budgetMinor, project.currency)}
-                    </span>
-                    {hasApprovedExtra && (
-                      <span className="text-[11px] font-medium text-emerald-600 flex items-center gap-0.5 mt-0.5">
-                        <TrendingUp className="w-3 h-3" />
-                        +{formatMinorToCurrency(project.approvedExtraMinor, project.currency)}
-                      </span>
-                    )}
-                  </div>
-
-                  {/* Revised Total */}
-                  <div>
-                    <span className="text-[11px] text-slate-400 block font-medium">Revised Total</span>
-                    <span className="font-bold text-slate-950 text-sm">
-                      {formatMinorToCurrency(project.revisedBudgetMinor, project.currency)}
-                    </span>
-                    <span className="text-[10px] text-slate-400 block mt-0.5">
-                      {hasApprovedExtra ? "Includes approved changes" : "Baseline"}
-                    </span>
-                  </div>
-
-                  {/* Timeline */}
-                  <div className="col-span-2 sm:col-span-1">
-                    <span className="text-[11px] text-slate-400 block font-medium">Deadline</span>
-                    <div className="flex items-center gap-1.5">
-                      <span className="font-semibold text-slate-800 text-sm">
-                        {project.revisedDeadline || project.originalDeadline}
-                      </span>
-                      {hasExtendedDeadline && (
-                        <span className="text-[10px] font-semibold bg-rose-50 text-rose-700 border border-rose-200 px-1.5 py-0.2 rounded">
-                          +{project.deltaDays}d
-                        </span>
+                {/* Scope and schedule */}
+                <div className="min-w-0 space-y-3">
+                  <ScopeLine
+                    baselineMinor={project.budgetMinor}
+                    approvedMinor={project.approvedExtraMinor}
+                    pendingMinor={project.pendingExtraMinor}
+                    currency={project.currency}
+                    index={index}
+                  />
+                  <dl className="grid grid-cols-2 gap-x-4 gap-y-3 text-sm sm:grid-cols-3">
+                    <div>
+                      <dt className="text-xs text-ink-3">Original Budget</dt>
+                      <dd className="font-semibold tabular-nums text-ink">
+                        {formatMinorToCurrency(project.budgetMinor, project.currency)}
+                      </dd>
+                      {hasApprovedExtra && (
+                        <dd className="text-xs font-medium tabular-nums text-accent-ink">
+                          +{formatMinorToCurrency(project.approvedExtraMinor, project.currency)}
+                        </dd>
                       )}
                     </div>
-                    {hasExtendedDeadline ? (
-                      <span className="text-[10px] text-slate-400 block mt-0.5">
-                        Orig: {project.originalDeadline}
-                      </span>
-                    ) : (
-                      <span className="text-[10px] text-slate-400 block mt-0.5 flex items-center gap-1">
-                        <Calendar className="w-3 h-3" /> On Track
-                      </span>
-                    )}
-                  </div>
+                    <div>
+                      <dt className="text-xs text-ink-3">Revised Total</dt>
+                      <dd className="font-bold tabular-nums text-ink">
+                        {formatMinorToCurrency(project.revisedBudgetMinor, project.currency)}
+                      </dd>
+                      <dd className="text-xs text-ink-3">
+                        {hasApprovedExtra ? "Includes approved changes" : "Baseline"}
+                      </dd>
+                    </div>
+                    <div>
+                      <dt className="text-xs text-ink-3">Deadline</dt>
+                      <dd className="font-semibold tabular-nums text-ink">
+                        {project.revisedDeadline || project.originalDeadline}
+                        {hasExtendedDeadline && (
+                          <span className="ml-1.5 text-xs font-semibold text-warning-ink">
+                            +{project.deltaDays}d
+                          </span>
+                        )}
+                      </dd>
+                      <dd className="text-xs text-ink-3">
+                        {hasExtendedDeadline ? `Orig: ${project.originalDeadline}` : "On Track"}
+                      </dd>
+                    </div>
+                  </dl>
                 </div>
 
-                {/* Right: View Button */}
-                <div className="flex items-center justify-end">
-                  <Link href={`/projects/${project.id}`}>
-                    <Button variant="secondary" size="sm" rightIcon={<ArrowRight className="w-3.5 h-3.5" />}>
-                      View
-                    </Button>
-                  </Link>
-                </div>
-              </div>
+                <ArrowRight
+                  aria-hidden="true"
+                  className="hidden h-5 w-5 text-faint transition-[transform,color] duration-200 ease-out group-hover:translate-x-1 group-hover:text-brand lg:block"
+                />
+              </li>
             );
           })}
-        </div>
+        </ul>
       )}
+
+      {filteredProjects.length > 0 && <ScopeLegend showPending />}
     </div>
   );
 }

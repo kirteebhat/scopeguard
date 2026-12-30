@@ -1,6 +1,10 @@
 import type { Config } from "tailwindcss";
 
+/** Every colour resolves to a CSS variable defined per theme in app/globals.css. */
+const token = (name: string) => `rgb(var(--${name}) / <alpha-value>)`;
+
 const config: Config = {
+  darkMode: ["selector", '[data-theme="dark"]'],
   content: [
     "./app/**/*.{js,ts,jsx,tsx,mdx}",
     "./components/**/*.{js,ts,jsx,tsx,mdx}",
@@ -9,72 +13,70 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        surface: {
-          canvas: "#f8fafc",
-          card: "#ffffff",
-          subtle: "#f1f5f9",
-          inset: "#f8fafc",
-          border: "#e2e8f0",
-        },
+        canvas: token("canvas"),
+        surface: { DEFAULT: token("surface"), 2: token("surface-2") },
+        elevated: token("elevated"),
+        sidebar: token("sidebar"),
+        ink: { DEFAULT: token("ink"), 2: token("ink-2"), 3: token("ink-3") },
+        faint: token("faint"),
+        line: { DEFAULT: token("line"), strong: token("line-strong") },
+        divider: token("divider"),
         brand: {
-          50: "#eef2ff",
-          100: "#e0e7ff",
-          200: "#c7d2fe",
-          300: "#a5b4fc",
-          400: "#818cf8",
-          500: "#6366f1",
-          600: "#4f46e5",
-          700: "#4338ca",
-          800: "#3730a3",
-          900: "#312e81",
-          950: "#1e1b4b",
+          DEFAULT: token("brand"),
+          hover: token("brand-hover"),
+          soft: token("brand-soft"),
+          ink: token("brand-ink"),
         },
-        navy: {
-          900: "#0f172a",
-          950: "#020617",
+        "on-brand": token("on-brand"),
+        accent: { DEFAULT: token("accent"), soft: token("accent-soft"), ink: token("accent-ink") },
+        success: { DEFAULT: token("success"), soft: token("success-soft"), ink: token("success-ink") },
+        warning: { DEFAULT: token("warning"), soft: token("warning-soft"), ink: token("warning-ink") },
+        danger: {
+          DEFAULT: token("danger"),
+          solid: token("danger-solid"),
+          soft: token("danger-soft"),
+          ink: token("danger-ink"),
         },
-        status: {
-          draft: {
-            bg: "#f1f5f9",
-            text: "#334155",
-            border: "#cbd5e1",
-          },
-          pending: {
-            bg: "#fffbeb",
-            text: "#b45309",
-            border: "#fde68a",
-          },
-          approved: {
-            bg: "#ecfdf5",
-            text: "#047857",
-            border: "#a7f3d0",
-          },
-          rejected: {
-            bg: "#fef2f2",
-            text: "#b91c1c",
-            border: "#fecaca",
-          },
-          withdrawn: {
-            bg: "#f8fafc",
-            text: "#64748b",
-            border: "#e2e8f0",
-          },
+        "on-danger": token("on-danger"),
+        chart: {
+          baseline: token("chart-baseline"),
+          approved: token("chart-approved"),
+          pending: token("chart-pending"),
         },
+        deep: token("deep"),
+        "on-deep": { DEFAULT: token("on-deep"), 2: token("on-deep-2") },
+        overlay: "rgb(var(--overlay) / var(--overlay-alpha))",
       },
       boxShadow: {
-        subtle: "0 1px 2px 0 rgb(0 0 0 / 0.05)",
-        card: "0 1px 3px 0 rgb(0 0 0 / 0.07), 0 1px 2px -1px rgb(0 0 0 / 0.07)",
-        lift: "0 10px 15px -3px rgb(0 0 0 / 0.08), 0 4px 6px -4px rgb(0 0 0 / 0.04)",
+        subtle: "var(--shadow-card)",
+        card: "var(--shadow-card)",
+        lift: "var(--shadow-lift)",
+        pop: "var(--shadow-pop)",
+        "2xs": "var(--shadow-card)",
+        xs: "var(--shadow-card)",
+        sm: "var(--shadow-card)",
+        md: "var(--shadow-lift)",
+        lg: "var(--shadow-lift)",
+        xl: "var(--shadow-pop)",
+        "2xl": "var(--shadow-pop)",
+      },
+      borderRadius: {
+        md: "8px",
+        lg: "10px",
+        xl: "14px",
+        "2xl": "18px",
+        "3xl": "24px",
       },
       fontFamily: {
-        sans: [
-          "Inter",
-          "-apple-system",
-          "BlinkMacSystemFont",
-          '"Segoe UI"',
-          "Roboto",
-          "sans-serif",
-        ],
+        sans: ["var(--font-sans)", "system-ui", "-apple-system", '"Segoe UI"', "sans-serif"],
+        display: ["var(--font-display)", "var(--font-sans)", "system-ui", "sans-serif"],
+      },
+      fontSize: {
+        xs: ["0.8125rem", { lineHeight: "1.2rem" }],
+        sm: ["0.9rem", { lineHeight: "1.4rem" }],
+      },
+      transitionTimingFunction: {
+        out: "cubic-bezier(0.22, 1, 0.36, 1)",
       },
     },
   },
@@ -82,4 +84,3 @@ const config: Config = {
 };
 
 export default config;
-

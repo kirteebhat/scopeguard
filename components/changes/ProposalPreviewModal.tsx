@@ -72,21 +72,21 @@ export function ProposalPreviewModal({
     >
       <div className="space-y-6 pt-2 pb-2" id="proposalPreviewContainer">
         {/* Verification banner */}
-        <div className="p-3 bg-emerald-50 border border-emerald-200 rounded-xl text-xs text-emerald-800 flex items-start gap-2.5">
-          <Eye className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
+        <div className="p-3 bg-success-soft border border-success/25 rounded-xl text-xs text-success-ink flex items-start gap-2.5">
+          <Eye aria-hidden="true" className="w-4 h-4 text-success shrink-0 mt-0.5" />
           <span>
             <strong>Client-Facing Document:</strong> Internal notes and agency-only metadata are permanently excluded from this view and tokenized client links.
           </span>
         </div>
 
         {/* Proposal Header */}
-        <div className="border-b border-slate-200 pb-4">
-          <div className="flex items-center justify-between text-xs text-slate-500 mb-1.5">
-            <span>Project: <strong className="text-slate-800">{projectName}</strong></span>
-            <span>Client: <strong className="text-slate-800">{clientName}</strong></span>
+        <div className="border-b border-line pb-4">
+          <div className="flex items-center justify-between text-xs text-ink-2 mb-1.5">
+            <span>Project: <strong className="text-ink">{projectName}</strong></span>
+            <span>Client: <strong className="text-ink">{clientName}</strong></span>
           </div>
           <div className="flex items-start justify-between gap-3">
-            <h3 className="text-lg font-bold text-slate-900" id="previewTitleDisplay">
+            <h3 className="text-lg font-bold text-ink" id="previewTitleDisplay">
               {title || "Untitled Change Proposal"}
             </h3>
             <Badge variant="warning">Proposal Draft</Badge>
@@ -95,11 +95,11 @@ export function ProposalPreviewModal({
 
         {/* Scope Description */}
         <div className="space-y-2">
-          <h4 className="text-xs font-semibold text-slate-700 uppercase tracking-wider flex items-center gap-1.5">
-            <FileText className="w-3.5 h-3.5 text-indigo-600" />
+          <h4 className="text-xs font-semibold text-ink-2 flex items-center gap-1.5">
+            <FileText aria-hidden="true" className="w-3.5 h-3.5 text-brand" />
             Scope Modification Details
           </h4>
-          <p className="text-xs text-slate-600 bg-slate-50 p-3 rounded-lg whitespace-pre-wrap leading-relaxed border border-slate-200/60" id="previewDescriptionDisplay">
+          <p className="text-xs text-ink-2 bg-surface-2/60 p-3 rounded-lg whitespace-pre-wrap leading-relaxed border border-line/60" id="previewDescriptionDisplay">
             {description || "No description provided."}
           </p>
         </div>
@@ -107,11 +107,11 @@ export function ProposalPreviewModal({
         {/* Reason / Justification */}
         {reason && (
           <div className="space-y-1.5">
-            <h4 className="text-xs font-semibold text-slate-700 uppercase tracking-wider flex items-center gap-1.5">
-              <HelpCircle className="w-3.5 h-3.5 text-indigo-600" />
+            <h4 className="text-xs font-semibold text-ink-2 flex items-center gap-1.5">
+              <HelpCircle aria-hidden="true" className="w-3.5 h-3.5 text-brand" />
               Reason for Adjustment
             </h4>
-            <p className="text-xs text-slate-600 bg-slate-50 p-2.5 rounded-lg border border-slate-200/60" id="previewReasonDisplay">
+            <p className="text-xs text-ink-2 bg-surface-2/60 p-2.5 rounded-lg border border-line/60" id="previewReasonDisplay">
               {reason}
             </p>
           </div>
@@ -120,11 +120,11 @@ export function ProposalPreviewModal({
         {/* Affected Deliverable */}
         {deliverableTitle && (
           <div className="space-y-1.5">
-            <h4 className="text-xs font-semibold text-slate-700 uppercase tracking-wider flex items-center gap-1.5">
-              <Layers className="w-3.5 h-3.5 text-indigo-600" />
+            <h4 className="text-xs font-semibold text-ink-2 flex items-center gap-1.5">
+              <Layers aria-hidden="true" className="w-3.5 h-3.5 text-brand" />
               Target Deliverable
             </h4>
-            <div className="p-2.5 rounded-lg bg-indigo-50/50 border border-indigo-100 text-xs text-indigo-900 font-medium">
+            <div className="p-2.5 rounded-lg bg-brand-soft/50 border border-brand/25 text-xs text-brand-ink font-medium">
               {deliverableTitle}
             </div>
           </div>
@@ -133,30 +133,30 @@ export function ProposalPreviewModal({
         {/* Commercial & Schedule Impact */}
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
           {/* Financial Breakdown */}
-          <Card className="border-slate-200 shadow-none">
+          <Card className="border-line shadow-none">
             <CardContent className="p-3.5 space-y-2">
-              <span className="text-xs font-semibold text-slate-800 flex items-center gap-1.5">
-                <DollarSign className="w-3.5 h-3.5 text-emerald-600" />
+              <span className="text-xs font-semibold text-ink flex items-center gap-1.5">
+                <DollarSign aria-hidden="true" className="w-3.5 h-3.5 text-success" />
                 Commercial Terms
               </span>
               <div className="text-xs space-y-1">
                 {pricingMethod === "hourly" ? (
-                  <p className="text-slate-600 font-mono text-[11px]">
+                  <p className="text-ink-2 font-mono text-xs">
                     {hours} hours @ {formattedRate}/hr
                   </p>
                 ) : (
-                  <p className="text-slate-600 text-[11px]">Fixed Charge Scope</p>
+                  <p className="text-ink-2 text-xs">Fixed Charge Scope</p>
                 )}
-                <p className="text-base font-bold text-slate-900" id="previewCostDisplay">
+                <p className="text-base font-bold text-ink" id="previewCostDisplay">
                   {formattedCost}
                 </p>
               </div>
-              <div className="pt-2 border-t border-slate-100 text-[11px] text-slate-500 space-y-0.5">
+              <div className="pt-2 border-t border-divider text-xs text-ink-2 space-y-0.5">
                 <div className="flex justify-between">
                   <span>Contract Baseline:</span>
                   <span>{formattedOriginalBudget}</span>
                 </div>
-                <div className="flex justify-between font-semibold text-slate-800">
+                <div className="flex justify-between font-semibold text-ink">
                   <span>Revised Budget:</span>
                   <span>{formattedRevisedTotal}</span>
                 </div>
@@ -165,18 +165,18 @@ export function ProposalPreviewModal({
           </Card>
 
           {/* Schedule Breakdown */}
-          <Card className="border-slate-200 shadow-none">
+          <Card className="border-line shadow-none">
             <CardContent className="p-3.5 space-y-2">
-              <span className="text-xs font-semibold text-slate-800 flex items-center gap-1.5">
-                <Calendar className="w-3.5 h-3.5 text-amber-600" />
+              <span className="text-xs font-semibold text-ink flex items-center gap-1.5">
+                <Calendar aria-hidden="true" className="w-3.5 h-3.5 text-warning-ink" />
                 Milestone Schedule
               </span>
               <div className="text-xs space-y-1">
-                <p className="text-slate-500 text-[11px]">Baseline: {originalDeadline}</p>
-                <p className="text-sm font-bold text-slate-900" id="previewDeadlineDisplay">
+                <p className="text-ink-2 text-xs">Baseline: {originalDeadline}</p>
+                <p className="text-sm font-bold text-ink" id="previewDeadlineDisplay">
                   {proposedDeadline || originalDeadline}
                 </p>
-                <p className="text-[11px] text-amber-700 font-medium">
+                <p className="text-xs text-warning-ink font-medium">
                   {deltaDays > 0 ? `+${deltaDays} calendar days extension` : "Within original contract timeline"}
                 </p>
               </div>
@@ -185,8 +185,8 @@ export function ProposalPreviewModal({
         </div>
 
         {/* Client Sign-off Notice */}
-        <div className="p-3 rounded-lg bg-slate-50 border border-slate-200 text-[11px] text-slate-500 flex items-start gap-2">
-          <CheckCircle className="w-4 h-4 text-indigo-600 shrink-0 mt-0.5" />
+        <div className="p-3 rounded-lg bg-surface-2/60 border border-line text-xs text-ink-2 flex items-start gap-2">
+          <CheckCircle aria-hidden="true" className="w-4 h-4 text-brand shrink-0 mt-0.5" />
           <span>
             Upon receiving client sign-off via their secure approval link, this proposal will automatically adjust contractual budget caps and deadline milestones.
           </span>

@@ -1,6 +1,5 @@
 import React from "react";
 import { Metadata } from "next";
-import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getChangeRequestById } from "@/lib/data/change-requests";
 import { getChangeRequestActivityLogs } from "@/lib/data/activity";
@@ -9,7 +8,6 @@ import { PageHeader } from "@/components/ui/PageHeader";
 import { ChangeRequestForm } from "@/components/changes/ChangeRequestForm";
 import { ChangeRequestReadOnlyDetail } from "@/components/changes/ChangeRequestReadOnlyDetail";
 import { ActivityFeed } from "@/components/activity/ActivityFeed";
-import { ArrowLeft, Compass } from "lucide-react";
 
 interface ChangeDetailPageProps {
   params: Promise<{ changeId: string }>;
@@ -50,39 +48,20 @@ export default async function ChangeDetailPage({ params }: ChangeDetailPageProps
     <div className="space-y-6">
       {isDraft ? (
         <>
-          <div className="flex items-center gap-2 text-xs text-slate-500">
-            <Link
-              href={`/projects/${changeRequest.projectId}/changes`}
-              className="hover:text-indigo-600 flex items-center gap-1"
-            >
-              <ArrowLeft className="w-3.5 h-3.5" />
-              <span>Back to Change Requests</span>
-            </Link>
-          </div>
-
           <PageHeader
+            backHref={`/projects/${changeRequest.projectId}/changes`}
+            backLabel="Back to Change Requests"
             title="Edit Change Request Draft"
             description={`Working draft for ${changeRequest.project.name}. Changes remain uncommitted until submitted and approved.`}
           />
 
           {/* Draft Next Action Banner */}
-          <div className="p-4 rounded-xl bg-gradient-to-r from-amber-50/80 via-white to-amber-50/40 border border-amber-200/80 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-2xs">
-            <div className="flex items-start gap-3">
-              <div className="w-8 h-8 rounded-lg bg-amber-500 text-white flex items-center justify-center shrink-0 mt-0.5">
-                <Compass className="w-4 h-4" />
-              </div>
-              <div>
-                <div className="flex items-center gap-2">
-                  <span className="text-[10px] font-bold uppercase tracking-wider text-amber-700 bg-amber-100/70 px-2 py-0.5 rounded-full">
-                    Draft In Progress
-                  </span>
-                  <h3 className="text-xs font-bold text-slate-900">Preview &amp; Submit for Client Approval</h3>
-                </div>
-                <p className="text-xs text-slate-600 mt-0.5 leading-relaxed">
-                  Refine the scope description, assign an affected deliverable, and set pricing. When ready, click &quot;Submit for Approval&quot; to generate the client sign-off link.
-                </p>
-              </div>
-            </div>
+          <div className="rounded-2xl border border-warning/30 bg-warning-soft/50 p-5">
+            <p className="text-xs font-semibold text-warning-ink">Draft In Progress</p>
+            <h2 className="text-base font-bold text-ink">Preview &amp; Submit for Client Approval</h2>
+            <p className="mt-0.5 max-w-3xl text-sm text-ink-2">
+              Refine the scope description, assign an affected deliverable, and set pricing. When ready, click &quot;Submit for Approval&quot; to generate the client sign-off link.
+            </p>
           </div>
 
           <ChangeRequestForm

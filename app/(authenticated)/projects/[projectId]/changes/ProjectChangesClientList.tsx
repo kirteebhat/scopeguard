@@ -1,7 +1,6 @@
 "use client";
 
 import React, { useState, useMemo } from "react";
-import Link from "next/link";
 import type { ChangeRequestItem } from "@/lib/data/change-requests";
 import type { ProjectDetail } from "@/lib/data/projects";
 import type { ChangeRequestStatus } from "@/lib/domain/stateMachine";
@@ -17,13 +16,12 @@ import {
   Plus,
   Search,
   Filter,
-  Clock,
-  CheckCircle2,
   Layers,
   ArrowRight,
 } from "lucide-react";
 
 import { useSearchParams, useRouter, usePathname } from "next/navigation";
+import { ButtonLink } from "@/components/ui/ButtonLink";
 
 interface ProjectChangesClientListProps {
   project: ProjectDetail;
@@ -134,16 +132,19 @@ export function ProjectChangesClientList({
       <Card>
         <CardContent className="pt-8 pb-8">
           <EmptyState
-            icon={<FileText className="w-10 h-10 text-slate-400" />}
+            icon={<FileText aria-hidden="true" className="w-10 h-10 text-ink-3" />}
             title="No change requests yet"
             description="Create your first client change proposal to negotiate and protect scope modifications."
             action={
               canCreate ? (
-                <Link href={`/changes/new?projectId=${project.id}`}>
-                  <Button variant="primary" leftIcon={<Plus className="w-4 h-4" />} id="createFirstChangeRequestButton">
-                    New Change Request
-                  </Button>
-                </Link>
+                <ButtonLink
+                  href={`/changes/new?projectId=${project.id}`}
+                  variant="primary"
+                  leftIcon={<Plus aria-hidden="true" className="w-4 h-4" />}
+                  id="createFirstChangeRequestButton"
+                >
+                  New Change Request
+                </ButtonLink>
               ) : undefined
             }
           />
@@ -154,61 +155,52 @@ export function ProjectChangesClientList({
 
   return (
     <div className="space-y-6">
-      {/* 3-Card Summary Metric Bar */}
-      <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-        <Card>
-          <CardContent className="p-4 sm:p-5">
-            <span className="text-xs font-medium text-slate-500 block">Total Change Proposals</span>
-            <p className="text-xl font-bold text-slate-900 mt-1">{metrics.totalCount}</p>
-            <span className="text-[11px] text-slate-400 mt-0.5 block">Recorded scope events</span>
-          </CardContent>
-        </Card>
-
-        <Card>
-          <CardContent className="p-4 sm:p-5">
-            <span className="text-xs font-medium text-slate-500 block">Pending Client Approval</span>
-            <p className="text-xl font-bold text-amber-600 mt-1 flex items-center gap-1.5">
-              <Clock className="w-4 h-4" />
-              {metrics.pendingCount}
-            </p>
-            <span className="text-[11px] text-slate-400 mt-0.5 block">Active links awaiting sign-off</span>
-          </CardContent>
-        </Card>
-
-        <Card>
-          <CardContent className="p-4 sm:p-5">
-            <span className="text-xs font-medium text-slate-500 block">Approved Additional Scope</span>
-            <p className="text-xl font-bold text-emerald-600 mt-1 flex items-center gap-1.5">
-              <CheckCircle2 className="w-4 h-4" />
-              {formatMinorToCurrency(metrics.approvedMinor, project.currency)}
-            </p>
-            <span className="text-[11px] text-slate-400 mt-0.5 block">Incorporated into project baseline</span>
-          </CardContent>
-        </Card>
-      </div>
+      {/* Summary figures, as one band */}
+      <dl className="panel grid grid-cols-1 divide-y divide-divider sm:grid-cols-3 sm:divide-x sm:divide-y-0">
+        {[
+          { label: "Total Change Proposals", value: metrics.totalCount, note: "Recorded scope events", tone: "text-ink" },
+          { label: "Pending Client Approval", value: metrics.pendingCount, note: "Active links awaiting sign-off", tone: "text-warning-ink" },
+          {
+            label: "Approved Additional Scope",
+            value: formatMinorToCurrency(metrics.approvedMinor, project.currency),
+            note: "Added to the project total",
+            tone: "text-success-ink",
+          },
+        ].map((figure) => (
+          <div key={figure.label} className="p-5">
+            <dt className="text-sm font-medium text-ink-2">{figure.label}</dt>
+            <dd className={`mt-1 break-words font-display text-3xl font-extrabold tabular-nums ${figure.tone}`}>
+              {figure.value}
+            </dd>
+            <dd className="mt-1 text-xs text-ink-3">{figure.note}</dd>
+          </div>
+        ))}
+      </dl>
 
       {/* Search & Filter Toolbar */}
-      <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 bg-white p-3.5 rounded-xl border border-slate-200/80 shadow-xs">
+      <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 panel p-3">
         <div className="relative flex-1">
-          <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
+          <Search className="pointer-events-none absolute left-3 top-1/2 z-10 h-4 w-4 -translate-y-1/2 text-ink-3" aria-hidden="true" />
           <Input
             type="text"
-            placeholder="Search proposals by title, deliverable, or scope description..."
+            placeholder="Search by title, deliverable, or scope…"
+            name="search"
+            autoComplete="off"
             value={search}
             onChange={(e) => handleSearchChange(e.target.value)}
-            className="pl-9 h-9 text-xs"
+            className="pl-9"
             id="changeSearchInput"
             aria-label="Search proposals by title or deliverable"
           />
         </div>
 
         <div className="flex items-center gap-2">
-          <div className="flex items-center gap-1.5 min-w-[150px]">
-            <Filter className="w-3.5 h-3.5 text-slate-400 shrink-0" />
+          <div className="flex items-center gap-1.5 min-w-[180px] flex-1">
+            <Filter className="h-4 w-4 shrink-0 text-ink-3" aria-hidden="true" />
             <Select
               value={statusFilter}
               onChange={(e) => handleStatusChange(e.target.value)}
-              className="h-9 text-xs py-1"
+              className="py-1"
               id="changeStatusFilter"
               aria-label="Filter proposals by status"
             >
@@ -228,7 +220,7 @@ export function ProjectChangesClientList({
         <Card>
           <CardContent className="pt-8 pb-8">
             <EmptyState
-              icon={<Search className="w-8 h-8 text-slate-400" />}
+              icon={<Search aria-hidden="true" className="w-8 h-8 text-ink-3" />}
               title="No matching change requests"
               description="No proposals match your current search query or status filter."
               action={
@@ -246,10 +238,10 @@ export function ProjectChangesClientList({
       ) : (
         <Card className="overflow-hidden">
           {/* Desktop Table View (Hidden on mobile) */}
-          <div className="hidden sm:block overflow-x-auto">
-            <table className="w-full text-left text-xs border-collapse">
+          <div className="hidden overflow-x-auto md:block">
+            <table className="w-full border-collapse text-left text-sm">
               <thead>
-                <tr className="border-b border-slate-200/80 bg-slate-50/75 text-slate-500 font-medium">
+                <tr className="border-b border-line/80 bg-surface-2/40 text-ink-2 font-medium">
                   <th className="py-3 px-4">Proposal</th>
                   <th className="py-3 px-4">Status</th>
                   <th className="py-3 px-4">Pricing</th>
@@ -258,27 +250,27 @@ export function ProjectChangesClientList({
                   <th className="py-3 px-4 text-right">Action</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100">
+              <tbody className="divide-y divide-divider">
                 {filteredChanges.map((cr) => (
-                  <tr key={cr.id} className="hover:bg-slate-50/60 transition-colors">
+                  <tr key={cr.id} className="hover:bg-surface-2/40 transition-colors">
                     <td className="py-3.5 px-4">
-                      <div className="font-semibold text-slate-900 flex items-center gap-2">
+                      <div className="font-semibold text-ink flex items-center gap-2">
                         <span>{cr.title}</span>
                         {cr.currentVersion && (
-                          <span className="text-[10px] font-mono px-1.5 py-0.5 rounded bg-slate-100 text-slate-600">
+                          <span className="text-xs font-mono px-1.5 py-0.5 rounded bg-surface-2 text-ink-2">
                             v{cr.currentVersion}
                           </span>
                         )}
                       </div>
                       {cr.deliverableTitle && (
-                        <div className="text-[11px] text-slate-500 flex items-center gap-1 mt-0.5">
-                          <Layers className="w-3 h-3 text-indigo-500" />
+                        <div className="text-xs text-ink-2 flex items-center gap-1 mt-0.5">
+                          <Layers aria-hidden="true" className="w-3 h-3 text-brand" />
                           <span>{cr.deliverableTitle}</span>
                         </div>
                       )}
                     </td>
                     <td className="py-3.5 px-4">{getStatusBadge(cr.status)}</td>
-                    <td className="py-3.5 px-4 text-slate-600 capitalize">
+                    <td className="py-3.5 px-4 text-ink-2 capitalize">
                       {cr.pricingMethod === "hourly"
                         ? `${cr.estimatedHours || 0} hrs @ ${
                             cr.hourlyRateMinor
@@ -287,18 +279,21 @@ export function ProjectChangesClientList({
                           }`
                         : "Fixed Fee"}
                     </td>
-                    <td className="py-3.5 px-4 font-bold text-slate-900">
+                    <td className="py-3.5 px-4 font-bold tabular-nums text-ink">
                       {formatMinorToCurrency(cr.costMinor, project.currency)}
                     </td>
-                    <td className="py-3.5 px-4 text-slate-600">
+                    <td className="py-3.5 px-4 text-ink-2">
                       {cr.proposedDeadline || "No deadline shift"}
                     </td>
                     <td className="py-3.5 px-4 text-right">
-                      <Link href={`/changes/${cr.id}`}>
-                        <Button variant="ghost" size="sm" rightIcon={<ArrowRight className="w-3.5 h-3.5" />}>
-                          {cr.status === "draft" ? "Edit Draft" : "View Details"}
-                        </Button>
-                      </Link>
+                      <ButtonLink
+                        href={`/changes/${cr.id}`}
+                        variant="ghost"
+                        size="sm"
+                        rightIcon={<ArrowRight aria-hidden="true" className="w-3.5 h-3.5" />}
+                      >
+                        {cr.status === "draft" ? "Edit Draft" : "View Details"}
+                      </ButtonLink>
                     </td>
                   </tr>
                 ))}
@@ -307,22 +302,22 @@ export function ProjectChangesClientList({
           </div>
 
           {/* Mobile Card View (Collapsed on mobile, no horizontal overflow) */}
-          <div className="block sm:hidden divide-y divide-slate-100">
+          <div className="block divide-y divide-divider md:hidden">
             {filteredChanges.map((cr) => (
               <div key={cr.id} className="p-4 space-y-3">
                 <div className="flex items-start justify-between gap-2">
                   <div className="min-w-0 flex-1">
                     <div className="flex items-center gap-1.5 flex-wrap">
-                      <span className="font-bold text-slate-900 text-sm">{cr.title}</span>
+                      <span className="font-bold text-ink text-sm">{cr.title}</span>
                       {cr.currentVersion && (
-                        <span className="text-[10px] font-mono px-1.5 py-0.5 rounded bg-slate-100 text-slate-600">
+                        <span className="text-xs font-mono px-1.5 py-0.5 rounded bg-surface-2 text-ink-2">
                           v{cr.currentVersion}
                         </span>
                       )}
                     </div>
                     {cr.deliverableTitle && (
-                      <div className="text-[11px] text-slate-500 flex items-center gap-1 mt-0.5">
-                        <Layers className="w-3 h-3 text-indigo-500" />
+                      <div className="text-xs text-ink-2 flex items-center gap-1 mt-0.5">
+                        <Layers aria-hidden="true" className="w-3 h-3 text-brand" />
                         <span>{cr.deliverableTitle}</span>
                       </div>
                     )}
@@ -330,35 +325,39 @@ export function ProjectChangesClientList({
                   <div className="shrink-0">{getStatusBadge(cr.status)}</div>
                 </div>
 
-                <div className="grid grid-cols-2 gap-2 text-xs bg-slate-50 p-2.5 rounded-xl">
+                <div className="grid grid-cols-2 gap-2 text-xs bg-surface-2/60 p-2.5 rounded-xl">
                   <div>
-                    <span className="text-[11px] text-slate-500 block">Pricing Method</span>
-                    <span className="font-medium text-slate-800 capitalize">
+                    <span className="text-xs text-ink-2 block">Pricing Method</span>
+                    <span className="font-medium text-ink capitalize">
                       {cr.pricingMethod === "hourly"
                         ? `${cr.estimatedHours || 0} hrs`
                         : "Fixed Fee"}
                     </span>
                   </div>
                   <div>
-                    <span className="text-[11px] text-slate-500 block">Additional Cost</span>
-                    <span className="font-bold text-slate-900">
+                    <span className="text-xs text-ink-2 block">Additional Cost</span>
+                    <span className="font-bold text-ink">
                       {formatMinorToCurrency(cr.costMinor, project.currency)}
                     </span>
                   </div>
-                  <div className="col-span-2 pt-1 border-t border-slate-200/60">
-                    <span className="text-[11px] text-slate-500 block">Proposed Deadline</span>
-                    <span className="font-medium text-slate-800">
+                  <div className="col-span-2 pt-1 border-t border-line/60">
+                    <span className="text-xs text-ink-2 block">Proposed Deadline</span>
+                    <span className="font-medium text-ink">
                       {cr.proposedDeadline || "No deadline shift"}
                     </span>
                   </div>
                 </div>
 
                 <div className="flex justify-end pt-1">
-                  <Link href={`/changes/${cr.id}`} className="w-full">
-                    <Button variant="secondary" size="sm" className="w-full justify-center" rightIcon={<ArrowRight className="w-3.5 h-3.5" />}>
-                      {cr.status === "draft" ? "Edit Draft" : "View Proposal Details"}
-                    </Button>
-                  </Link>
+                  <ButtonLink
+                    href={`/changes/${cr.id}`}
+                    variant="secondary"
+                    size="sm"
+                    rightIcon={<ArrowRight aria-hidden="true" className="w-3.5 h-3.5" />}
+                    className="w-full justify-center"
+                  >
+                    {cr.status === "draft" ? "Edit Draft" : "View Proposal Details"}
+                  </ButtonLink>
                 </div>
               </div>
             ))}

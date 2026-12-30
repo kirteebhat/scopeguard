@@ -2,49 +2,221 @@
 @tailwind components;
 @tailwind utilities;
 
+/*
+ * Design tokens. Two independently tuned themes: "Porcelain Studio" (light) and
+ * "Midnight Atelier" (dark). Values are RGB channels so Tailwind opacity modifiers work.
+ * Components use the semantic names only, never raw colours.
+ */
 @layer base {
   :root {
-    --bg-surface: #ffffff;
-    --bg-canvas: #f8fafc;
-    --surface-canvas: #f8fafc;
-    --surface-card: #ffffff;
-    --surface-subtle: #f1f5f9;
-    --surface-border: #e2e8f0;
-    --text-primary: #0f172a;
-    --text-muted: #475569;
-    --border-subtle: #e2e8f0;
-    --border-strong: #cbd5e1;
-    --primary: #4f46e5;
-    --primary-hover: #4338ca;
-    --focus-ring: #6366f1;
+    color-scheme: light;
+
+    --canvas: 244 245 247;
+    --surface: 255 255 255;
+    --surface-2: 234 237 242;
+    --elevated: 255 255 255;
+    --sidebar: 255 255 255;
+
+    --ink: 21 28 43;
+    --ink-2: 82 93 112;
+    --ink-3: 97 106 125;
+    --faint: 146 155 173; /* decorative only: below text contrast */
+
+    --line: 224 228 235;
+    --line-strong: 176 184 198;
+    --divider: 234 237 242;
+
+    --brand: 53 95 232;
+    --brand-hover: 39 75 204;
+    --brand-soft: 232 237 255;
+    --brand-ink: 39 75 204;
+    --on-brand: 255 255 255;
+
+    --accent: 12 148 136;
+    --accent-soft: 222 244 241;
+    --accent-ink: 9 111 102;
+
+    --success: 22 132 91;
+    --success-soft: 228 244 236;
+    --success-ink: 16 102 70;
+
+    --warning: 183 121 31;
+    --warning-soft: 251 241 220;
+    --warning-ink: 133 84 12;
+
+    --danger: 214 75 88;
+    --danger-solid: 190 56 70;
+    --danger-soft: 252 234 236;
+    --danger-ink: 165 44 58;
+    --on-danger: 255 255 255;
+
+    --chart-baseline: 53 95 232;
+    --chart-approved: 12 148 136;
+    --chart-pending: 183 121 31;
+
+    --deep: 21 28 43;
+    --on-deep: 244 246 252;
+    --on-deep-2: 176 186 204;
+
+    --overlay: 21 28 43;
+    --overlay-alpha: 0.42;
+    --shadow-color: 21 28 43;
+    --shadow-card: 0 1px 2px rgb(var(--shadow-color) / 0.05), 0 1px 1px rgb(var(--shadow-color) / 0.03);
+    --shadow-lift: 0 10px 24px -12px rgb(var(--shadow-color) / 0.18), 0 2px 6px -2px rgb(var(--shadow-color) / 0.06);
+    --shadow-pop: 0 24px 56px -20px rgb(var(--shadow-color) / 0.32), 0 6px 16px -8px rgb(var(--shadow-color) / 0.14);
+
+    --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+
+    --canvas: 10 14 23;
+    --surface: 17 24 39;
+    --surface-2: 23 33 49;
+    --elevated: 28 40 58;
+    --sidebar: 13 19 31;
+
+    --ink: 244 246 252;
+    --ink-2: 163 174 193;
+    --ink-3: 133 145 167;
+    --faint: 115 128 150;
+
+    --line: 40 52 72;
+    --line-strong: 68 84 112;
+    --divider: 32 43 59;
+
+    --brand: 117 149 255;
+    --brand-hover: 145 169 255;
+    --brand-soft: 32 47 84;
+    --brand-ink: 160 182 255;
+    --on-brand: 10 14 23;
+
+    --accent: 56 189 176;
+    --accent-soft: 17 55 58;
+    --accent-ink: 104 214 202;
+
+    --success: 69 201 154;
+    --success-soft: 18 52 46;
+    --success-ink: 110 219 177;
+
+    --warning: 232 182 94;
+    --warning-soft: 58 45 24;
+    --warning-ink: 240 198 122;
+
+    --danger: 240 120 131;
+    --danger-solid: 240 120 131;
+    --danger-soft: 62 31 42;
+    --danger-ink: 248 162 170;
+    --on-danger: 10 14 23;
+
+    --chart-baseline: 91 124 240;
+    --chart-approved: 36 163 147;
+    --chart-pending: 192 138 46;
+
+    --deep: 28 40 58;
+    --on-deep: 244 246 252;
+    --on-deep-2: 176 186 204;
+
+    --overlay: 3 6 12;
+    --overlay-alpha: 0.72;
+    --shadow-color: 0 0 0;
+    --shadow-card: 0 1px 2px rgb(var(--shadow-color) / 0.4);
+    --shadow-lift: 0 14px 30px -14px rgb(var(--shadow-color) / 0.7);
+    --shadow-pop: 0 30px 64px -20px rgb(var(--shadow-color) / 0.82), 0 0 0 1px rgb(255 255 255 / 0.03);
+  }
+
+  html {
+    background-color: rgb(var(--canvas));
   }
 
   body {
-    color: var(--text-primary);
-    background-color: var(--bg-canvas);
-    font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    color: rgb(var(--ink));
+    background-color: rgb(var(--canvas));
     -webkit-font-smoothing: antialiased;
+    -webkit-tap-highlight-color: transparent;
   }
 
-  /* Accessible focus ring styling */
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display), var(--font-sans), system-ui, sans-serif;
+    text-wrap: balance;
+  }
+
+  ::selection {
+    background-color: rgb(var(--brand) / 0.22);
+  }
+
   *:focus-visible {
-    outline: 2px solid var(--focus-ring);
+    outline: 2px solid rgb(var(--brand));
     outline-offset: 2px;
+  }
+
+  input::placeholder,
+  textarea::placeholder {
+    color: rgb(var(--ink-3));
+  }
+
+  /* Native controls and autofill follow the theme instead of the browser's light default. */
+  select,
+  option {
+    background-color: rgb(var(--surface));
+    color: rgb(var(--ink));
+  }
+
+  input:-webkit-autofill,
+  input:-webkit-autofill:focus {
+    -webkit-text-fill-color: rgb(var(--ink));
+    -webkit-box-shadow: 0 0 0 1000px rgb(var(--surface)) inset;
+  }
+
+  input[type="date"]::-webkit-calendar-picker-indicator {
+    cursor: pointer;
+  }
+}
+
+@layer components {
+  /* Card surface shared by Card and by hand-built panels. */
+  .panel {
+    border: 1px solid rgb(var(--line));
+    border-radius: 18px;
+    background-color: rgb(var(--surface));
+    box-shadow: var(--shadow-card);
+  }
+
+  /*
+   * The scope line: agreed contract, approved additions, then pending estimates.
+   * Pending is hatched so it never relies on colour alone.
+   */
+  .scope-pending {
+    background-color: rgb(var(--chart-pending) / 0.28);
+    background-image: repeating-linear-gradient(
+      135deg,
+      rgb(var(--chart-pending)) 0,
+      rgb(var(--chart-pending)) 2px,
+      transparent 2px,
+      transparent 6px
+    );
   }
 }
 
 @layer utilities {
+  .font-display {
+    font-family: var(--font-display), var(--font-sans), system-ui, sans-serif;
+  }
+
   /* Skip to content link */
   .skip-to-content {
     position: absolute;
     top: -100px;
     left: 1rem;
     z-index: 100;
-    padding: 0.5rem 1rem;
-    background-color: var(--primary);
-    color: #ffffff;
+    padding: 0.625rem 1rem;
+    background-color: rgb(var(--brand));
+    color: rgb(var(--on-brand));
     font-weight: 600;
-    border-radius: 0.375rem;
+    border-radius: 10px;
     transition: top 0.15s ease;
   }
 
@@ -52,13 +224,29 @@
     top: 1rem;
   }
 
-  /* Skeleton shimmer animation */
-  @keyframes shimmer {
-    100% {
-      transform: translateX(100%);
-    }
+  /*
+   * Entrances are CSS so server and client render the same markup. "backwards" fill leaves no
+   * transform behind, which would otherwise trap fixed-position dialogs inside the wrapper.
+   */
+  .enter {
+    animation: enter 360ms var(--ease-out) backwards;
+    animation-delay: calc(var(--i, 0) * 55ms);
   }
 
+  .grow-x {
+    animation: grow-x 700ms var(--ease-out) backwards;
+    animation-delay: calc(var(--i, 0) * 90ms + 120ms);
+    transform-origin: left center;
+  }
+
+  /* Stroke that draws itself once; the element needs pathLength="1". */
+  .draw-stroke {
+    stroke-dasharray: 1;
+    animation: draw-stroke 450ms var(--ease-out) backwards;
+    animation-delay: calc(var(--i, 0) * 250ms);
+  }
+
+  /* Skeleton shimmer */
   .shimmer-effect {
     position: relative;
     overflow: hidden;
@@ -66,30 +254,47 @@
 
   .shimmer-effect::after {
     position: absolute;
-    top: 0;
-    right: 0;
-    bottom: 0;
-    left: 0;
+    inset: 0;
     transform: translateX(-100%);
-    background-image: linear-gradient(
-      90deg,
-      rgba(255, 255, 255, 0) 0,
-      rgba(255, 255, 255, 0.4) 50%,
-      rgba(255, 255, 255, 0) 100%
-    );
+    background-image: linear-gradient(90deg, transparent, rgb(var(--surface) / 0.65), transparent);
     animation: shimmer 1.8s infinite;
     content: "";
   }
 
-  /* Subtle gradient utility for B2B surfaces */
-  .bg-gradient-subtle {
-    background-image: linear-gradient(
-      135deg,
-      rgba(248, 250, 252, 0.9) 0%,
-      rgba(255, 255, 255, 1) 50%,
-      rgba(238, 242, 255, 0.35) 100%
-    );
+  .pb-safe {
+    padding-bottom: max(1rem, env(safe-area-inset-bottom));
   }
+}
+
+@keyframes enter {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+
+@keyframes grow-x {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+@keyframes draw-stroke {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+
+@keyframes shimmer {
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+/* Theme change crossfade (View Transitions, where supported). */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 220ms;
 }
 
 /* Global Prefers-Reduced-Motion Reset */
@@ -98,6 +303,7 @@
   ::before,
   ::after {
     animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;

@@ -54,22 +54,22 @@ export default async function TeamSettingsPage() {
       {/* Team Members List */}
       <Card>
         <CardHeader>
-          <CardTitle className="text-sm font-semibold flex items-center justify-between text-slate-900">
+          <CardTitle className="text-sm font-semibold flex items-center justify-between text-ink">
             <span className="flex items-center gap-2">
-              <Users className="w-4 h-4 text-indigo-600" />
+              <Users aria-hidden="true" className="w-4 h-4 text-brand" />
               Team Members ({members.length})
             </span>
           </CardTitle>
-          <CardDescription className="text-xs text-slate-500">
+          <CardDescription className="text-xs text-ink-2">
             {isOwner
               ? "As workspace owner, you can adjust member roles between Manager and Member."
               : "View active members and assigned operational roles within your agency workspace."}
           </CardDescription>
         </CardHeader>
-        <CardContent className="p-0 sm:p-6 sm:pt-0">
+        <CardContent className="p-0">
           {/* Desktop Table View (Hidden on mobile) */}
           <div className="hidden sm:block overflow-x-auto">
-            <Table>
+            <Table containerClassName="rounded-none border-0 shadow-none">
               <TableHeader>
                 <TableRow>
                   <TableHead>Member</TableHead>
@@ -85,18 +85,18 @@ export default async function TeamSettingsPage() {
 
                   return (
                     <TableRow key={member.id}>
-                      <TableCell className="font-medium text-slate-900">
+                      <TableCell className="font-medium text-ink">
                         <div className="flex items-center gap-2.5">
-                          <div className="w-7 h-7 rounded-full bg-slate-100 border border-slate-200 text-slate-700 flex items-center justify-center text-xs font-semibold">
+                          <div className="w-7 h-7 rounded-full bg-surface-2 border border-line text-ink-2 flex items-center justify-center text-xs font-semibold">
                             {(member.profile.fullName || member.profile.email)
                               .charAt(0)
                               .toUpperCase()}
                           </div>
                           <div>
-                            <p className="text-xs font-medium text-slate-900">
+                            <p className="text-xs font-medium text-ink">
                               {member.profile.fullName || "Team Member"}
                               {isSelf && (
-                                <span className="ml-1.5 text-[10px] text-slate-600 bg-slate-100 px-1.5 py-0.5 rounded font-normal">
+                                <span className="ml-1.5 text-xs text-ink-2 bg-surface-2 px-1.5 py-0.5 rounded font-normal">
                                   You
                                 </span>
                               )}
@@ -104,7 +104,7 @@ export default async function TeamSettingsPage() {
                           </div>
                         </div>
                       </TableCell>
-                      <TableCell className="text-xs text-slate-600 font-mono">
+                      <TableCell className="text-xs text-ink-2 font-mono">
                         {member.profile.email}
                       </TableCell>
                       <TableCell>
@@ -115,7 +115,7 @@ export default async function TeamSettingsPage() {
                           isTargetOwner={isTargetOwner}
                         />
                       </TableCell>
-                      <TableCell className="text-xs text-slate-500">
+                      <TableCell className="text-xs text-ink-2">
                         {new Date(member.createdAt).toLocaleDateString(undefined, {
                           year: "numeric",
                           month: "short",
@@ -130,7 +130,7 @@ export default async function TeamSettingsPage() {
           </div>
 
           {/* Mobile Card View (No horizontal overflow at 360px) */}
-          <div className="block sm:hidden divide-y divide-slate-100">
+          <div className="block sm:hidden divide-y divide-divider">
             {members.map((member) => {
               const isTargetOwner = member.role === "owner";
               const isSelf = member.userId === currentUserId;
@@ -138,29 +138,29 @@ export default async function TeamSettingsPage() {
               return (
                 <div key={member.id} className="p-4 space-y-3">
                   <div className="flex items-center gap-3">
-                    <div className="w-8 h-8 rounded-full bg-slate-100 border border-slate-200 text-slate-700 flex items-center justify-center text-xs font-semibold shrink-0">
+                    <div className="w-8 h-8 rounded-full bg-surface-2 border border-line text-ink-2 flex items-center justify-center text-xs font-semibold shrink-0">
                       {(member.profile.fullName || member.profile.email)
                         .charAt(0)
                         .toUpperCase()}
                     </div>
                     <div className="min-w-0 flex-1">
-                      <p className="text-xs font-bold text-slate-900 truncate">
+                      <p className="text-xs font-bold text-ink truncate">
                         {member.profile.fullName || "Team Member"}
                         {isSelf && (
-                          <span className="ml-1.5 text-[10px] text-slate-600 bg-slate-100 px-1.5 py-0.5 rounded font-normal">
+                          <span className="ml-1.5 text-xs text-ink-2 bg-surface-2 px-1.5 py-0.5 rounded font-normal">
                             You
                           </span>
                         )}
                       </p>
-                      <p className="text-[11px] text-slate-500 font-mono truncate">
+                      <p className="text-xs text-ink-2 font-mono truncate">
                         {member.profile.email}
                       </p>
                     </div>
                   </div>
 
-                  <div className="flex items-center justify-between gap-2 pt-2 border-t border-slate-100 text-xs">
+                  <div className="flex items-center justify-between gap-2 pt-2 border-t border-divider text-xs">
                     <div>
-                      <span className="text-[10px] text-slate-400 block font-medium">Assigned Role</span>
+                      <span className="text-xs text-ink-3 block font-medium">Assigned Role</span>
                       <div className="mt-1">
                         <MemberRoleSelector
                           targetUserId={member.userId}
@@ -171,8 +171,8 @@ export default async function TeamSettingsPage() {
                       </div>
                     </div>
                     <div className="text-right">
-                      <span className="text-[10px] text-slate-400 block font-medium">Joined Workspace</span>
-                      <span className="text-xs text-slate-600 mt-1 block">
+                      <span className="text-xs text-ink-3 block font-medium">Joined Workspace</span>
+                      <span className="text-xs text-ink-2 mt-1 block">
                         {new Date(member.createdAt).toLocaleDateString(undefined, {
                           year: "numeric",
                           month: "short",
@@ -204,10 +204,10 @@ export default async function TeamSettingsPage() {
       ) : (
         <Card>
           <CardHeader>
-            <CardTitle className="text-sm font-semibold text-slate-900">
+            <CardTitle className="text-sm font-semibold text-ink">
               Workspace Invitations
             </CardTitle>
-            <CardDescription className="text-xs text-slate-500">
+            <CardDescription className="text-xs text-ink-2">
               Only workspace owners and managers can invite new members to this workspace.
             </CardDescription>
           </CardHeader>

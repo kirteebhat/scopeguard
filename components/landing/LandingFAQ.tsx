@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
-import { ChevronDown, HelpCircle } from "lucide-react";
+import { ChevronDown } from "lucide-react";
 
 export function LandingFAQ() {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
@@ -34,26 +34,21 @@ export function LandingFAQ() {
   ];
 
   return (
-    <section id="faq" className="py-16 sm:py-24 bg-white border-b border-slate-200">
+    <section id="faq" className="scroll-mt-24 border-b border-line bg-surface py-20 sm:py-28">
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
         <div className="text-center space-y-4 mb-12 sm:mb-16">
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-indigo-50 text-indigo-700 border border-indigo-100">
-            <HelpCircle className="w-3.5 h-3.5" />
-            <span>Frequently Asked Questions</span>
-          </div>
-
-          <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
+          <h2 className="text-3xl sm:text-5xl font-extrabold text-ink tracking-tight">
             Common Questions & Answers
           </h2>
 
-          <p className="text-base text-slate-600">
+          <p className="text-base text-ink-2">
             Everything you need to know about ScopeGuard approval workflows, security boundaries, and accounting rules.
           </p>
         </div>
 
         {/* Accordion List */}
-        <div className="divide-y divide-slate-200 border-y border-slate-200">
+        <div className="divide-y divide-line border-y border-line">
           {faqs.map((faq, idx) => {
             const isOpen = openIndex === idx;
 
@@ -62,23 +57,23 @@ export function LandingFAQ() {
                 <button
                   type="button"
                   onClick={() => setOpenIndex(isOpen ? null : idx)}
-                  className="w-full flex items-center justify-between text-left gap-4 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 rounded-lg p-1 group"
+                  className="w-full flex items-center justify-between text-left gap-4 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand rounded-lg p-1 group"
                   aria-expanded={isOpen}
                 >
-                  <span className="text-base sm:text-lg font-bold text-slate-900 group-hover:text-indigo-600 transition-colors">
+                  <span className="text-base sm:text-lg font-bold text-ink group-hover:text-brand transition-colors">
                     {faq.q}
                   </span>
                   <div
-                    className={`w-7 h-7 rounded-full bg-slate-100 flex items-center justify-center shrink-0 transition-transform duration-200 ${
-                      isOpen ? "rotate-180 bg-indigo-50 text-indigo-600" : "text-slate-500"
+                    className={`w-7 h-7 rounded-full bg-surface-2 flex items-center justify-center shrink-0 transition-transform duration-200 ${
+                      isOpen ? "rotate-180 bg-brand-soft text-brand" : "text-ink-2"
                     }`}
                   >
-                    <ChevronDown className="w-4 h-4" />
+                    <ChevronDown aria-hidden="true" className="w-4 h-4" />
                   </div>
                 </button>
 
                 {isOpen && (
-                  <div className="mt-3.5 pr-8 text-sm text-slate-600 leading-relaxed animate-in fade-in duration-150">
+                  <div className="mt-3.5 pr-8 text-sm text-ink-2 leading-relaxed enter">
                     {faq.a}
                   </div>
                 )}

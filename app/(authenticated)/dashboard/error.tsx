@@ -1,10 +1,10 @@
 "use client";
 
 import React, { useEffect } from "react";
-import Link from "next/link";
 import { ErrorState } from "@/components/ui/ErrorState";
 import { Button } from "@/components/ui/Button";
 import { RotateCw, Home } from "lucide-react";
+import { ButtonLink } from "@/components/ui/ButtonLink";
 
 export default function DashboardError({
   error,
@@ -40,19 +40,18 @@ export default function DashboardError({
           variant="secondary"
           size="sm"
           onClick={() => reset()}
-          leftIcon={<RotateCw className="w-3.5 h-3.5" />}
+          leftIcon={<RotateCw aria-hidden="true" className="w-3.5 h-3.5" />}
         >
           Try Again
         </Button>
-        <Link href="/projects">
-          <Button
-            variant="ghost"
-            size="sm"
-            leftIcon={<Home className="w-3.5 h-3.5" />}
-          >
-            View Projects
-          </Button>
-        </Link>
+        <ButtonLink
+          href="/projects"
+          variant="ghost"
+          size="sm"
+          leftIcon={<Home aria-hidden="true" className="w-3.5 h-3.5" />}
+        >
+          View Projects
+        </ButtonLink>
       </div>
     </div>
   );

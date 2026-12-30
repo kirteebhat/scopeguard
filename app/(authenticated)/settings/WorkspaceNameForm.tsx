@@ -31,9 +31,9 @@ export function WorkspaceNameForm({ initialName, isOwner }: WorkspaceNameFormPro
       {state?.message && !state.success && (
         <div
           role="alert"
-          className="flex items-start gap-2 p-3 rounded-lg bg-rose-50 border border-rose-200 text-rose-800 text-xs"
+          className="flex items-start gap-2 p-3 rounded-lg bg-danger-soft border border-danger/25 text-danger-ink text-xs"
         >
-          <AlertCircle className="w-4 h-4 flex-shrink-0 mt-0.5 text-rose-600" />
+          <AlertCircle aria-hidden="true" className="w-4 h-4 flex-shrink-0 mt-0.5 text-danger" />
           <span>{state.message}</span>
         </div>
       )}
@@ -41,9 +41,9 @@ export function WorkspaceNameForm({ initialName, isOwner }: WorkspaceNameFormPro
       {state?.message && state.success && (
         <div
           role="status"
-          className="flex items-start gap-2 p-3 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs"
+          className="flex items-start gap-2 p-3 rounded-lg bg-success-soft border border-success/25 text-success-ink text-xs"
         >
-          <CheckCircle2 className="w-4 h-4 flex-shrink-0 mt-0.5 text-emerald-600" />
+          <CheckCircle2 aria-hidden="true" className="w-4 h-4 flex-shrink-0 mt-0.5 text-success" />
           <span>{state.message}</span>
         </div>
       )}
@@ -65,7 +65,7 @@ export function WorkspaceNameForm({ initialName, isOwner }: WorkspaceNameFormPro
           disabled={!isOwner || isPending}
           required
           hasError={!!state?.fieldErrors?.name?.[0]}
-          className={!isOwner ? "bg-slate-50 text-slate-500 cursor-not-allowed" : ""}
+          className={!isOwner ? "bg-surface-2/60 text-ink-2 cursor-not-allowed" : ""}
         />
       </FormField>
 
@@ -77,7 +77,7 @@ export function WorkspaceNameForm({ initialName, isOwner }: WorkspaceNameFormPro
             isLoading={isPending}
             disabled={isPending}
           >
-            {isPending ? "Saving Changes..." : "Save Changes"}
+            {isPending ? "Saving Changes…" : "Save Changes"}
           </Button>
         </div>
       )}

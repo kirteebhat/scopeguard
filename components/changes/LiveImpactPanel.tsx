@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import { motion, useReducedMotion } from "motion/react";
+import { motion } from "motion/react";
 import { formatMinorToCurrency } from "@/lib/domain/money";
 import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/Card";
 import { Badge } from "@/components/ui/Badge";
@@ -33,7 +33,6 @@ export function LiveImpactPanel({
   proposedDeadline,
   deltaDays,
 }: LiveImpactPanelProps) {
-  const shouldReduceMotion = useReducedMotion();
   const currentTotalMinor = originalBudgetMinor + approvedExtraMinor;
   const estimatedNewTotalMinor = currentTotalMinor + costMinor;
 
@@ -48,117 +47,93 @@ export function LiveImpactPanel({
       : `Fixed scope charge = ${formattedCost}`;
 
   return (
-    <Card className="border-indigo-100 bg-gradient-to-br from-indigo-50/60 to-white shadow-xs" id="liveImpactPanel">
-      <CardHeader className="pb-3">
-        <div className="flex items-center justify-between">
-          <CardTitle className="text-sm font-semibold text-slate-900 flex items-center gap-2">
-            <Calculator className="w-4 h-4 text-indigo-600" />
+    <Card className="border-brand/40" id="liveImpactPanel">
+      <CardHeader className="pb-4">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <CardTitle className="flex items-center gap-2">
+            <Calculator className="w-4 h-4 text-brand" aria-hidden="true" />
             Live Impact Analysis
           </CardTitle>
-          <Badge variant="warning" className="uppercase tracking-wider text-[10px]">
-            Estimate (Unapproved)
-          </Badge>
+          <Badge variant="warning">Estimate (Unapproved)</Badge>
         </div>
       </CardHeader>
 
-      <CardContent className="space-y-4">
+      <CardContent className="space-y-5">
         {/* Transparent Formula Display */}
-        <div className="p-3 bg-white rounded-lg border border-indigo-100/80 shadow-xs">
-          <span className="text-[11px] font-medium text-slate-500 uppercase tracking-wider block">
-            Pricing Calculation
-          </span>
-          <p className="text-base font-bold text-indigo-950 font-mono mt-0.5" id="impactFormulaDisplay">
+        <div>
+          <span className="block text-xs font-semibold text-ink-3">Pricing Calculation</span>
+          <p className="mt-1 break-words font-display text-lg font-bold tabular-nums text-brand-ink" id="impactFormulaDisplay">
             <motion.span
               key={formulaText}
-              initial={shouldReduceMotion ? false : { opacity: 0.5, y: -2 }}
-              animate={{ opacity: 1, y: 0 }}
+              initial={{ opacity: 0.4 }}
+              animate={{ opacity: 1 }}
               transition={{ duration: 0.15, ease: "easeOut" }}
               className="inline-block"
             >
               {formulaText}
             </motion.span>
           </p>
-          <p className="text-[11px] text-slate-500 mt-1">
+          <p className="mt-1 text-xs text-ink-3">
             Calculated with deterministic half-up rounding in integer minor units.
           </p>
         </div>
 
-        {/* Budget & Timeline Effects */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
-          {/* Budget Impact */}
-          <div className="p-3 bg-white rounded-lg border border-slate-200/80 space-y-1.5">
-            <div className="flex items-center gap-1.5 text-slate-600 font-medium">
-              <TrendingUp className="w-3.5 h-3.5 text-emerald-600" />
-              <span>Budget Effect</span>
+        {/* Budget Impact */}
+        <div className="border-t border-divider pt-4 text-sm">
+          <p className="mb-2 flex items-center gap-1.5 font-semibold text-ink">
+            <TrendingUp className="w-4 h-4 text-success" aria-hidden="true" />
+            Budget Effect
+          </p>
+          <dl className="space-y-1.5">
+            <div className="flex items-baseline justify-between gap-3">
+              <dt className="text-ink-2">Current Project Total:</dt>
+              <dd className="font-semibold tabular-nums text-ink">{formattedCurrentTotal}</dd>
             </div>
-            <div className="flex justify-between items-center text-slate-500 text-[11px]">
-              <span>Current Project Total:</span>
-              <span className="font-semibold text-slate-700">{formattedCurrentTotal}</span>
+            <div className="flex items-baseline justify-between gap-3">
+              <dt className="text-ink-2">Proposed Addition:</dt>
+              <dd className="font-semibold tabular-nums text-brand-ink">+{formattedCost}</dd>
             </div>
-            <div className="flex justify-between items-center text-indigo-700 text-[11px] font-medium">
-              <span>Proposed Addition:</span>
-              <motion.span
-                key={formattedCost}
-                initial={shouldReduceMotion ? false : { opacity: 0.5, y: -2 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.15, ease: "easeOut" }}
-              >
-                +{formattedCost}
-              </motion.span>
+            <div className="flex flex-wrap items-baseline justify-between gap-x-3 border-t border-divider pt-2">
+              <dt className="font-bold text-ink">Estimated Revised Total:</dt>
+              <dd className="ml-auto font-display text-2xl font-extrabold tabular-nums text-ink">{formattedNewTotal}</dd>
             </div>
-            <div className="pt-1.5 border-t border-slate-100 flex justify-between items-center font-bold text-slate-900">
-              <span>Estimated Revised Total:</span>
-              <motion.span
-                key={formattedNewTotal}
-                initial={shouldReduceMotion ? false : { opacity: 0.5, scale: 0.98 }}
-                animate={{ opacity: 1, scale: 1 }}
-                transition={{ duration: 0.15, ease: "easeOut" }}
-                className="text-sm text-indigo-950"
-              >
-                {formattedNewTotal}
-              </motion.span>
-            </div>
-          </div>
+          </dl>
+        </div>
 
-          {/* Timeline Impact */}
-          <div className="p-3 bg-white rounded-lg border border-slate-200/80 space-y-1.5">
-            <div className="flex items-center gap-1.5 text-slate-600 font-medium">
-              <Calendar className="w-3.5 h-3.5 text-amber-600" />
-              <span>Timeline Effect</span>
+        {/* Timeline Impact */}
+        <div className="border-t border-divider pt-4 text-sm">
+          <p className="mb-2 flex items-center gap-1.5 font-semibold text-ink">
+            <Calendar className="w-4 h-4 text-warning" aria-hidden="true" />
+            Timeline Effect
+          </p>
+          <dl className="space-y-1.5">
+            <div className="flex items-baseline justify-between gap-3">
+              <dt className="text-ink-2">Baseline Deadline:</dt>
+              <dd className="font-semibold tabular-nums text-ink">{originalDeadline}</dd>
             </div>
-            <div className="flex justify-between items-center text-slate-500 text-[11px]">
-              <span>Baseline Deadline:</span>
-              <span className="font-semibold text-slate-700">{originalDeadline}</span>
+            <div className="flex items-baseline justify-between gap-3">
+              <dt className="text-ink-2">Proposed Milestone:</dt>
+              <dd className="font-semibold tabular-nums text-ink">{proposedDeadline || originalDeadline}</dd>
             </div>
-            <div className="flex justify-between items-center text-slate-500 text-[11px]">
-              <span>Proposed Milestone:</span>
-              <span className="font-semibold text-slate-700">
-                {proposedDeadline || originalDeadline}
-              </span>
-            </div>
-            <div className="pt-1.5 border-t border-slate-100 flex justify-between items-center font-bold text-slate-900">
-              <span>Schedule Shift:</span>
-              <motion.span
-                key={deltaDays}
-                initial={shouldReduceMotion ? false : { opacity: 0.5, scale: 0.98 }}
-                animate={{ opacity: 1, scale: 1 }}
-                transition={{ duration: 0.15, ease: "easeOut" }}
-                className={`text-xs px-2 py-0.5 rounded font-semibold inline-block ${
+            <div className="flex items-baseline justify-between gap-3">
+              <dt className="text-ink-2">Schedule Shift:</dt>
+              <dd
+                className={
                   deltaDays > 0
-                    ? "bg-amber-50 text-amber-700 border border-amber-200"
-                    : "text-slate-600"
-                }`}
+                    ? "rounded-md border border-warning/30 bg-warning-soft px-2 py-0.5 text-xs font-semibold text-warning-ink"
+                    : "text-ink-2"
+                }
                 id="impactDeltaDaysDisplay"
               >
                 {deltaDays > 0 ? `+${deltaDays} calendar days` : "No schedule change"}
-              </motion.span>
+              </dd>
             </div>
-          </div>
+          </dl>
         </div>
 
         {/* Legal / Operational Notice */}
-        <div className="p-2.5 rounded-lg bg-amber-50/70 border border-amber-200/60 text-amber-900 text-[11px] flex items-start gap-2">
-          <AlertCircle className="w-3.5 h-3.5 text-amber-600 shrink-0 mt-0.5" />
+        <div className="flex items-start gap-2 rounded-xl border border-warning/30 bg-warning-soft/70 p-3 text-xs text-warning-ink">
+          <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
           <span>
             <strong>Uncommitted Baseline:</strong> This calculation is for agency review and client proposal generation. Official project contract totals will only shift once approved by the client.
           </span>
@@ -167,4 +142,3 @@ export function LiveImpactPanel({
     </Card>
   );
 }
-

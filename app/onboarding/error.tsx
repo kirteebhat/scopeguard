@@ -1,10 +1,10 @@
 "use client";
 
 import React, { useEffect } from "react";
-import Link from "next/link";
-import { ErrorState } from "@/components/ui/ErrorState";
+import { AlertTriangle, ArrowLeft, RefreshCw } from "lucide-react";
+import { StatusPage } from "@/components/layout/StatusPage";
 import { Button } from "@/components/ui/Button";
-import { ArrowLeft, RefreshCw } from "lucide-react";
+import { ButtonLink } from "@/components/ui/ButtonLink";
 
 export default function OnboardingError({
   error,
@@ -18,40 +18,28 @@ export default function OnboardingError({
   }, [error]);
 
   return (
-    <div className="min-h-screen flex items-center justify-center p-4 bg-slate-50">
-      <div className="w-full max-w-md bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-6 text-center">
-        <ErrorState
-          title="Onboarding Setup Error"
-          message={
-            error.message ||
-            "An error occurred while setting up your agency workspace. Please try again."
-          }
-          onRetry={reset}
-          retryLabel="Try Again"
-        />
-
-        <div className="flex items-center justify-center gap-3 pt-2">
-          <Button
-            variant="secondary"
-            size="sm"
-            onClick={reset}
-            leftIcon={<RefreshCw className="w-3.5 h-3.5" />}
-          >
-            Retry
+    <StatusPage
+      icon={AlertTriangle}
+      tone="danger"
+      title="Onboarding Setup Error"
+      actions={
+        <>
+          <Button onClick={reset} leftIcon={<RefreshCw className="h-4 w-4" aria-hidden="true" />}>
+            Try Again
           </Button>
-
-          <Link href="/login">
-            <Button
-              variant="primary"
-              size="sm"
-              leftIcon={<ArrowLeft className="w-3.5 h-3.5" />}
-            >
-              Sign In Again
-            </Button>
-          </Link>
-        </div>
-      </div>
-    </div>
+          <ButtonLink
+            href="/login"
+            variant="outline"
+            leftIcon={<ArrowLeft className="h-4 w-4" aria-hidden="true" />}
+          >
+            Sign In Again
+          </ButtonLink>
+        </>
+      }
+    >
+      <p role="alert">
+        {error.message || "An error occurred while setting up your agency workspace. Please try again."}
+      </p>
+    </StatusPage>
   );
 }
-

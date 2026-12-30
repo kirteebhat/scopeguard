@@ -22,15 +22,15 @@ export function ErrorState({
     <div
       role="alert"
       className={cn(
-        "flex flex-col items-center justify-center rounded-2xl border border-rose-200 bg-rose-50/40 p-8 sm:p-12 text-center",
+        "flex flex-col items-center justify-center rounded-2xl border border-danger/25 bg-danger-soft/40 p-8 sm:p-12 text-center",
         className
       )}
     >
-      <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-rose-100 text-rose-600 mb-4">
-        <AlertTriangle className="w-6 h-6" />
+      <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-danger-soft text-danger mb-4">
+        <AlertTriangle aria-hidden="true" className="w-6 h-6" />
       </div>
-      <h3 className="text-base font-semibold text-rose-950">{title}</h3>
-      <p className="mt-1.5 max-w-md text-sm text-rose-800 leading-relaxed">
+      <h3 className="text-lg font-bold tracking-tight text-danger-ink">{title}</h3>
+      <p className="mt-1.5 max-w-md text-sm text-danger-ink leading-relaxed">
         {message}
       </p>
       {onRetry && (

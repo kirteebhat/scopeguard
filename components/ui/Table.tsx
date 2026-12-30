@@ -9,11 +9,11 @@ export function Table({ className, containerClassName, ...props }: TableProps) {
   return (
     <div
       className={cn(
-        "w-full overflow-x-auto rounded-xl border border-slate-200 bg-white shadow-sm",
+        "panel w-full overflow-x-auto",
         containerClassName
       )}
     >
-      <table className={cn("w-full text-left text-sm text-slate-800", className)} {...props} />
+      <table className={cn("w-full text-left text-sm text-ink", className)} {...props} />
     </div>
   );
 }
@@ -30,8 +30,8 @@ export function TableHeader({
   return (
     <thead
       className={cn(
-        "bg-slate-50/75 border-b border-slate-200 text-xs font-semibold uppercase tracking-wider text-slate-500",
-        sticky && "sticky top-0 z-10 bg-slate-50/95 backdrop-blur-xs shadow-2xs",
+        "bg-surface-2/50 border-b border-line text-xs font-semibold text-ink-2",
+        sticky && "sticky top-0 z-10 bg-surface-2/40 backdrop-blur-xs shadow-2xs",
         className
       )}
       {...props}
@@ -43,7 +43,7 @@ export function TableBody({
   className,
   ...props
 }: React.HTMLAttributes<HTMLTableSectionElement>) {
-  return <tbody className={cn("divide-y divide-slate-100", className)} {...props} />;
+  return <tbody className={cn("divide-y divide-divider", className)} {...props} />;
 }
 
 export function TableRow({
@@ -53,7 +53,7 @@ export function TableRow({
   return (
     <tr
       className={cn(
-        "transition-colors hover:bg-indigo-50/30 focus-within:bg-indigo-50/40",
+        "transition-colors hover:bg-surface-2/60 focus-within:bg-surface-2/60",
         className
       )}
       {...props}
@@ -73,7 +73,7 @@ export function TableHead({
   return (
     <th
       className={cn(
-        "px-4 py-3 text-xs font-semibold text-slate-600",
+        "px-4 py-3 text-xs font-semibold text-ink-2 first:pl-6 last:pr-6",
         numeric && "text-right tabular-nums",
         className
       )}
@@ -94,7 +94,7 @@ export function TableCell({
   return (
     <td
       className={cn(
-        "px-4 py-3.5 align-middle text-slate-700",
+        "px-4 py-4 align-middle text-ink-2 first:pl-6 last:pr-6",
         numeric && "text-right tabular-nums",
         className
       )}

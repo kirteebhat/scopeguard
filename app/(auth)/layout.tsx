@@ -1,42 +1,50 @@
 import React from "react";
-import Link from "next/link";
-import { Shield } from "lucide-react";
+import { Brand } from "@/components/layout/Brand";
+import { ThemeSwitcher } from "@/components/theme/ThemeSwitcher";
 
-export default function AuthLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
+const STEPS = [
+  "Record the agreed budget, deadline, and deliverables.",
+  "Price a change and send your client a private approval link.",
+  "Project totals update only when the client approves.",
+];
+
+export default function AuthLayout({ children }: { children: React.ReactNode }) {
   return (
-    <div className="min-h-screen bg-slate-50 flex flex-col justify-center py-12 sm:px-6 lg:px-8">
-      <div className="sm:mx-auto sm:w-full sm:max-w-md px-4 sm:px-0">
-        {/* Brand Header */}
-        <div className="flex flex-col items-center mb-8">
-          <Link
-            href="/"
-            className="flex items-center gap-2.5 text-slate-900 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-indigo-500 rounded-lg p-1"
-          >
-            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-indigo-600 text-white shadow-xs">
-              <Shield className="w-6 h-6" />
-            </div>
-            <span className="text-2xl font-bold tracking-tight">ScopeGuard</span>
-          </Link>
-          <p className="mt-2 text-sm text-slate-600 text-center">
-            Client-approved change orders & budget protection
+    <div className="min-h-screen bg-canvas lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)]">
+      <div className="hidden bg-deep p-12 text-on-deep lg:flex lg:flex-col lg:justify-between xl:p-16">
+        <Brand className="self-start text-on-deep" />
+
+        <div className="max-w-lg py-12">
+          <p className="font-display text-4xl font-extrabold leading-[1.1] tracking-tight xl:text-5xl">
+            Agree the change before you build it.
           </p>
+          <ol className="mt-10 space-y-5">
+            {STEPS.map((step, index) => (
+              <li key={step} className="flex gap-4 border-t border-on-deep/15 pt-5">
+                <span aria-hidden="true" className="font-display text-lg font-extrabold tabular-nums">
+                  {index + 1}
+                </span>
+                <span className="text-on-deep-2">{step}</span>
+              </li>
+            ))}
+          </ol>
         </div>
 
-        {/* Content Container */}
-        <div className="bg-white py-8 px-6 shadow-sm border border-slate-200 rounded-2xl sm:px-10">
-          {children}
+        <p className="text-sm text-on-deep-2">Client-approved change orders & budget protection</p>
+      </div>
+
+      <div className="flex min-h-screen flex-col px-4 py-4 sm:px-6">
+        <div className="flex items-center justify-between gap-3">
+          <Brand className="text-ink lg:invisible" />
+          <ThemeSwitcher className="shrink-0" />
         </div>
 
-        {/* Security Footer Note */}
-        <p className="mt-8 text-center text-xs text-slate-600">
-          Protected by end-to-end cryptographic change verification.
-        </p>
+        <main className="flex flex-1 items-center justify-center py-8">
+          <div className="w-full max-w-md">
+            <div className="panel px-6 py-8 shadow-lift sm:px-10">{children}</div>
+          </div>
+        </main>
       </div>
     </div>
   );
 }
-

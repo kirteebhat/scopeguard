@@ -1,71 +1,96 @@
 "use client";
 
 import React from "react";
-import Link from "next/link";
-import { ArrowRight, ShieldCheck, CheckCircle2 } from "lucide-react";
-import { Button } from "@/components/ui/Button";
+import { ArrowRight, CheckCircle2 } from "lucide-react";
+import { formatMinorToCurrency } from "@/lib/domain/money";
+import { ScopeLine } from "@/components/projects/ScopeLine";
+import { ButtonLink, buttonLinkClasses } from "@/components/ui/ButtonLink";
+
+const EXAMPLE = [
+  { label: "Agreed contract", minor: 50000000, swatch: "bg-chart-baseline" },
+  { label: "Approved since", minor: 3000000, swatch: "bg-chart-approved" },
+  { label: "Waiting for the client", minor: 5000000, swatch: "scope-pending" },
+];
 
 export function LandingHero() {
-  return (
-    <section className="relative overflow-hidden pt-12 pb-16 sm:pt-20 sm:pb-24 lg:pt-24 lg:pb-32 bg-linear-to-b from-slate-50 via-white to-slate-50 border-b border-slate-200/80">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="max-w-3xl mx-auto text-center space-y-6 sm:space-y-8">
-          {/* Tag Pill */}
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-indigo-50 text-indigo-700 border border-indigo-100 shadow-2xs">
-            <ShieldCheck className="w-4 h-4 text-indigo-600" />
-            <span>Scope Change Control for Software Agencies</span>
-          </div>
+  const revisedMinor = EXAMPLE.reduce((total, part) => total + part.minor, 0);
 
-          {/* Main Headline */}
-          <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-slate-900 tracking-tight leading-[1.12]">
-            Stop Eating the Cost of <span className="text-indigo-600">Unapproved</span> Client Scope Creep
+  return (
+    <section className="border-b border-line bg-canvas pb-16 pt-12 sm:pb-24 sm:pt-20 lg:pb-28">
+      <div className="mx-auto grid max-w-7xl items-center gap-12 px-4 sm:px-6 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:gap-16 lg:px-8">
+        <div className="enter">
+          <h1 className="text-4xl font-extrabold leading-[1.05] tracking-tight text-ink sm:text-6xl">
+            Stop Eating the Cost of Unapproved Client Scope Creep
           </h1>
 
-          {/* Supporting Copy */}
-          <p className="text-base sm:text-lg lg:text-xl text-slate-600 leading-relaxed max-w-2xl mx-auto">
+          <p className="mt-6 max-w-2xl text-base leading-relaxed text-ink-2 sm:text-lg">
             When clients request “just one quick addition” over Slack, informal agreements lead to pushed release dates, eroded margins, and contested final invoices. ScopeGuard gives your team a frictionless way to draft change orders and secure client sign-off in 30 seconds.
           </p>
 
-          {/* Primary & Secondary CTAs */}
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-3.5 pt-2">
-            <Link href="/signup" className="w-full sm:w-auto">
-              <Button
-                variant="primary"
-                size="lg"
-                rightIcon={<ArrowRight className="w-4 h-4" />}
-                className="w-full sm:w-auto font-semibold px-6 shadow-sm"
-              >
-                Create Workspace — Free
-              </Button>
-            </Link>
+          <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+            <ButtonLink
+              href="/signup"
+              variant="primary"
+              size="lg"
+              rightIcon={<ArrowRight className="h-4 w-4" aria-hidden="true" />}
+              className="px-6"
+            >
+              Create Workspace — Free
+            </ButtonLink>
 
-            <a href="#workflow-example" className="w-full sm:w-auto">
-              <Button
-                variant="outline"
-                size="lg"
-                className="w-full sm:w-auto font-medium text-slate-700 hover:text-indigo-600"
-              >
-                See Interactive Approval Demo
-              </Button>
+            <a href="#workflow-example" className={buttonLinkClasses("outline", "lg")}>
+              See Interactive Approval Demo
             </a>
           </div>
 
-          {/* Honest Value Props (No fake stats, no false guarantees) */}
-          <div className="pt-4 flex flex-wrap items-center justify-center gap-x-8 gap-y-3 text-xs text-slate-500">
-            <div className="flex items-center gap-1.5">
-              <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
-              <span>Clients approve on mobile without an account</span>
-            </div>
-            <div className="flex items-center gap-1.5">
-              <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
-              <span>Immutable cryptographic version snapshots</span>
-            </div>
-            <div className="flex items-center gap-1.5">
-              <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
-              <span>No credit card required to start</span>
-            </div>
-          </div>
+          <ul className="mt-8 flex flex-wrap gap-x-6 gap-y-3 text-sm text-ink-2">
+            {[
+              "Clients approve on mobile without an account",
+              "Immutable version snapshots",
+              "No credit card required to start",
+            ].map((point) => (
+              <li key={point} className="flex items-center gap-2">
+                <CheckCircle2 className="h-4 w-4 shrink-0 text-success" aria-hidden="true" />
+                {point}
+              </li>
+            ))}
+          </ul>
         </div>
+
+        <figure
+          className="panel enter p-6 shadow-lift sm:p-8"
+          style={{ "--i": 2 } as React.CSSProperties}
+        >
+          <figcaption className="text-sm text-ink-3">Illustrative example, not real data</figcaption>
+          <p className="mt-3 font-display text-xl font-extrabold text-ink sm:text-2xl">
+            Cloud Logistics Platform
+          </p>
+          <p className="mt-6 text-sm text-ink-2">Total if the waiting change is approved</p>
+          <p className="mt-1 break-words font-display text-4xl font-extrabold tracking-tight tabular-nums text-ink sm:text-5xl">
+            {formatMinorToCurrency(revisedMinor, "INR")}
+          </p>
+          <ScopeLine
+            baselineMinor={EXAMPLE[0].minor}
+            approvedMinor={EXAMPLE[1].minor}
+            pendingMinor={EXAMPLE[2].minor}
+            currency="INR"
+            size="lg"
+            className="mt-6"
+          />
+          <dl className="mt-6 divide-y divide-divider border-t border-divider">
+            {EXAMPLE.map((part) => (
+              <div key={part.label} className="flex items-center justify-between gap-4 py-3">
+                <dt className="flex items-center gap-2 text-sm text-ink-2">
+                  <span aria-hidden="true" className={`h-2 w-4 rounded-full ${part.swatch}`} />
+                  {part.label}
+                </dt>
+                <dd className="font-semibold tabular-nums text-ink">
+                  {formatMinorToCurrency(part.minor, "INR")}
+                </dd>
+              </div>
+            ))}
+          </dl>
+        </figure>
       </div>
     </section>
   );

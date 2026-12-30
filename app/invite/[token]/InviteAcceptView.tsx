@@ -1,12 +1,11 @@
 "use client";
 
 import React, { useState, useTransition } from "react";
-import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { PublicInvitationData } from "@/lib/data/invitations";
 import { acceptInvitationAction } from "@/app/actions/invitations";
 import { logoutAction } from "@/app/actions/auth";
-import { Card, CardHeader, CardTitle, CardDescription, CardContent } from "@/components/ui/Card";
+import { Card, CardHeader, CardDescription, CardContent } from "@/components/ui/Card";
 import { Button } from "@/components/ui/Button";
 import { Badge } from "@/components/ui/Badge";
 import {
@@ -23,6 +22,7 @@ import {
   Mail,
   Calendar,
 } from "lucide-react";
+import { ButtonLink } from "@/components/ui/ButtonLink";
 
 interface InviteAcceptViewProps {
   token: string;
@@ -47,29 +47,32 @@ export function InviteAcceptView({
   // 1. Invalid or Not Found Token State
   if (!invitation) {
     return (
-      <Card className="shadow-lg border-slate-200">
+      <Card className="shadow-lift">
         <CardHeader className="text-center pb-2">
-          <div className="w-12 h-12 rounded-full bg-rose-50 text-rose-600 flex items-center justify-center mx-auto mb-3">
-            <AlertCircle className="w-6 h-6" />
+          <div className="w-12 h-12 rounded-full bg-danger-soft text-danger flex items-center justify-center mx-auto mb-3">
+            <AlertCircle aria-hidden="true" className="w-6 h-6" />
           </div>
-          <CardTitle className="text-lg font-bold text-slate-900">
+          <h1 className="text-2xl font-extrabold tracking-tight text-ink">
             Invalid Invitation Link
-          </CardTitle>
-          <CardDescription className="text-xs text-slate-500">
+          </h1>
+          <CardDescription>
             This invitation link is not valid or has been deleted.
           </CardDescription>
         </CardHeader>
         <CardContent className="space-y-4 pt-2">
-          <p className="text-xs text-slate-600 text-center leading-relaxed">
+          <p className="text-sm text-ink-2 text-center leading-relaxed">
             Please check the URL from your email or contact the administrator who invited you to request a fresh invitation link.
           </p>
           <div className="flex justify-center pt-2">
-            <Link href="/login">
-              <Button variant="primary" size="sm" className="text-xs gap-1.5">
-                <LogIn className="w-3.5 h-3.5" />
-                Return to Sign In
-              </Button>
-            </Link>
+            <ButtonLink
+              href="/login"
+              variant="primary"
+              size="sm"
+             
+            >
+              <LogIn aria-hidden="true" className="w-3.5 h-3.5" />
+              Return to Sign In
+            </ButtonLink>
           </div>
         </CardContent>
       </Card>
@@ -79,24 +82,24 @@ export function InviteAcceptView({
   // 2. Expired State
   if (invitation.status === "expired") {
     return (
-      <Card className="shadow-lg border-slate-200">
+      <Card className="shadow-lift">
         <CardHeader className="text-center pb-2">
-          <div className="w-12 h-12 rounded-full bg-amber-50 text-amber-600 flex items-center justify-center mx-auto mb-3">
-            <Clock className="w-6 h-6" />
+          <div className="w-12 h-12 rounded-full bg-warning-soft text-warning-ink flex items-center justify-center mx-auto mb-3">
+            <Clock aria-hidden="true" className="w-6 h-6" />
           </div>
-          <CardTitle className="text-lg font-bold text-slate-900">
+          <h1 className="text-2xl font-extrabold tracking-tight text-ink">
             Invitation Expired
-          </CardTitle>
-          <CardDescription className="text-xs text-slate-500">
+          </h1>
+          <CardDescription>
             This invitation link has passed its 7-day expiration period.
           </CardDescription>
         </CardHeader>
         <CardContent className="space-y-4 pt-2">
-          <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-600 space-y-1">
+          <div className="p-3.5 rounded-xl bg-surface-2/60 border border-line text-sm text-ink-2 space-y-1">
             <p>
               <strong>Workspace:</strong> {invitation.workspaceName}
             </p>
-            <p>
+            <p suppressHydrationWarning>
               <strong>Expired On:</strong>{" "}
               {new Date(invitation.expiresAt).toLocaleDateString(undefined, {
                 year: "numeric",
@@ -105,16 +108,14 @@ export function InviteAcceptView({
               })}
             </p>
           </div>
-          <p className="text-xs text-slate-600 text-center leading-relaxed">
-            Please reach out to <strong className="text-slate-900">{invitation.inviterName}</strong> or an administrator at{" "}
-            <strong className="text-slate-900">{invitation.workspaceName}</strong> to request a new invitation link.
+          <p className="text-sm text-ink-2 text-center leading-relaxed">
+            Please reach out to <strong className="text-ink">{invitation.inviterName}</strong> or an administrator at{" "}
+            <strong className="text-ink">{invitation.workspaceName}</strong> to request a new invitation link.
           </p>
           <div className="flex justify-center pt-2">
-            <Link href="/login">
-              <Button variant="outline" size="sm" className="text-xs">
-                Go to Sign In
-              </Button>
-            </Link>
+            <ButtonLink href="/login" variant="outline" size="sm">
+              Go to Sign In
+            </ButtonLink>
           </div>
         </CardContent>
       </Card>
@@ -124,28 +125,26 @@ export function InviteAcceptView({
   // 3. Revoked State
   if (invitation.status === "revoked") {
     return (
-      <Card className="shadow-lg border-slate-200">
+      <Card className="shadow-lift">
         <CardHeader className="text-center pb-2">
-          <div className="w-12 h-12 rounded-full bg-rose-50 text-rose-600 flex items-center justify-center mx-auto mb-3">
-            <AlertCircle className="w-6 h-6" />
+          <div className="w-12 h-12 rounded-full bg-danger-soft text-danger flex items-center justify-center mx-auto mb-3">
+            <AlertCircle aria-hidden="true" className="w-6 h-6" />
           </div>
-          <CardTitle className="text-lg font-bold text-slate-900">
+          <h1 className="text-2xl font-extrabold tracking-tight text-ink">
             Invitation Revoked
-          </CardTitle>
-          <CardDescription className="text-xs text-slate-500">
+          </h1>
+          <CardDescription>
             This invitation has been cancelled by a workspace administrator.
           </CardDescription>
         </CardHeader>
         <CardContent className="space-y-4 pt-2">
-          <p className="text-xs text-slate-600 text-center leading-relaxed">
-            This invitation to join <strong className="text-slate-900">{invitation.workspaceName}</strong> is no longer active. If you believe this is an error, please contact your team administrator.
+          <p className="text-sm text-ink-2 text-center leading-relaxed">
+            This invitation to join <strong className="text-ink">{invitation.workspaceName}</strong> is no longer active. If you believe this is an error, please contact your team administrator.
           </p>
           <div className="flex justify-center pt-2">
-            <Link href="/login">
-              <Button variant="outline" size="sm" className="text-xs">
-                Go to Sign In
-              </Button>
-            </Link>
+            <ButtonLink href="/login" variant="outline" size="sm">
+              Go to Sign In
+            </ButtonLink>
           </div>
         </CardContent>
       </Card>
@@ -158,31 +157,34 @@ export function InviteAcceptView({
       currentUser && currentUser.email.toLowerCase() === invitation.email.toLowerCase();
 
     return (
-      <Card className="shadow-lg border-slate-200">
+      <Card className="shadow-lift">
         <CardHeader className="text-center pb-2">
-          <div className="w-12 h-12 rounded-full bg-emerald-50 text-emerald-600 flex items-center justify-center mx-auto mb-3">
-            <CheckCircle2 className="w-6 h-6" />
+          <div className="w-12 h-12 rounded-full bg-success-soft text-success flex items-center justify-center mx-auto mb-3">
+            <CheckCircle2 aria-hidden="true" className="w-6 h-6" />
           </div>
-          <CardTitle className="text-lg font-bold text-slate-900">
+          <h1 className="text-2xl font-extrabold tracking-tight text-ink">
             Invitation Already Accepted
-          </CardTitle>
-          <CardDescription className="text-xs text-slate-500">
+          </h1>
+          <CardDescription>
             This invitation has already been used to join {invitation.workspaceName}.
           </CardDescription>
         </CardHeader>
         <CardContent className="space-y-4 pt-2">
-          <p className="text-xs text-slate-600 text-center leading-relaxed">
+          <p className="text-sm text-ink-2 text-center leading-relaxed">
             {isCurrentUserMatch
               ? `You are already a member of ${invitation.workspaceName}. You can access your workspace from the dashboard.`
               : "This invitation has already been accepted. If you already have an account with access, please log in."}
           </p>
           <div className="flex justify-center pt-2">
-            <Link href={currentUser ? "/dashboard" : "/login"}>
-              <Button variant="primary" size="sm" className="text-xs gap-1.5">
-                <ArrowRight className="w-3.5 h-3.5" />
-                {currentUser ? "Go to Dashboard" : "Sign In"}
-              </Button>
-            </Link>
+            <ButtonLink
+              href={currentUser ? "/dashboard" : "/login"}
+              variant="primary"
+              size="sm"
+             
+            >
+              <ArrowRight aria-hidden="true" className="w-3.5 h-3.5" />
+              {currentUser ? "Go to Dashboard" : "Sign In"}
+            </ButtonLink>
           </div>
         </CardContent>
       </Card>
@@ -218,21 +220,14 @@ export function InviteAcceptView({
   };
 
   return (
-    <Card className="shadow-lg border-slate-200 overflow-hidden">
-      <CardHeader className="border-b border-slate-100 bg-slate-50/50 pb-5">
-        <div className="flex items-center gap-2 mb-2">
-          <div className="w-7 h-7 rounded-lg bg-indigo-600 text-white flex items-center justify-center font-bold text-xs">
-            SG
-          </div>
-          <span className="text-xs font-semibold uppercase tracking-wider text-indigo-700">
-            Workspace Invitation
-          </span>
-        </div>
-        <CardTitle className="text-xl font-bold text-slate-900 tracking-tight">
+    <Card className="overflow-hidden shadow-lift">
+      <CardHeader className="border-b border-divider bg-surface-2/40 pb-5">
+        <p className="text-sm font-semibold text-brand-ink">Workspace Invitation</p>
+        <h1 className="text-2xl font-extrabold tracking-tight text-ink sm:text-3xl">
           Join {invitation.workspaceName}
-        </CardTitle>
-        <CardDescription className="text-xs text-slate-600 leading-normal">
-          <strong className="text-slate-900 font-semibold">{invitation.inviterName}</strong> invited you to collaborate in their ScopeGuard agency workspace.
+        </h1>
+        <CardDescription>
+          <strong className="text-ink font-semibold">{invitation.inviterName}</strong> invited you to collaborate in their ScopeGuard agency workspace.
         </CardDescription>
       </CardHeader>
 
@@ -241,9 +236,9 @@ export function InviteAcceptView({
         {actionError && (
           <div
             role="alert"
-            className="p-3.5 rounded-xl bg-rose-50 border border-rose-200 text-rose-800 text-xs flex items-start gap-2.5"
+            className="p-3.5 rounded-xl bg-danger-soft border border-danger/25 text-danger-ink text-sm flex items-start gap-2.5"
           >
-            <AlertCircle className="w-4 h-4 text-rose-600 shrink-0 mt-0.5" />
+            <AlertCircle aria-hidden="true" className="w-4 h-4 text-danger shrink-0 mt-0.5" />
             <span className="leading-relaxed font-medium">{actionError}</span>
           </div>
         )}
@@ -251,60 +246,60 @@ export function InviteAcceptView({
         {actionSuccess && (
           <div
             role="status"
-            className="p-3.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs flex items-start gap-2.5"
+            className="p-3.5 rounded-xl bg-success-soft border border-success/25 text-success-ink text-sm flex items-start gap-2.5"
           >
-            <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
+            <CheckCircle2 aria-hidden="true" className="w-4 h-4 text-success shrink-0 mt-0.5" />
             <span className="leading-relaxed font-medium">{actionSuccess}</span>
           </div>
         )}
 
         {/* Invitation Metadata Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 p-4 rounded-xl bg-slate-50 border border-slate-200 text-xs">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 p-4 rounded-xl bg-surface-2/60 border border-line text-sm">
           <div className="flex items-start gap-2.5">
-            <Building className="w-4 h-4 text-slate-400 mt-0.5 shrink-0" />
+            <Building aria-hidden="true" className="w-4 h-4 text-ink-3 mt-0.5 shrink-0" />
             <div>
-              <span className="text-[10px] uppercase font-bold text-slate-400 tracking-wider block">
+              <span className="text-xs font-medium text-ink-3 block">
                 Workspace
               </span>
-              <span className="font-semibold text-slate-900">{invitation.workspaceName}</span>
+              <span className="break-words font-semibold text-ink">{invitation.workspaceName}</span>
             </div>
           </div>
 
           <div className="flex items-start gap-2.5">
             {invitation.role === "manager" ? (
-              <Shield className="w-4 h-4 text-indigo-600 mt-0.5 shrink-0" />
+              <Shield aria-hidden="true" className="w-4 h-4 text-brand mt-0.5 shrink-0" />
             ) : (
-              <UserCheck className="w-4 h-4 text-emerald-600 mt-0.5 shrink-0" />
+              <UserCheck aria-hidden="true" className="w-4 h-4 text-success mt-0.5 shrink-0" />
             )}
             <div>
-              <span className="text-[10px] uppercase font-bold text-slate-400 tracking-wider block">
+              <span className="text-xs font-medium text-ink-3 block">
                 Assigned Role
               </span>
-              <span className="font-semibold text-slate-900 capitalize">
+              <span className="font-semibold text-ink capitalize">
                 {invitation.role}
               </span>
             </div>
           </div>
 
           <div className="flex items-start gap-2.5">
-            <Mail className="w-4 h-4 text-slate-400 mt-0.5 shrink-0" />
+            <Mail aria-hidden="true" className="w-4 h-4 text-ink-3 mt-0.5 shrink-0" />
             <div className="min-w-0">
-              <span className="text-[10px] uppercase font-bold text-slate-400 tracking-wider block">
+              <span className="text-xs font-medium text-ink-3 block">
                 Invited Email
               </span>
-              <span className="font-mono text-slate-800 truncate block">
+              <span className="font-mono text-ink truncate block">
                 {invitation.invitedEmailMasked}
               </span>
             </div>
           </div>
 
           <div className="flex items-start gap-2.5">
-            <Calendar className="w-4 h-4 text-slate-400 mt-0.5 shrink-0" />
+            <Calendar aria-hidden="true" className="w-4 h-4 text-ink-3 mt-0.5 shrink-0" />
             <div>
-              <span className="text-[10px] uppercase font-bold text-slate-400 tracking-wider block">
+              <span className="text-xs font-medium text-ink-3 block">
                 Expires
               </span>
-              <span className="text-slate-600">
+              <span className="text-ink-2" suppressHydrationWarning>
                 {new Date(invitation.expiresAt).toLocaleDateString(undefined, {
                   month: "short",
                   day: "numeric",
@@ -316,13 +311,13 @@ export function InviteAcceptView({
         </div>
 
         {/* Role Privileges Description */}
-        <div className="p-3.5 rounded-xl bg-indigo-50/60 border border-indigo-100 text-xs text-indigo-900 space-y-1">
+        <div className="p-3.5 rounded-xl bg-brand-soft/60 border border-brand/25 text-sm text-brand-ink space-y-1">
           <p className="font-semibold">
             {invitation.role === "manager"
               ? "Manager Permissions:"
               : "Member Permissions:"}
           </p>
-          <p className="text-indigo-800 text-[11px] leading-relaxed">
+          <p className="leading-relaxed">
             {invitation.role === "manager"
               ? "You will have operational access to create and manage client projects, draft and approve change requests, and invite team members."
               : "You will have contributor access to view assigned projects, collaborate on deliverable scopes, and submit draft change requests."}
@@ -331,55 +326,55 @@ export function InviteAcceptView({
 
         {/* Section 5A: Unauthenticated user */}
         {!currentUser && (
-          <div className="space-y-4 pt-2 border-t border-slate-100">
-            <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-600">
-              <p className="font-medium text-slate-800 mb-1">
+          <div className="space-y-4 pt-2 border-t border-divider">
+            <div className="p-3.5 rounded-xl bg-surface-2/60 border border-line text-sm text-ink-2">
+              <p className="font-medium text-ink mb-1">
                 An account with the invited email is required to join.
               </p>
-              <p className="text-[11px] text-slate-500">
+              <p>
                 If you already have a ScopeGuard account, sign in. If you are new to ScopeGuard, create an account using your invited email.
               </p>
             </div>
 
             <div className="flex flex-col sm:flex-row items-center gap-3">
-              <Link
+              <ButtonLink
                 href={`/signup?email=${encodeURIComponent(invitation.email)}&next=${encodeURIComponent(
                   `/invite/${token}`
                 )}`}
+                variant="primary"
+                size="lg"
                 className="w-full sm:flex-1"
               >
-                <Button variant="primary" size="lg" className="w-full text-xs font-semibold gap-1.5">
-                  <UserPlus className="w-4 h-4" />
-                  Create Account to Join
-                </Button>
-              </Link>
-              <Link
+                <UserPlus aria-hidden="true" className="w-4 h-4" />
+                Create Account to Join
+              </ButtonLink>
+              <ButtonLink
                 href={`/login?email=${encodeURIComponent(invitation.email)}&next=${encodeURIComponent(
                   `/invite/${token}`
                 )}`}
+                variant="outline"
+                size="lg"
                 className="w-full sm:flex-1"
               >
-                <Button variant="outline" size="lg" className="w-full text-xs font-semibold gap-1.5">
-                  <LogIn className="w-4 h-4" />
-                  Sign In to Join
-                </Button>
-              </Link>
+                <LogIn aria-hidden="true" className="w-4 h-4" />
+                Sign In to Join
+              </ButtonLink>
             </div>
           </div>
         )}
 
         {/* Section 5B: Authenticated with MATCHING email */}
         {currentUser && isEmailMatch && (
-          <div className="space-y-4 pt-2 border-t border-slate-100">
-            <div className="p-3.5 rounded-xl bg-emerald-50 border border-emerald-200 text-xs text-emerald-900 flex items-center justify-between">
+          <div className="space-y-4 pt-2 border-t border-divider">
+            <div className="p-3.5 rounded-xl bg-success-soft border border-success/25 text-xs text-success-ink flex items-center justify-between">
               <div className="flex items-center gap-2">
-                <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
+                <CheckCircle2 aria-hidden="true" className="w-4 h-4 text-success shrink-0" />
                 <div>
                   <span className="font-semibold block">Signed in as verified recipient</span>
-                  <span className="font-mono text-[11px] text-emerald-800">{currentUser.email}</span>
+                  <span className="font-mono text-xs text-success-ink">{currentUser.email}</span>
                 </div>
               </div>
-              <Badge variant="success" className="text-[10px]">
+              <Badge variant="success">
                 Verified Match
               </Badge>
             </div>
@@ -391,13 +386,13 @@ export function InviteAcceptView({
               onClick={handleAccept}
               isLoading={isPending}
               disabled={isPending || !!actionSuccess}
-              className="w-full text-xs font-semibold gap-2 h-11"
+              className="w-full whitespace-normal text-center"
             >
-              <ArrowRight className="w-4 h-4" />
+              <ArrowRight aria-hidden="true" className="w-4 h-4" />
               {isPending
-                ? "Joining Workspace..."
+                ? "Joining Workspace…"
                 : actionSuccess
-                ? "Joined! Redirecting..."
+                ? "Joined! Redirecting…"
                 : `Accept Invitation & Join ${invitation.workspaceName}`}
             </Button>
           </div>
@@ -405,18 +400,18 @@ export function InviteAcceptView({
 
         {/* Section 5C: Authenticated with MISMATCHED email */}
         {currentUser && !isEmailMatch && (
-          <div className="space-y-4 pt-2 border-t border-slate-100">
-            <div className="p-4 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-900 space-y-2">
+          <div className="space-y-4 pt-2 border-t border-divider">
+            <div className="p-4 rounded-xl bg-warning-soft border border-warning/25 text-sm text-warning-ink space-y-2">
               <div className="flex items-start gap-2">
-                <AlertCircle className="w-4 h-4 text-amber-600 shrink-0 mt-0.5" />
+                <AlertCircle aria-hidden="true" className="w-4 h-4 text-warning-ink shrink-0 mt-0.5" />
                 <div className="space-y-1">
-                  <p className="font-bold text-amber-950">Email Account Mismatch</p>
-                  <p className="text-amber-800 leading-relaxed text-[11px]">
-                    You are currently signed in as <strong className="font-mono text-amber-950">{currentUser.email}</strong>,
+                  <p className="font-bold text-warning-ink">Email Account Mismatch</p>
+                  <p className="text-warning-ink leading-relaxed">
+                    You are currently signed in as <strong className="font-mono text-warning-ink">{currentUser.email}</strong>,
                     but this invitation was issued exclusively for{" "}
-                    <strong className="font-mono text-amber-950">{invitation.invitedEmailMasked}</strong>.
+                    <strong className="font-mono text-warning-ink">{invitation.invitedEmailMasked}</strong>.
                   </p>
-                  <p className="text-amber-800 leading-relaxed text-[11px]">
+                  <p className="text-warning-ink leading-relaxed">
                     To accept this invitation and join {invitation.workspaceName}, please sign out and sign in with the invited email address.
                   </p>
                 </div>
@@ -431,20 +426,19 @@ export function InviteAcceptView({
                 onClick={handleSwitchAccount}
                 isLoading={isLoggingOut}
                 disabled={isLoggingOut}
-                className="w-full sm:flex-1 text-xs gap-1.5 text-slate-700"
+                className="w-full sm:flex-1"
               >
-                <LogOut className="w-4 h-4 text-slate-500" />
+                <LogOut aria-hidden="true" className="w-4 h-4 text-ink-2" />
                 Sign Out & Switch Account
               </Button>
-              <Link href="/dashboard" className="w-full sm:flex-1">
-                <Button
-                  variant="ghost"
-                  size="lg"
-                  className="w-full text-xs text-slate-600 hover:text-slate-900"
-                >
-                  Continue to My Dashboard
-                </Button>
-              </Link>
+              <ButtonLink
+                href="/dashboard"
+                variant="ghost"
+                size="lg"
+                className="w-full sm:flex-1"
+              >
+                Continue to My Dashboard
+              </ButtonLink>
             </div>
           </div>
         )}

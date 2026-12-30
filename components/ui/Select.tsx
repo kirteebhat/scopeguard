@@ -22,12 +22,12 @@ export const Select = forwardRef<HTMLSelectElement, SelectProps>(
           ref={ref}
           disabled={disabled}
           className={cn(
-            "w-full appearance-none rounded-lg border bg-white px-3.5 py-2 pr-9 text-sm text-slate-900 transition-colors shadow-sm",
-            "focus:outline-none focus:ring-2 focus:ring-offset-0 focus-visible:ring-2 focus-visible:ring-indigo-600 focus-visible:ring-offset-1",
+            "w-full min-h-11 appearance-none pr-9 rounded-lg border bg-surface px-3.5 py-2 text-sm text-ink transition-[border-color,box-shadow,background-color] duration-150",
+            "focus:outline-none focus-visible:outline-none focus:ring-4",
             hasError
-              ? "border-rose-300 focus:border-rose-500 focus:ring-rose-200 bg-rose-50/20"
-              : "border-slate-300 focus:border-indigo-600 focus:ring-indigo-500/20",
-            disabled && "bg-slate-50 text-slate-400 cursor-not-allowed border-slate-200",
+              ? "border-danger focus:border-danger focus:ring-danger/20"
+              : "border-line-strong/70 hover:border-line-strong focus:border-brand focus:ring-brand/20",
+            disabled && "bg-surface-2/60 text-ink-3 cursor-not-allowed hover:border-line-strong/70",
             className
           )}
           aria-invalid={hasError ? "true" : undefined}
@@ -41,8 +41,8 @@ export const Select = forwardRef<HTMLSelectElement, SelectProps>(
               ))
             : children}
         </select>
-        <div className="pointer-events-none absolute inset-y-0 right-0 flex items-center pr-3 text-slate-500">
-          <ChevronDown className="w-4 h-4" />
+        <div className="pointer-events-none absolute inset-y-0 right-0 flex items-center pr-3 text-ink-2">
+          <ChevronDown aria-hidden="true" className="w-4 h-4" />
         </div>
       </div>
     );

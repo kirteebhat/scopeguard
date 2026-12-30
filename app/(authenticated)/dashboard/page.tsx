@@ -1,10 +1,10 @@
 import React from "react";
 import { Metadata } from "next";
-import Link from "next/link";
 import { PageHeader } from "@/components/ui/PageHeader";
-import { Button } from "@/components/ui/Button";
+import { ButtonLink } from "@/components/ui/ButtonLink";
 import {
   DashboardMetricsGrid,
+  ApprovedCharges,
   DashboardRecentProjects,
   DashboardEmptyWorkspace,
 } from "@/components/dashboard";
@@ -21,33 +21,25 @@ export default async function DashboardPage() {
   const data = await getDashboardData();
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-7">
       <PageHeader
         title="Dashboard"
         description="Monitor active projects, draft change requests, and client approval statuses."
         actions={
           <div className="flex flex-wrap items-center gap-2.5">
             {data.hasProjects && (
-              <Link href="/changes/new">
-                <Button
-                  variant="secondary"
-                  size="md"
-                  leftIcon={<FileEdit className="w-4 h-4" />}
-                >
-                  New Change Request
-                </Button>
-              </Link>
+              <ButtonLink
+                href="/changes/new"
+                variant="outline"
+                leftIcon={<FileEdit className="w-4 h-4" aria-hidden="true" />}
+              >
+                New Change Request
+              </ButtonLink>
             )}
 
-            <Link href="/projects/new">
-              <Button
-                variant="primary"
-                size="md"
-                leftIcon={<Plus className="w-4 h-4" />}
-              >
-                New Project
-              </Button>
-            </Link>
+            <ButtonLink href="/projects/new" leftIcon={<Plus className="w-4 h-4" aria-hidden="true" />}>
+              New Project
+            </ButtonLink>
           </div>
         }
       />
@@ -66,17 +58,18 @@ export default async function DashboardPage() {
         </div>
       ) : (
         /* Active Workspace Dashboard with Real Metrics */
-        <div className="space-y-6">
-          {/* Key Metrics & Multi-Currency Approved Charges */}
+        <div className="space-y-5">
+          {/* Key Metrics */}
           <DashboardMetricsGrid metrics={data.metrics} />
 
           {/* 2-Column Responsive Layout: Projects & Audit Stream */}
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-            <div className="lg:col-span-2">
+          <div className="grid grid-cols-1 items-start gap-5 xl:grid-cols-3">
+            <div className="min-w-0 xl:col-span-2">
               <DashboardRecentProjects projects={data.recentProjects} />
             </div>
 
-            <div className="lg:col-span-1">
+            <div className="min-w-0 space-y-5 xl:col-span-1">
+              <ApprovedCharges metrics={data.metrics} />
               <ActivityFeed
                 activities={data.recentActivity}
                 title="Recent Activity"

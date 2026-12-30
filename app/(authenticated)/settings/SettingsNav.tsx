@@ -25,7 +25,7 @@ export function SettingsNav() {
   ];
 
   return (
-    <nav className="flex space-x-1 border-b border-slate-200 pb-px" aria-label="Settings Tabs">
+    <nav className="flex space-x-1 border-b border-line pb-px" aria-label="Settings Tabs">
       {navItems.map((item) => {
         const Icon = item.icon;
         return (
@@ -35,8 +35,8 @@ export function SettingsNav() {
             className={cn(
               "flex items-center gap-2 px-4 py-2.5 text-sm font-medium border-b-2 transition-colors",
               item.isActive
-                ? "border-indigo-600 text-indigo-600 font-semibold"
-                : "border-transparent text-slate-500 hover:text-slate-800 hover:border-slate-300"
+                ? "border-brand text-brand font-semibold"
+                : "border-transparent text-ink-2 hover:text-ink hover:border-line-strong/70"
             )}
             aria-current={item.isActive ? "page" : undefined}
           >

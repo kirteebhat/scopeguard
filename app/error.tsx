@@ -1,10 +1,10 @@
 "use client";
 
 import React, { useEffect } from "react";
-import Link from "next/link";
-import { ErrorState } from "@/components/ui/ErrorState";
+import { AlertTriangle, ArrowLeft, RefreshCw } from "lucide-react";
+import { StatusPage } from "@/components/layout/StatusPage";
 import { Button } from "@/components/ui/Button";
-import { ArrowLeft, RefreshCw } from "lucide-react";
+import { ButtonLink } from "@/components/ui/ButtonLink";
 
 export default function RootError({
   error,
@@ -19,40 +19,29 @@ export default function RootError({
   }, [error]);
 
   return (
-    <div className="min-h-screen flex flex-col items-center justify-center p-6 bg-slate-50 text-slate-900">
-      <div className="w-full max-w-md text-center space-y-6">
-        <ErrorState
-          title="Unexpected Application Error"
-          message={
-            error.message ||
-            "An unexpected error occurred. Please try again or return to the main dashboard."
-          }
-          onRetry={reset}
-          retryLabel="Try Again"
-        />
-
-        <div className="flex items-center justify-center gap-3 pt-2">
-          <Button
-            variant="secondary"
-            size="sm"
-            onClick={reset}
-            leftIcon={<RefreshCw className="w-4 h-4" />}
-          >
-            Reload Page
+    <StatusPage
+      icon={AlertTriangle}
+      tone="danger"
+      title="Unexpected Application Error"
+      actions={
+        <>
+          <Button onClick={reset} leftIcon={<RefreshCw className="h-4 w-4" aria-hidden="true" />}>
+            Try Again
           </Button>
-
-          <Link href="/dashboard">
-            <Button
-              variant="primary"
-              size="sm"
-              leftIcon={<ArrowLeft className="w-4 h-4" />}
-            >
-              Back to Dashboard
-            </Button>
-          </Link>
-        </div>
-      </div>
-    </div>
+          <ButtonLink
+            href="/dashboard"
+            variant="outline"
+            leftIcon={<ArrowLeft className="h-4 w-4" aria-hidden="true" />}
+          >
+            Back to Dashboard
+          </ButtonLink>
+        </>
+      }
+    >
+      <p role="alert">
+        {error.message ||
+          "An unexpected error occurred. Please try again or return to the main dashboard."}
+      </p>
+    </StatusPage>
   );
 }
-

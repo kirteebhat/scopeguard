@@ -23,7 +23,7 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(
     return (
       <div className="relative flex items-center w-full">
         {prefixElement && (
-          <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-500 text-sm">
+          <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-ink-2 text-sm">
             {prefixElement}
           </div>
         )}
@@ -31,12 +31,12 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(
           ref={ref}
           disabled={disabled}
           className={cn(
-            "w-full rounded-lg border bg-white px-3.5 py-2 text-sm text-slate-900 placeholder:text-slate-400 transition-all duration-150 shadow-xs",
-            "focus:outline-none focus:ring-2 focus:ring-offset-0 focus-visible:ring-2 focus-visible:ring-indigo-600 focus-visible:ring-offset-1",
+            "w-full min-h-11 rounded-lg border bg-surface px-3.5 py-2 text-sm text-ink transition-[border-color,box-shadow,background-color] duration-150",
+            "focus:outline-none focus-visible:outline-none focus:ring-4",
             hasError
-              ? "border-rose-300 focus:border-rose-500 focus:ring-rose-200 bg-rose-50/20"
-              : "border-slate-300 focus:border-indigo-600 focus:ring-indigo-500/20 hover:border-slate-400",
-            disabled && "bg-slate-50 text-slate-400 cursor-not-allowed border-slate-200",
+              ? "border-danger focus:border-danger focus:ring-danger/20"
+              : "border-line-strong/70 hover:border-line-strong focus:border-brand focus:ring-brand/20",
+            disabled && "bg-surface-2/60 text-ink-3 cursor-not-allowed hover:border-line-strong/70",
             Boolean(prefixElement) && "pl-9",
             Boolean(suffixElement) && "pr-9",
             className
@@ -45,7 +45,7 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(
           {...props}
         />
         {suffixElement && (
-          <div className="absolute inset-y-0 right-0 pr-3 flex items-center pointer-events-none [&>button]:pointer-events-auto [&>a]:pointer-events-auto text-slate-500 text-sm">
+          <div className="absolute inset-y-0 right-0 pr-3 flex items-center pointer-events-none [&>button]:pointer-events-auto [&>a]:pointer-events-auto text-ink-2 text-sm">
             {suffixElement}
           </div>
         )}

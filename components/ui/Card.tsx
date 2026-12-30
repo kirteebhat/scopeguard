@@ -9,8 +9,9 @@ export function Card({ className, hoverLift = false, ...props }: CardProps) {
   return (
     <div
       className={cn(
-        "rounded-xl border border-slate-200 bg-white text-slate-900 shadow-xs transition-all duration-200",
-        hoverLift && "hover:-translate-y-0.5 hover:shadow-md hover:border-slate-300",
+        "panel text-ink",
+        hoverLift &&
+          "transition-[transform,box-shadow,border-color] duration-200 ease-out hover:-translate-y-0.5 hover:shadow-lift hover:border-line-strong/70",
         className
       )}
       {...props}
@@ -24,7 +25,7 @@ export function CardHeader({
 }: React.HTMLAttributes<HTMLDivElement>) {
   return (
     <div
-      className={cn("flex flex-col space-y-1.5 p-5 pb-3 border-b border-slate-100", className)}
+      className={cn("flex flex-col space-y-1.5 p-5 pb-4 sm:px-6 border-b border-divider", className)}
       {...props}
     />
   );
@@ -36,7 +37,7 @@ export function CardTitle({
 }: React.HTMLAttributes<HTMLHeadingElement>) {
   return (
     <h3
-      className={cn("text-base font-semibold leading-none tracking-tight text-slate-900", className)}
+      className={cn("text-base font-bold leading-snug tracking-tight text-ink", className)}
       {...props}
     />
   );
@@ -48,7 +49,7 @@ export function CardDescription({
 }: React.HTMLAttributes<HTMLParagraphElement>) {
   return (
     <p
-      className={cn("text-xs text-slate-500 leading-relaxed", className)}
+      className={cn("text-sm text-ink-2 leading-relaxed", className)}
       {...props}
     />
   );
@@ -58,7 +59,7 @@ export function CardContent({
   className,
   ...props
 }: React.HTMLAttributes<HTMLDivElement>) {
-  return <div className={cn("p-5", className)} {...props} />;
+  return <div className={cn("p-5 sm:p-6", className)} {...props} />;
 }
 
 export function CardFooter({
@@ -67,7 +68,7 @@ export function CardFooter({
 }: React.HTMLAttributes<HTMLDivElement>) {
   return (
     <div
-      className={cn("flex items-center justify-between p-5 pt-3 border-t border-slate-100 bg-slate-50/50 rounded-b-xl", className)}
+      className={cn("flex flex-wrap items-center justify-between gap-3 p-5 sm:px-6 pt-4 border-t border-divider bg-surface-2/40 rounded-b-[17px]", className)}
       {...props}
     />
   );

@@ -66,18 +66,18 @@ export function ProposalEmailPreviewModal({
       className="max-w-2xl"
     >
       <div className="space-y-4 pt-1 pb-2">
-        <div className="p-3 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-600">
+        <div className="p-3 bg-surface-2/60 border border-line rounded-xl text-xs text-ink-2">
           <p>
             <strong>Subject:</strong> Scope Change Proposal: {projectName} (v{versionNumber}) · {workspaceName}
           </p>
-          <p className="mt-1 text-slate-500">
+          <p className="mt-1 text-ink-2">
             <strong>Reply-To:</strong> Your verified email address
           </p>
         </div>
 
-        <div className="border border-slate-200 rounded-xl overflow-hidden shadow-xs max-h-[500px] overflow-y-auto bg-slate-100 p-2">
+        <div className="border border-line rounded-xl overflow-hidden shadow-xs max-h-[500px] overflow-y-auto bg-surface-2 p-2">
           <div
-            className="rounded-lg overflow-hidden bg-white shadow-xs"
+            className="rounded-lg overflow-hidden bg-surface shadow-xs"
             dangerouslySetInnerHTML={{ __html: htmlContent }}
           />
         </div>

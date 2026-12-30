@@ -1,7 +1,6 @@
 "use client";
 
 import React from "react";
-import { motion, useReducedMotion } from "motion/react";
 import { Check, Clock, CheckCircle2, XCircle, Ban, FileEdit } from "lucide-react";
 
 export type ChangeRequestStatus =
@@ -36,8 +35,6 @@ export function ChangeRequestStatusStepper({
   decidedByActor,
   className = "",
 }: ChangeRequestStatusStepperProps) {
-  const shouldReduceMotion = useReducedMotion();
-
   // Determine the 3 steps based on the current status
   const isDraft = status === "draft";
   const isPending = status === "pending_approval";
@@ -53,7 +50,7 @@ export function ChangeRequestStatusStepper({
       label: "Scope Draft",
       sublabel: isDraft ? "Editing in progress" : `Draft authored (v${currentVersion})`,
       state: isDraft ? "current" : "completed",
-      icon: isDraft ? <FileEdit className="w-3.5 h-3.5" /> : <Check className="w-3.5 h-3.5 stroke-[2.5]" />,
+      icon: isDraft ? <FileEdit aria-hidden="true" className="w-3.5 h-3.5" /> : <Check aria-hidden="true" className="w-3.5 h-3.5 stroke-[2.5]" />,
     },
     {
       id: "pending",
@@ -66,9 +63,9 @@ export function ChangeRequestStatusStepper({
         : "Locked on publish",
       state: isPending ? "current" : isDecided ? "completed" : "upcoming",
       icon: isPending ? (
-        <Clock className="w-3.5 h-3.5" />
+        <Clock aria-hidden="true" className="w-3.5 h-3.5" />
       ) : isDecided ? (
-        <Check className="w-3.5 h-3.5 stroke-[2.5]" />
+        <Check aria-hidden="true" className="w-3.5 h-3.5 stroke-[2.5]" />
       ) : undefined,
     },
     {
@@ -93,11 +90,11 @@ export function ChangeRequestStatusStepper({
       state: isDecided ? "current" : "upcoming",
       tone: isApproved ? "success" : isRejected ? "danger" : isWithdrawn ? "neutral" : "default",
       icon: isApproved ? (
-        <CheckCircle2 className="w-4 h-4 stroke-[2.5]" />
+        <CheckCircle2 aria-hidden="true" className="w-4 h-4 stroke-[2.5]" />
       ) : isRejected ? (
-        <XCircle className="w-4 h-4 stroke-[2.5]" />
+        <XCircle aria-hidden="true" className="w-4 h-4 stroke-[2.5]" />
       ) : isWithdrawn ? (
-        <Ban className="w-4 h-4" />
+        <Ban aria-hidden="true" className="w-4 h-4" />
       ) : undefined,
     },
   ];
@@ -105,7 +102,7 @@ export function ChangeRequestStatusStepper({
   return (
     <nav
       aria-label="Change request progress"
-      className={`w-full bg-white rounded-2xl border border-slate-200/80 p-4 sm:p-5 shadow-2xs ${className}`}
+      className={`w-full bg-surface rounded-2xl border border-line/80 p-4 sm:p-5 shadow-2xs ${className}`}
     >
       <ol className="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-2 relative">
         {steps.map((step, idx) => {
@@ -123,66 +120,39 @@ export function ChangeRequestStatusStepper({
               {/* Vertical connector line for mobile */}
               {!isLast && (
                 <div
-                  className="md:hidden absolute left-4 top-8 h-full w-0.5 -ml-px bg-slate-200 z-0"
+                  className="md:hidden absolute left-4 top-8 h-full w-0.5 -ml-px bg-line z-0"
                   aria-hidden="true"
                 >
-                  <motion.div
-                    className="w-full bg-indigo-600 origin-top h-full"
-                    initial={shouldReduceMotion ? false : { scaleY: 0 }}
-                    animate={{ scaleY: isConnectorFilled ? 1 : 0 }}
-                    transition={{ duration: 0.35, ease: "easeInOut" }}
-                  />
+                  {isConnectorFilled && <div className="h-full w-full bg-brand" />}
                 </div>
               )}
 
-              <div className="flex items-center w-full relative z-10">
+              <div className="relative z-10 flex shrink-0 items-center md:w-full md:shrink">
                 {/* Step Circle Indicator */}
                 <div className="relative shrink-0 flex items-center justify-center">
-                  {step.state === "current" && !shouldReduceMotion && (
-                    <motion.span
-                      className={`absolute -inset-1 rounded-full opacity-30 ${
-                        step.tone === "success"
-                          ? "bg-emerald-400 animate-ping"
-                          : step.tone === "danger"
-                          ? "bg-rose-400 animate-ping"
-                          : "bg-indigo-400 animate-ping"
-                      }`}
-                      style={{ animationDuration: "2.5s" }}
-                      aria-hidden="true"
-                    />
-                  )}
-
-                  <motion.div
-                    initial={shouldReduceMotion ? false : { scale: 0.9, opacity: 0 }}
-                    animate={{ scale: 1, opacity: 1 }}
-                    transition={{ duration: 0.2, ease: "easeOut" }}
+                  <div
                     className={`relative z-10 w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold transition-colors ${
                       step.state === "completed"
-                        ? "bg-indigo-600 text-white shadow-xs"
+                        ? "bg-brand text-on-brand shadow-xs"
                         : step.state === "current"
                         ? step.tone === "success"
-                          ? "bg-emerald-600 text-white ring-4 ring-emerald-100 shadow-xs"
+                          ? "bg-success text-on-brand ring-4 ring-success/25 shadow-xs"
                           : step.tone === "danger"
-                          ? "bg-rose-600 text-white ring-4 ring-rose-100 shadow-xs"
+                          ? "bg-danger-solid text-on-danger ring-4 ring-danger/25 shadow-xs"
                           : step.tone === "neutral"
-                          ? "bg-slate-700 text-white ring-4 ring-slate-100 shadow-xs"
-                          : "bg-indigo-600 text-white ring-4 ring-indigo-100 shadow-xs"
-                        : "bg-slate-100 border border-slate-300 text-slate-500"
+                          ? "bg-ink-2 text-surface ring-4 ring-divider shadow-xs"
+                          : "bg-brand text-on-brand ring-4 ring-brand/25 shadow-xs"
+                        : "bg-surface-2 border border-line-strong/70 text-ink-2"
                     }`}
                   >
                     {step.icon || step.number}
-                  </motion.div>
+                  </div>
                 </div>
 
                 {/* Horizontal Connector Line for Desktop */}
                 {!isLast && (
-                  <div className="hidden md:block flex-1 h-0.5 mx-3 bg-slate-200 relative overflow-hidden rounded-full">
-                    <motion.div
-                      className="absolute inset-0 bg-indigo-600 origin-left"
-                      initial={shouldReduceMotion ? false : { scaleX: 0 }}
-                      animate={{ scaleX: isConnectorFilled ? 1 : 0 }}
-                      transition={{ duration: 0.35, ease: "easeInOut" }}
-                    />
+                  <div className="hidden md:block flex-1 h-0.5 mx-3 bg-line relative overflow-hidden rounded-full">
+                    {isConnectorFilled && <div className="grow-x absolute inset-0 bg-brand" />}
                   </div>
                 )}
               </div>
@@ -193,20 +163,20 @@ export function ChangeRequestStatusStepper({
                   className={`block text-xs font-bold tracking-tight ${
                     step.state === "current"
                       ? step.tone === "success"
-                        ? "text-emerald-700"
+                        ? "text-success-ink"
                         : step.tone === "danger"
-                        ? "text-rose-700"
+                        ? "text-danger-ink"
                         : step.tone === "neutral"
-                        ? "text-slate-800"
-                        : "text-indigo-900"
+                        ? "text-ink"
+                        : "text-brand-ink"
                       : step.state === "completed"
-                      ? "text-slate-900"
-                      : "text-slate-400"
+                      ? "text-ink"
+                      : "text-ink-3"
                   }`}
                 >
                   {step.label}
                 </span>
-                <span className="block text-[11px] text-slate-500 truncate">
+                <span className="block break-words text-xs text-ink-2">
                   {step.sublabel}
                 </span>
               </div>

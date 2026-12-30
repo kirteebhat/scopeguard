@@ -30,12 +30,12 @@ export default async function SettingsPage() {
         {/* Workspace Identity */}
         <Card>
           <CardHeader>
-            <CardTitle className="text-sm font-semibold flex items-center gap-2 text-slate-900">
-              <Building className="w-4 h-4 text-indigo-600" />
+            <CardTitle className="text-sm font-semibold flex items-center gap-2 text-ink">
+              <Building aria-hidden="true" className="w-4 h-4 text-brand" />
               Agency Details
             </CardTitle>
-            <CardDescription className="text-xs text-slate-500">
-              Identifier slug: <code className="bg-slate-100 px-1 py-0.5 rounded text-slate-700 font-mono">{workspace.slug}</code>
+            <CardDescription className="text-xs text-ink-2">
+              Identifier slug: <code className="bg-surface-2 px-1 py-0.5 rounded text-ink-2 font-mono">{workspace.slug}</code>
             </CardDescription>
           </CardHeader>
           <CardContent>
@@ -49,42 +49,42 @@ export default async function SettingsPage() {
         {/* Subscription / Plan - Display metadata only */}
         <Card>
           <CardHeader>
-            <CardTitle className="text-sm font-semibold flex items-center justify-between text-slate-900">
+            <CardTitle className="text-sm font-semibold flex items-center justify-between text-ink">
               <span className="flex items-center gap-2">
-                <CreditCard className="w-4 h-4 text-indigo-600" />
+                <CreditCard aria-hidden="true" className="w-4 h-4 text-brand" />
                 Subscription Plan
               </span>
               <Badge variant="info">
                 {workspace.plan.toUpperCase()}
               </Badge>
             </CardTitle>
-            <CardDescription className="text-xs text-slate-500">
+            <CardDescription className="text-xs text-ink-2">
               Account billing and workspace tier metadata.
             </CardDescription>
           </CardHeader>
-          <CardContent className="space-y-4 text-xs text-slate-600">
-            <div className="p-3.5 rounded-lg bg-amber-50 border border-amber-200 text-amber-900 flex items-start gap-2.5">
-              <Info className="w-4 h-4 flex-shrink-0 mt-0.5 text-amber-700" />
+          <CardContent className="space-y-4 text-xs text-ink-2">
+            <div className="p-3.5 rounded-lg bg-warning-soft border border-warning/25 text-warning-ink flex items-start gap-2.5">
+              <Info aria-hidden="true" className="w-4 h-4 flex-shrink-0 mt-0.5 text-warning-ink" />
               <div>
-                <p className="font-semibold text-amber-950">Display metadata only</p>
-                <p className="mt-0.5 text-[11px] leading-relaxed text-amber-800">
+                <p className="font-semibold text-warning-ink">Display metadata only</p>
+                <p className="mt-0.5 text-xs leading-relaxed text-warning-ink">
                   No payment gateway or billing connection is active in this release. All features are fully unlocked for demonstration.
                 </p>
               </div>
             </div>
 
-            <div className="space-y-2 border-t border-slate-100 pt-3">
+            <div className="space-y-2 border-t border-divider pt-3">
               <div className="flex justify-between py-1">
-                <span className="text-slate-500">Current Tier</span>
-                <span className="font-semibold text-slate-800 capitalize">{workspace.plan} Tier</span>
+                <span className="text-ink-2">Current Tier</span>
+                <span className="font-semibold text-ink capitalize">{workspace.plan} Tier</span>
               </div>
               <div className="flex justify-between py-1">
-                <span className="text-slate-500">Payment Status</span>
-                <span className="font-medium text-slate-700">Not Connected</span>
+                <span className="text-ink-2">Payment Status</span>
+                <span className="font-medium text-ink-2">Not Connected</span>
               </div>
               <div className="flex justify-between py-1">
-                <span className="text-slate-500">Workspace Created</span>
-                <span className="text-slate-700">
+                <span className="text-ink-2">Workspace Created</span>
+                <span className="text-ink-2">
                   {new Date(workspace.createdAt).toLocaleDateString(undefined, {
                     year: "numeric",
                     month: "short",
@@ -99,30 +99,30 @@ export default async function SettingsPage() {
         {/* Security & Access */}
         <Card className="lg:col-span-2">
           <CardHeader>
-            <CardTitle className="text-sm font-semibold flex items-center gap-2 text-slate-900">
-              <ShieldCheck className="w-4 h-4 text-emerald-600" />
+            <CardTitle className="text-sm font-semibold flex items-center gap-2 text-ink">
+              <ShieldCheck aria-hidden="true" className="w-4 h-4 text-success" />
               Access Boundaries & Security
             </CardTitle>
-            <CardDescription className="text-xs text-slate-500">
+            <CardDescription className="text-xs text-ink-2">
               Hardened permissions enforced by the database and server data layer.
             </CardDescription>
           </CardHeader>
-          <CardContent className="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs text-slate-600">
-            <div className="p-3 rounded-lg bg-slate-50 border border-slate-200/80">
-              <p className="font-semibold text-slate-900">Row-Level Security (RLS)</p>
-              <p className="mt-1 text-slate-500 leading-relaxed">
+          <CardContent className="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs text-ink-2">
+            <div className="p-3 rounded-lg bg-surface-2/60 border border-line/80">
+              <p className="font-semibold text-ink">Row-Level Security (RLS)</p>
+              <p className="mt-1 text-ink-2 leading-relaxed">
                 Default-deny policy enforced on all database tables. Authenticated users can only read or write within their workspace.
               </p>
             </div>
-            <div className="p-3 rounded-lg bg-slate-50 border border-slate-200/80">
-              <p className="font-semibold text-slate-900">Role-Based Guarding</p>
-              <p className="mt-1 text-slate-500 leading-relaxed">
+            <div className="p-3 rounded-lg bg-surface-2/60 border border-line/80">
+              <p className="font-semibold text-ink">Role-Based Guarding</p>
+              <p className="mt-1 text-ink-2 leading-relaxed">
                 All server actions strictly verify caller roles (`owner`, `manager`, `member`) through server session cookies.
               </p>
             </div>
-            <div className="p-3 rounded-lg bg-slate-50 border border-slate-200/80">
-              <p className="font-semibold text-slate-900">Cryptographic Tokens</p>
-              <p className="mt-1 text-slate-500 leading-relaxed">
+            <div className="p-3 rounded-lg bg-surface-2/60 border border-line/80">
+              <p className="font-semibold text-ink">Cryptographic Tokens</p>
+              <p className="mt-1 text-ink-2 leading-relaxed">
                 Approval tokens use SHA-256 cryptographic hashes and automatically expire after 14 days with atomic decision locks.
               </p>
             </div>

@@ -121,7 +121,7 @@ export const MotionCard = React.forwardRef<HTMLDivElement, MotionCardProps>(
             : undefined
         }
         className={cn(
-          "rounded-2xl border border-slate-200 bg-white p-5 shadow-xs transition-shadow",
+          "rounded-2xl border border-line bg-surface p-5 shadow-xs transition-shadow",
           hoverLift && "hover:shadow-card",
           className
         )}
