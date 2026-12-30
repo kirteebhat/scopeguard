@@ -23,9 +23,15 @@ export function CardHeader({
   className,
   ...props
 }: React.HTMLAttributes<HTMLDivElement>) {
+  // cn() only joins class names, so a caller's flex-row could not override a built-in flex-col.
+  const isRow = /(^|\s)flex-row(\s|$)/.test(className ?? "");
   return (
     <div
-      className={cn("flex flex-col space-y-1.5 p-5 pb-4 sm:px-6 border-b border-divider", className)}
+      className={cn(
+        "flex p-5 pb-4 sm:px-6 border-b border-divider",
+        !isRow && "flex-col space-y-1.5",
+        className
+      )}
       {...props}
     />
   );
