@@ -23,8 +23,14 @@ function getCrumbs(pathname: string): Crumb[] {
     return [projects, project, { label: third === "settings" ? "Project settings" : "Change requests" }];
   }
   if (first === "changes") {
-    return [projects, { label: second === "new" ? "New change request" : "Change request" }];
+    return [
+      { label: "Change requests", href: "/change-requests" },
+      { label: second === "new" ? "New change request" : "Change request" },
+    ];
   }
+  if (first === "change-requests") return [{ label: "Change requests" }];
+  if (first === "deliverables") return [{ label: "Deliverables" }];
+  if (first === "activity") return [{ label: "Activity" }];
   if (first === "settings") {
     return second === "team"
       ? [{ label: "Settings", href: "/settings" }, { label: "Team" }]

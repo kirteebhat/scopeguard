@@ -9,6 +9,10 @@ import {
   Shield,
   LayoutDashboard,
   FolderKanban,
+  ListChecks,
+  GitPullRequestArrow,
+  History,
+  ChevronsUpDown,
   Users,
   Settings,
   LogOut,
@@ -25,18 +29,24 @@ export interface NavItem {
 
 export const NAV_SECTIONS: Array<{ label: string; items: NavItem[] }> = [
   {
-    label: "Work",
+    label: "Workspace",
     items: [
       { label: "Dashboard", href: "/dashboard", icon: LayoutDashboard },
       { label: "Projects", href: "/projects", icon: FolderKanban },
+      { label: "Deliverables", href: "/deliverables", icon: ListChecks },
+      { label: "Change Requests", href: "/change-requests", icon: GitPullRequestArrow },
     ],
   },
   {
-    label: "Workspace",
+    label: "Management",
     items: [
       { label: "Team", href: "/settings/team", icon: Users },
-      { label: "Settings", href: "/settings", icon: Settings },
+      { label: "Activity", href: "/activity", icon: History },
     ],
+  },
+  {
+    label: "Preferences",
+    items: [{ label: "Settings", href: "/settings", icon: Settings }],
   },
 ];
 
@@ -44,11 +54,11 @@ export const NAV_ITEMS: NavItem[] = NAV_SECTIONS.flatMap((section) => section.it
 
 /**
  * The most specific match wins, so /settings/team highlights Team and not Settings too.
- * Change request pages belong to the Projects area.
+ * A single change request belongs to the Change Requests area.
  */
 export function getActiveHref(pathname: string | null): string | null {
   if (!pathname) return null;
-  if (pathname.startsWith("/changes")) return "/projects";
+  if (pathname.startsWith("/changes/") || pathname === "/changes") return "/change-requests";
   const matches = NAV_ITEMS.filter(
     (item) => pathname === item.href || pathname.startsWith(item.href + "/")
   );
@@ -74,24 +84,28 @@ export function Sidebar({
   const activeHref = getActiveHref(pathname);
   const [isCollapsed, setIsCollapsed] = useState(false);
 
+  const brandMark = (
+    <span aria-hidden="true" className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-brand text-on-brand">
+      <Shield aria-hidden="true" className="h-5 w-5" />
+    </span>
+  );
+
   return (
     <aside
       className={cn(
-        "sticky top-0 flex h-dvh flex-col border-r border-line bg-sidebar select-none",
+        "sticky top-0 z-40 flex h-dvh flex-col border-r border-line bg-sidebar select-none transition-[width] duration-200 ease-out",
         isCollapsed ? "w-[76px]" : "w-64",
         className
       )}
     >
       {/* Brand */}
-      <div className={cn("flex h-16 shrink-0 items-center", isCollapsed ? "justify-center" : "justify-between px-4")}>
+      <div className={cn("flex h-14 shrink-0 items-center", isCollapsed ? "justify-center" : "justify-between px-4")}>
         {!isCollapsed && (
           <Link
             href="/dashboard"
             className="flex min-w-0 items-center gap-2.5 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"
           >
-            <span aria-hidden="true" className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-brand text-on-brand">
-              <Shield aria-hidden="true" className="h-5 w-5" />
-            </span>
+            {brandMark}
             <span className="truncate font-display text-lg font-extrabold tracking-[-0.02em] text-ink" translate="no">
               ScopeGuard
             </span>
@@ -101,37 +115,58 @@ export function Sidebar({
           type="button"
           onClick={() => setIsCollapsed(!isCollapsed)}
           aria-label={isCollapsed ? "Expand sidebar" : "Collapse sidebar"}
-          title={isCollapsed ? "Expand sidebar" : "Collapse sidebar"}
-          className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg text-ink-3 transition-colors hover:bg-surface-2 hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"
+          aria-expanded={!isCollapsed}
+          className="group relative flex h-10 w-10 shrink-0 items-center justify-center rounded-lg text-ink-3 transition-colors hover:bg-surface-2 hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"
         >
           {isCollapsed ? (
             <PanelLeftOpen className="h-4 w-4" aria-hidden="true" />
           ) : (
             <PanelLeftClose className="h-4 w-4" aria-hidden="true" />
           )}
+          {isCollapsed && <RailTip label="Expand sidebar" />}
         </button>
       </div>
 
-      {/* Workspace identity */}
-      {!isCollapsed && (
-        <div className="mx-3 rounded-xl bg-surface-2/60 px-3 py-2.5">
-          <p className="truncate text-sm font-semibold text-ink" title={workspaceName}>
-            {workspaceName}
-          </p>
-          <p className="text-xs capitalize text-ink-2">{userRole} access</p>
-        </div>
-      )}
+      {/* Workspace identity; opens workspace settings */}
+      <div className="px-3 pt-1">
+        <Link
+          href="/settings"
+          aria-label={`Workspace settings for ${workspaceName}`}
+          className={cn(
+            "group relative flex items-center gap-2.5 rounded-xl border border-line transition-colors hover:border-line-strong hover:bg-surface-2/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand",
+            isCollapsed ? "h-11 justify-center" : "px-2.5 py-2"
+          )}
+        >
+          <span aria-hidden="true" className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-sand/50 text-sm font-bold text-ink">
+            {workspaceName.trim().charAt(0).toUpperCase() || "W"}
+          </span>
+          {isCollapsed ? (
+            <RailTip label={workspaceName} />
+          ) : (
+            <>
+              <span className="min-w-0 flex-1">
+                <span className="block truncate text-sm font-semibold text-ink">{workspaceName}</span>
+                <span className="block text-xs capitalize text-ink-2">{userRole} access</span>
+              </span>
+              <ChevronsUpDown aria-hidden="true" className="h-4 w-4 shrink-0 rotate-90 text-faint" />
+            </>
+          )}
+        </Link>
+      </div>
 
-      {/* Navigation */}
-      <nav className="flex-1 overflow-y-auto px-3 py-4" aria-label="Main Navigation">
+      {/* Navigation. Collapsed, it must not clip the tooltips. */}
+      <nav
+        className={cn("flex-1 px-3 py-4", isCollapsed ? "overflow-visible" : "overflow-y-auto")}
+        aria-label="Main Navigation"
+      >
         {NAV_SECTIONS.map((section) => (
-          <div key={section.label} className="mb-5">
+          <div key={section.label} className="mb-4">
             {isCollapsed ? (
               <div className="mx-auto mb-2 h-px w-6 bg-line" aria-hidden="true" />
             ) : (
               <p className="mb-1.5 px-3 text-xs font-medium text-ink-3">{section.label}</p>
             )}
-            <ul className="space-y-1">
+            <ul className="space-y-0.5">
               {section.items.map((item) => {
                 const isActive = activeHref === item.href;
                 const Icon = item.icon;
@@ -141,7 +176,6 @@ export function Sidebar({
                       href={item.href}
                       aria-current={isActive ? "page" : undefined}
                       aria-label={isCollapsed ? item.label : undefined}
-                      title={isCollapsed ? item.label : undefined}
                       className={cn(
                         "group relative flex min-h-10 items-center rounded-lg text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand",
                         isCollapsed ? "justify-center" : "gap-3 px-3",
@@ -160,11 +194,15 @@ export function Sidebar({
                       )}
                       <Icon
                         className={cn(
-                          "relative h-[18px] w-[18px] shrink-0",
+                          "relative h-[18px] w-[18px] shrink-0 transition-transform duration-200 ease-out group-hover:scale-110",
                           isActive ? "text-brand" : "text-ink-3 group-hover:text-ink-2"
                         )}
                       />
-                      {!isCollapsed && <span className="relative truncate">{item.label}</span>}
+                      {isCollapsed ? (
+                        <RailTip label={item.label} />
+                      ) : (
+                        <span className="relative truncate">{item.label}</span>
+                      )}
                     </Link>
                   </li>
                 );
@@ -194,12 +232,24 @@ export function Sidebar({
           type="button"
           onClick={onLogout}
           aria-label="Log out of application"
-          title="Log out"
-          className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg text-ink-3 transition-colors hover:bg-danger-soft hover:text-danger-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-danger"
+          className="group relative flex h-10 w-10 shrink-0 items-center justify-center rounded-lg text-ink-3 transition-colors hover:bg-danger-soft hover:text-danger-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-danger"
         >
           <LogOut className="h-4 w-4" aria-hidden="true" />
+          {isCollapsed && <RailTip label="Log out" />}
         </button>
       </div>
     </aside>
+  );
+}
+
+/** Label shown beside a collapsed rail item on hover and keyboard focus. */
+function RailTip({ label }: { label: string }) {
+  return (
+    <span
+      aria-hidden="true"
+      className="pointer-events-none absolute left-full top-1/2 z-50 ml-3 -translate-y-1/2 whitespace-nowrap rounded-lg bg-deep px-2.5 py-1.5 text-xs font-medium text-on-deep opacity-0 shadow-pop transition-opacity duration-150 group-hover:opacity-100 group-focus-visible:opacity-100"
+    >
+      {label}
+    </span>
   );
 }
