@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useTransition } from "react";
+import React, { useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
@@ -16,6 +16,7 @@ import { FormField } from "@/components/ui/FormField";
 import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter } from "@/components/ui/Card";
 import { AlertCircle, CheckCircle2, Lock, Save, DollarSign, Sliders } from "lucide-react";
 import { useUnsavedChangesWarning } from "@/lib/hooks/useUnsavedChangesWarning";
+import { usePendingAction } from "@/lib/use-pending-action";
 
 const projectSettingsSchema = z
   .object({
@@ -83,7 +84,7 @@ interface ProjectSettingsFormProps {
 }
 
 export function ProjectSettingsForm({ project, userRole }: ProjectSettingsFormProps) {
-  const [isPending, startTransition] = useTransition();
+  const [isPending, runAction] = usePendingAction();
   const [feedback, setFeedback] = useState<{ text: string; isError: boolean } | null>(null);
 
   const isMember = userRole === "member";
@@ -135,7 +136,7 @@ export function ProjectSettingsForm({ project, userRole }: ProjectSettingsFormPr
       formData.append("hourlyRate", data.hourlyRate);
     }
 
-    startTransition(async () => {
+    runAction(async () => {
       const res = await updateProjectAction(project.id, null, formData);
       if (res.success) {
         setFeedback({

@@ -1,12 +1,13 @@
 "use client";
 
-import React, { useActionState, useState } from "react";
+import React, { useState } from "react";
 import { updateMemberRoleAction } from "@/app/actions/members";
 import { Select } from "@/components/ui/Select";
 import { Button } from "@/components/ui/Button";
 import { Badge } from "@/components/ui/Badge";
 import type { MemberRole } from "@/lib/data/auth-context";
 import type { ActionState } from "@/app/actions/auth";
+import { usePendingAction } from "@/lib/use-pending-action";
 
 interface MemberRoleSelectorProps {
   targetUserId: string;
@@ -22,10 +23,16 @@ export function MemberRoleSelector({
   isTargetOwner,
 }: MemberRoleSelectorProps) {
   const [selectedRole, setSelectedRole] = useState<string>(currentRole);
-  const [state, formAction, isPending] = useActionState<ActionState | null, FormData>(
-    updateMemberRoleAction,
-    null
-  );
+  const [state, setState] = useState<ActionState | null>(null);
+  const [isPending, runAction] = usePendingAction();
+
+  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    const formData = new FormData(e.currentTarget);
+    runAction(async () => {
+      setState(await updateMemberRoleAction(null, formData));
+    });
+  };
 
   if (isTargetOwner) {
     return (
@@ -47,7 +54,7 @@ export function MemberRoleSelector({
   const hasChanged = selectedRole !== currentRole;
 
   return (
-    <form action={formAction} className="flex items-center gap-2">
+    <form onSubmit={handleSubmit} className="flex items-center gap-2">
       <input type="hidden" name="targetUserId" value={targetUserId} />
       <div className="w-32">
         <Select

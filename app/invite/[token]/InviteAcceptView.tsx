@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useTransition } from "react";
+import React, { useState } from "react";
 import { useRouter } from "next/navigation";
 import { PublicInvitationData } from "@/lib/data/invitations";
 import { acceptInvitationAction } from "@/app/actions/invitations";
@@ -23,6 +23,7 @@ import {
   Calendar,
 } from "lucide-react";
 import { ButtonLink } from "@/components/ui/ButtonLink";
+import { usePendingAction } from "@/lib/use-pending-action";
 
 interface InviteAcceptViewProps {
   token: string;
@@ -39,7 +40,7 @@ export function InviteAcceptView({
   currentUser,
 }: InviteAcceptViewProps) {
   const router = useRouter();
-  const [isPending, startTransition] = useTransition();
+  const [isPending, runAction] = usePendingAction();
   const [isLoggingOut, setIsLoggingOut] = useState(false);
   const [actionError, setActionError] = useState<string | null>(null);
   const [actionSuccess, setActionSuccess] = useState<string | null>(null);
@@ -197,7 +198,7 @@ export function InviteAcceptView({
 
   const handleAccept = () => {
     setActionError(null);
-    startTransition(async () => {
+    runAction(async () => {
       const res = await acceptInvitationAction(token);
       if (res.success) {
         setActionSuccess(res.message || `Welcome to ${invitation.workspaceName}!`);

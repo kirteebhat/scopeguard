@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useTransition } from "react";
+import React, { useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
@@ -16,6 +16,7 @@ import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter }
 import { AlertCircle, Plus, Trash2, Layers, DollarSign, Calendar } from "lucide-react";
 import { useUnsavedChangesWarning } from "@/lib/hooks/useUnsavedChangesWarning";
 import { ButtonLink } from "@/components/ui/ButtonLink";
+import { usePendingAction } from "@/lib/use-pending-action";
 
 const clientProjectFormSchema = z
   .object({
@@ -70,7 +71,7 @@ interface LocalDeliverable {
 }
 
 export function NewProjectForm() {
-  const [isPending, startTransition] = useTransition();
+  const [isPending, runAction] = usePendingAction();
   const [serverError, setServerError] = useState<string | null>(null);
 
   // Deliverables local state
@@ -155,7 +156,7 @@ export function NewProjectForm() {
       );
     }
 
-    startTransition(async () => {
+    runAction(async () => {
       const result = await createProjectAction(null, formData);
       if (result && result.success && (result.data as { id?: string })?.id) {
         window.location.href = `/projects/${(result.data as { id?: string }).id}`;

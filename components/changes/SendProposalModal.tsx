@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useTransition } from "react";
+import React, { useState } from "react";
 import { Dialog, DialogFooter } from "@/components/ui/Dialog";
 import { Button } from "@/components/ui/Button";
 import { Input } from "@/components/ui/Input";
@@ -20,6 +20,7 @@ import {
 } from "lucide-react";
 import { sendProposalToClientAction } from "@/app/actions/proposal-emails";
 import { ProposalEmailPreviewModal } from "./ProposalEmailPreviewModal";
+import { usePendingAction } from "@/lib/use-pending-action";
 
 export interface SendProposalModalProps {
   isOpen: boolean;
@@ -74,7 +75,7 @@ export function SendProposalModal({
       : `attempt_${Date.now()}_${Math.random().toString(36).substring(2, 9)}`
   );
 
-  const [isPending, startTransition] = useTransition();
+  const [isPending, runAction] = usePendingAction();
   const [isPreviewOpen, setIsPreviewOpen] = useState(false);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [result, setResult] = useState<{
@@ -119,7 +120,7 @@ export function SendProposalModal({
       return;
     }
 
-    startTransition(async () => {
+    runAction(async () => {
       const res = await sendProposalToClientAction({
         changeRequestId,
         recipientEmail: recipientEmail.trim(),

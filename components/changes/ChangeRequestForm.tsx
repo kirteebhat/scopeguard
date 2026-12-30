@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useTransition, useMemo } from "react";
+import React, { useState, useMemo } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
@@ -13,6 +13,7 @@ import {
   publishChangeRequestAction,
 } from "@/app/actions/change-requests";
 import { useShowPublishedLink } from "./PublishedLinkHost";
+import { usePendingAction } from "@/lib/use-pending-action";
 import { useUnsavedChangesWarning } from "@/lib/hooks/useUnsavedChangesWarning";
 import type { ProjectDetail } from "@/lib/data/projects";
 import type { DeliverableItem } from "@/lib/data/deliverables";
@@ -73,7 +74,7 @@ export function ChangeRequestForm({
   initialData,
   isNew = false,
 }: ChangeRequestFormProps) {
-  const [isPending, startTransition] = useTransition();
+  const [isPending, startSaving] = usePendingAction();
   const [isPublishing, setIsPublishing] = useState(false);
   const [feedback, setFeedback] = useState<{ text: string; isError: boolean } | null>(null);
   const [isPreviewOpen, setIsPreviewOpen] = useState(false);
@@ -249,7 +250,7 @@ export function ChangeRequestForm({
     if (data.additionalDays) formData.append("additionalDays", data.additionalDays);
     if (data.internalNotes) formData.append("internalNotes", data.internalNotes);
 
-    startTransition(async () => {
+    startSaving(async () => {
       if (isNew) {
         const result = await createChangeRequestDraftAction(null, formData);
         if (result.success && result.data?.id) {

@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useTransition } from "react";
+import React, { useState } from "react";
 import { useRouter } from "next/navigation";
 import { MemberRole } from "@/lib/supabase/database.types";
 import { sendInvitationsAction, BulkInviteActionState } from "@/app/actions/invitations";
@@ -22,6 +22,7 @@ import {
   UserCheck,
 } from "lucide-react";
 import { renderInvitationEmailHtml } from "@/lib/email/templates/invitation";
+import { usePendingAction } from "@/lib/use-pending-action";
 
 interface InviteMemberCardProps {
   currentUserRole: MemberRole;
@@ -37,7 +38,7 @@ export function InviteMemberCard({
   const [emails, setEmails] = useState("");
   const [role, setRole] = useState<"manager" | "member">("member");
   const [isPreviewOpen, setIsPreviewOpen] = useState(false);
-  const [isPending, startTransition] = useTransition();
+  const [isPending, runAction] = usePendingAction();
   const [state, setState] = useState<BulkInviteActionState | null>(null);
   const [copiedLink, setCopiedLink] = useState<string | null>(null);
 
@@ -60,7 +61,7 @@ export function InviteMemberCard({
     formData.append("emails", emails);
     formData.append("role", role);
 
-    startTransition(async () => {
+    runAction(async () => {
       const res = await sendInvitationsAction(null, formData);
       setState(res);
       if (res.success || res.results?.some((r) => r.inviteUrl)) {

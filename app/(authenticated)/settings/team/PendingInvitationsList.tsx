@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useEffect, useTransition } from "react";
+import React, { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { WorkspaceInvitationItem } from "@/lib/data/invitations";
 import { resendInvitationAction, revokeInvitationAction } from "@/app/actions/invitations";
@@ -25,6 +25,7 @@ import {
   Copy,
   Clock,
 } from "lucide-react";
+import { usePendingAction } from "@/lib/use-pending-action";
 
 interface PendingInvitationsListProps {
   initialInvitations: WorkspaceInvitationItem[];
@@ -37,7 +38,7 @@ export function PendingInvitationsList({
 }: PendingInvitationsListProps) {
   const router = useRouter();
   const [invitations, setInvitations] = useState(initialInvitations);
-  const [isPending, startTransition] = useTransition();
+  const [isPending, runAction] = usePendingAction();
   const [actionError, setActionError] = useState<string | null>(null);
   const [copiedUrl, setCopiedUrl] = useState<string | null>(null);
 
@@ -59,7 +60,7 @@ export function PendingInvitationsList({
     const formData = new FormData();
     formData.append("invitationId", invitation.id);
 
-    startTransition(async () => {
+    runAction(async () => {
       const res = await resendInvitationAction(null, formData);
       if (res.success) {
         if (res.inviteUrl) {
@@ -78,7 +79,7 @@ export function PendingInvitationsList({
     const formData = new FormData();
     formData.append("invitationId", revokeTarget.id);
 
-    startTransition(async () => {
+    runAction(async () => {
       const res = await revokeInvitationAction(null, formData);
       if (res.success) {
         setInvitations((prev) =>

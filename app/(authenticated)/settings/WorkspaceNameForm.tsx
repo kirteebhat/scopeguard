@@ -1,12 +1,13 @@
 "use client";
 
-import React, { useState, useTransition } from "react";
+import React, { useState } from "react";
 import { updateWorkspaceAction } from "@/app/actions/workspace";
 import { Button } from "@/components/ui/Button";
 import { Input } from "@/components/ui/Input";
 import { FormField } from "@/components/ui/FormField";
 import { AlertCircle, CheckCircle2 } from "lucide-react";
 import type { ActionState } from "@/app/actions/auth";
+import { usePendingAction } from "@/lib/use-pending-action";
 
 interface WorkspaceNameFormProps {
   initialName: string;
@@ -14,13 +15,13 @@ interface WorkspaceNameFormProps {
 }
 
 export function WorkspaceNameForm({ initialName, isOwner }: WorkspaceNameFormProps) {
-  const [isPending, startTransition] = useTransition();
+  const [isPending, runAction] = usePendingAction();
   const [state, setState] = useState<ActionState | null>(null);
 
   const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     const formData = new FormData(e.currentTarget);
-    startTransition(async () => {
+    runAction(async () => {
       const res = await updateWorkspaceAction(null, formData);
       setState(res);
     });

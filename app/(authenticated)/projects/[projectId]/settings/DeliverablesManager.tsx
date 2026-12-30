@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useTransition } from "react";
+import React, { useState } from "react";
 import { type DeliverableItem, type DeliverableStatus } from "@/lib/data/deliverables";
 import {
   createDeliverableAction,
@@ -14,6 +14,7 @@ import { Badge } from "@/components/ui/Badge";
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from "@/components/ui/Card";
 import { Dialog, DialogFooter } from "@/components/ui/Dialog";
 import { Plus, Trash2, Edit2, Layers, AlertCircle, CheckCircle2 } from "lucide-react";
+import { usePendingAction } from "@/lib/use-pending-action";
 
 interface DeliverablesManagerProps {
   projectId: string;
@@ -26,7 +27,7 @@ export function DeliverablesManager({
   initialDeliverables,
   canManage,
 }: DeliverablesManagerProps) {
-  const [isPending, startTransition] = useTransition();
+  const [isPending, runAction] = usePendingAction();
   const [message, setMessage] = useState<{ text: string; isError: boolean } | null>(null);
 
   // New deliverable inputs
@@ -51,7 +52,7 @@ export function DeliverablesManager({
     formData.append("title", newTitle);
     if (newDesc) formData.append("description", newDesc);
 
-    startTransition(async () => {
+    runAction(async () => {
       const res = await createDeliverableAction(projectId, null, formData);
       if (res.success) {
         setNewTitle("");
@@ -79,7 +80,7 @@ export function DeliverablesManager({
     formData.append("description", editDesc);
     formData.append("status", editStatus);
 
-    startTransition(async () => {
+    runAction(async () => {
       const res = await updateDeliverableAction(editingItem.id, projectId, null, formData);
       if (res.success) {
         setEditingItem(null);
@@ -94,7 +95,7 @@ export function DeliverablesManager({
     if (!deletingItem) return;
 
     setMessage(null);
-    startTransition(async () => {
+    runAction(async () => {
       const res = await deleteDeliverableAction(deletingItem.id, projectId);
       if (res.success) {
         setDeletingItem(null);
