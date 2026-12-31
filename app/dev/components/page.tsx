@@ -84,7 +84,7 @@ function DevGalleryContent() {
           <Button
             variant="outline"
             size="sm"
-            leftIcon={<RefreshCw className="w-3.5 h-3.5" />}
+            leftIcon={<RefreshCw aria-hidden="true" className="w-3.5 h-3.5" />}
             onClick={() => {
               toast({
                 title: "Gallery Refreshed",
@@ -100,7 +100,7 @@ function DevGalleryContent() {
 
       {/* 1. BUTTONS */}
       <section className="space-y-4">
-        <h2 className="text-lg font-bold text-slate-900 border-b border-slate-200 pb-2">
+        <h2 className="text-lg font-bold text-ink border-b border-line pb-2">
           1. Buttons & Variants
         </h2>
         <div className="flex flex-wrap items-center gap-3">
@@ -132,7 +132,7 @@ function DevGalleryContent() {
 
           <Button
             variant="outline"
-            leftIcon={<Download className="w-4 h-4" />}
+            leftIcon={<Download aria-hidden="true" className="w-4 h-4" />}
             onClick={() =>
               toast({
                 title: "Download Initiated",
@@ -159,7 +159,7 @@ function DevGalleryContent() {
 
           <Button
             variant="danger"
-            leftIcon={<Trash2 className="w-4 h-4" />}
+            leftIcon={<Trash2 aria-hidden="true" className="w-4 h-4" />}
             onClick={() =>
               toast({
                 title: "Destructive Action",
@@ -218,7 +218,7 @@ function DevGalleryContent() {
 
       {/* 2. STATUS BADGES */}
       <section className="space-y-4">
-        <h2 className="text-lg font-bold text-slate-900 border-b border-slate-200 pb-2">
+        <h2 className="text-lg font-bold text-ink border-b border-line pb-2">
           2. Badges & Lifecycle Status Variants
         </h2>
         <div className="flex flex-wrap items-center gap-3">
@@ -258,7 +258,7 @@ function DevGalleryContent() {
 
       {/* 3. FORM FIELDS & INPUTS */}
       <section className="space-y-4">
-        <h2 className="text-lg font-bold text-slate-900 border-b border-slate-200 pb-2">
+        <h2 className="text-lg font-bold text-ink border-b border-line pb-2">
           3. Form Controls & Validation States
         </h2>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl">
@@ -326,7 +326,7 @@ function DevGalleryContent() {
 
       {/* 4. CARDS */}
       <section className="space-y-4">
-        <h2 className="text-lg font-bold text-slate-900 border-b border-slate-200 pb-2">
+        <h2 className="text-lg font-bold text-ink border-b border-line pb-2">
           4. Cards & Information Containers
         </h2>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -341,21 +341,21 @@ function DevGalleryContent() {
               </CardDescription>
             </CardHeader>
             <CardContent className="space-y-2">
-              <div className="flex justify-between text-sm py-1 border-b border-slate-100">
-                <span className="text-slate-500">Contract Value:</span>
-                <span className="font-semibold text-slate-900">₹4,50,000.00</span>
+              <div className="flex justify-between text-sm py-1 border-b border-divider">
+                <span className="text-ink-2">Contract Value:</span>
+                <span className="font-semibold text-ink">₹4,50,000.00</span>
               </div>
-              <div className="flex justify-between text-sm py-1 border-b border-slate-100">
-                <span className="text-slate-500">Agreed Deadline:</span>
-                <span className="font-semibold text-slate-900">15 Nov 2026</span>
+              <div className="flex justify-between text-sm py-1 border-b border-divider">
+                <span className="text-ink-2">Agreed Deadline:</span>
+                <span className="font-semibold text-ink">15 Nov 2026</span>
               </div>
               <div className="flex justify-between text-sm py-1">
-                <span className="text-slate-500">Contract Currency:</span>
-                <span className="font-semibold text-slate-900">INR (₹)</span>
+                <span className="text-ink-2">Contract Currency:</span>
+                <span className="font-semibold text-ink">INR (₹)</span>
               </div>
             </CardContent>
             <CardFooter>
-              <span className="text-xs text-slate-500">
+              <span className="text-xs text-ink-2">
                 Client: Global Retail Corp
               </span>
               <Button
@@ -386,29 +386,29 @@ function DevGalleryContent() {
               </CardDescription>
             </CardHeader>
             <CardContent className="space-y-2">
-              <div className="flex justify-between text-sm py-1 border-b border-slate-100">
-                <span className="text-slate-500">Approved Extras:</span>
-                <span className="font-semibold text-emerald-700">
+              <div className="flex justify-between text-sm py-1 border-b border-divider">
+                <span className="text-ink-2">Approved Extras:</span>
+                <span className="font-semibold text-success-ink">
                   +₹62,500.00
                 </span>
               </div>
-              <div className="flex justify-between text-sm py-1 border-b border-slate-100">
-                <span className="text-slate-500">Revised Total Budget:</span>
-                <span className="font-bold text-slate-900">₹5,12,500.00</span>
+              <div className="flex justify-between text-sm py-1 border-b border-divider">
+                <span className="text-ink-2">Revised Total Budget:</span>
+                <span className="font-bold text-ink">₹5,12,500.00</span>
               </div>
               <div className="flex justify-between text-sm py-1">
-                <span className="text-slate-500">Revised Deadline:</span>
-                <span className="font-semibold text-indigo-700">
+                <span className="text-ink-2">Revised Deadline:</span>
+                <span className="font-semibold text-brand-ink">
                   28 Nov 2026 (+13 days)
                 </span>
               </div>
             </CardContent>
             <CardFooter>
-              <span className="text-xs text-slate-500">2 Approved Changes</span>
+              <span className="text-xs text-ink-2">2 Approved Changes</span>
               <Button
                 variant="primary"
                 size="sm"
-                leftIcon={<Plus className="w-3.5 h-3.5" />}
+                leftIcon={<Plus aria-hidden="true" className="w-3.5 h-3.5" />}
                 onClick={() =>
                   toast({
                     title: "New Draft Action",
@@ -426,7 +426,7 @@ function DevGalleryContent() {
 
       {/* 5. TABLE COMPONENT */}
       <section className="space-y-4">
-        <h2 className="text-lg font-bold text-slate-900 border-b border-slate-200 pb-2">
+        <h2 className="text-lg font-bold text-ink border-b border-line pb-2">
           5. Responsive Table (Mobile Cards / Desktop Grid)
         </h2>
         <Table>
@@ -442,11 +442,11 @@ function DevGalleryContent() {
           </TableHeader>
           <TableBody>
             <TableRow>
-              <TableCell className="font-semibold text-slate-900">
+              <TableCell className="font-semibold text-ink">
                 CR-001: Biometric Login
               </TableCell>
               <TableCell>Auth Flow</TableCell>
-              <TableCell className="font-medium text-slate-900">
+              <TableCell className="font-medium text-ink">
                 ₹18,750.00
               </TableCell>
               <TableCell>+3 days</TableCell>
@@ -473,11 +473,11 @@ function DevGalleryContent() {
             </TableRow>
 
             <TableRow>
-              <TableCell className="font-semibold text-slate-900">
+              <TableCell className="font-semibold text-ink">
                 CR-002: CSV Export Feature
               </TableCell>
               <TableCell>Reporting</TableCell>
-              <TableCell className="font-medium text-slate-900">
+              <TableCell className="font-medium text-ink">
                 ₹15,000.00
               </TableCell>
               <TableCell>+2 days</TableCell>
@@ -490,7 +490,7 @@ function DevGalleryContent() {
                 <Button
                   variant="outline"
                   size="sm"
-                  leftIcon={<Send className="w-3.5 h-3.5" />}
+                  leftIcon={<Send aria-hidden="true" className="w-3.5 h-3.5" />}
                   onClick={() =>
                     toast({
                       title: "Copying Link",
@@ -505,11 +505,11 @@ function DevGalleryContent() {
             </TableRow>
 
             <TableRow>
-              <TableCell className="font-semibold text-slate-900">
+              <TableCell className="font-semibold text-ink">
                 CR-003: Custom Dashboard Filter
               </TableCell>
               <TableCell>Analytics</TableCell>
-              <TableCell className="font-medium text-slate-900">
+              <TableCell className="font-medium text-ink">
                 ₹22,500.00
               </TableCell>
               <TableCell>+5 days</TableCell>
@@ -540,18 +540,18 @@ function DevGalleryContent() {
 
       {/* 6. MODALS / DIALOGS */}
       <section className="space-y-4">
-        <h2 className="text-lg font-bold text-slate-900 border-b border-slate-200 pb-2">
+        <h2 className="text-lg font-bold text-ink border-b border-line pb-2">
           6. Accessible Dialog & Focus Trap
         </h2>
         <div className="flex items-center gap-4">
           <Button
             variant="primary"
             onClick={() => setIsDialogOpen(true)}
-            leftIcon={<ExternalLink className="w-4 h-4" />}
+            leftIcon={<ExternalLink aria-hidden="true" className="w-4 h-4" />}
           >
             Open Test Dialog (Focus Trap & ESC Dismiss)
           </Button>
-          <span className="text-xs text-slate-500">
+          <span className="text-xs text-ink-2">
             Press Tab to test trapped focus, or press Escape to close.
           </span>
         </div>
@@ -563,11 +563,11 @@ function DevGalleryContent() {
           description="Are you sure you want to snapshot and publish Version 1 of this proposal?"
         >
           <div className="space-y-4 py-2">
-            <p className="text-sm text-slate-600">
+            <p className="text-sm text-ink-2">
               Publishing generates an immutable version snapshot and creates a
               14-day client approval bearer link.
             </p>
-            <div className="rounded-lg bg-amber-50 p-3 border border-amber-200 text-xs text-amber-800">
+            <div className="rounded-lg bg-warning-soft p-3 border border-warning/25 text-xs text-warning-ink">
               <strong>Notice:</strong> No email is dispatched automatically in
               MVP. You will receive a copyable link to share directly with your
               client.
@@ -596,7 +596,7 @@ function DevGalleryContent() {
 
       {/* 7. TOAST NOTIFICATIONS */}
       <section className="space-y-4">
-        <h2 className="text-lg font-bold text-slate-900 border-b border-slate-200 pb-2">
+        <h2 className="text-lg font-bold text-ink border-b border-line pb-2">
           7. Interactive Toast Notifications
         </h2>
         <div className="flex flex-wrap items-center gap-3">
@@ -656,7 +656,7 @@ function DevGalleryContent() {
 
       {/* 8. SKELETONS & SPINNERS */}
       <section className="space-y-4">
-        <h2 className="text-lg font-bold text-slate-900 border-b border-slate-200 pb-2">
+        <h2 className="text-lg font-bold text-ink border-b border-line pb-2">
           8. Loading States (Skeletons & Spinners)
         </h2>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
@@ -672,9 +672,9 @@ function DevGalleryContent() {
             </CardContent>
           </Card>
 
-          <div className="flex flex-col items-center justify-center p-8 bg-white rounded-xl border border-slate-200 space-y-3">
-            <span className="text-xs text-slate-500 font-medium">Spinner Sizes</span>
-            <div className="flex items-center gap-4 text-indigo-600">
+          <div className="flex flex-col items-center justify-center p-8 bg-surface rounded-xl border border-line space-y-3">
+            <span className="text-xs text-ink-2 font-medium">Spinner Sizes</span>
+            <div className="flex items-center gap-4 text-brand">
               <Spinner size="sm" />
               <Spinner size="md" />
               <Spinner size="lg" />
@@ -685,7 +685,7 @@ function DevGalleryContent() {
 
       {/* 9. EMPTY & ERROR STATES */}
       <section className="space-y-4">
-        <h2 className="text-lg font-bold text-slate-900 border-b border-slate-200 pb-2">
+        <h2 className="text-lg font-bold text-ink border-b border-line pb-2">
           9. Empty & Error State Patterns
         </h2>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -695,7 +695,7 @@ function DevGalleryContent() {
             action={
               <Button
                 variant="primary"
-                leftIcon={<FolderPlus className="w-4 h-4" />}
+                leftIcon={<FolderPlus aria-hidden="true" className="w-4 h-4" />}
                 onClick={() =>
                   toast({
                     title: "Draft action clicked",

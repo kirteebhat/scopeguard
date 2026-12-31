@@ -196,7 +196,7 @@ test.describe.serial("Change Requests Drafting, Live Impact & Client Preview E2E
     await expect(tableBody.getByText("Stripe Subscription Billing & Webhooks")).toBeVisible();
     await expect(tableBody.getByText("$2,187.50")).toBeVisible();
     await expect(tableBody.getByText("Draft", { exact: true })).toBeVisible();
-    await expect(tableBody.getByRole("button", { name: "Edit Draft" })).toBeVisible();
+    await expect(tableBody.getByRole("link", { name: "Edit Draft" })).toBeVisible();
 
     // Metric bar should reflect Total Change Proposals
     await expect(page.getByText("Total Change Proposals")).toBeVisible();

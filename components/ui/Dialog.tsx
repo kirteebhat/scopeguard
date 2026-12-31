@@ -25,6 +25,13 @@ export function Dialog({
   const dialogRef = useRef<HTMLDivElement>(null);
   const previousActiveElement = useRef<HTMLElement | null>(null);
 
+  // Callers pass inline onClose handlers, which change on every parent render. Reading it through a
+  // ref keeps the focus effect below tied to open/close only, so typing in the dialog keeps focus.
+  const onCloseRef = useRef(onClose);
+  useEffect(() => {
+    onCloseRef.current = onClose;
+  }, [onClose]);
+
   // Close on Escape, Trap Tab focus, Lock body scroll, and Restore Focus
   useEffect(() => {
     if (!isOpen) return;
@@ -36,7 +43,7 @@ export function Dialog({
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
         e.preventDefault();
-        onClose();
+        onCloseRef.current();
         return;
       }
 
@@ -74,9 +81,10 @@ export function Dialog({
     const originalOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
 
-    // Auto-focus first focusable element or the dialog container
+    // Auto-focus first focusable element or the dialog container, unless a field inside
+    // has already taken focus (autoFocus).
     const focusTimer = setTimeout(() => {
-      if (dialogRef.current) {
+      if (dialogRef.current && !dialogRef.current.contains(document.activeElement)) {
         const firstFocusable = dialogRef.current.querySelector<HTMLElement>(
           'button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
         );
@@ -95,7 +103,7 @@ export function Dialog({
       // Restore focus to triggering element
       previousActiveElement.current?.focus();
     };
-  }, [isOpen, onClose]);
+  }, [isOpen]);
 
   const shouldReduceMotion = useReducedMotion();
 
@@ -103,7 +111,7 @@ export function Dialog({
     <AnimatePresence>
       {isOpen && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6"
+          className="fixed inset-0 z-50 flex items-end justify-center p-3 sm:items-center sm:p-6"
           role="presentation"
         >
           {/* Backdrop */}
@@ -112,7 +120,7 @@ export function Dialog({
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={shouldReduceMotion ? { duration: 0 } : { duration: 0.18 }}
-            className="fixed inset-0 bg-slate-900/50 backdrop-blur-xs"
+            className="fixed inset-0 bg-overlay backdrop-blur-[2px]"
             onClick={onClose}
             aria-hidden="true"
           />
@@ -133,7 +141,7 @@ export function Dialog({
                 : { duration: 0.18, ease: [0.16, 1, 0.3, 1] }
             }
             className={cn(
-              "relative z-50 w-full max-w-lg max-h-[90vh] overflow-y-auto rounded-2xl bg-white p-6 text-left shadow-2xl border border-slate-200 focus:outline-none",
+              "relative z-50 w-full max-w-lg max-h-[90dvh] overflow-y-auto overscroll-contain rounded-3xl bg-elevated p-5 text-left text-ink shadow-pop border border-line focus:outline-none sm:p-7",
               className
             )}
           >
@@ -141,21 +149,21 @@ export function Dialog({
               type="button"
               onClick={onClose}
               aria-label="Close dialog"
-              className="absolute top-4 right-4 rounded-lg p-1.5 text-slate-400 hover:bg-slate-100 hover:text-slate-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 transition-colors"
+              className="absolute top-3 right-3 flex h-10 w-10 items-center justify-center rounded-lg text-ink-3 hover:bg-surface-2 hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand transition-colors sm:top-4 sm:right-4"
             >
-              <X className="w-4 h-4" />
+              <X className="w-4 h-4" aria-hidden="true" />
             </button>
 
             {title && (
-              <h2 className="text-lg font-semibold text-slate-900 leading-6 pr-6">
+              <h2 className="headline pr-12 text-xl text-ink">
                 {title}
               </h2>
             )}
             {description && (
-              <p className="mt-1 text-sm text-slate-500">{description}</p>
+              <p className="mt-1.5 text-sm text-ink-2">{description}</p>
             )}
 
-            <div className="mt-4">{children}</div>
+            <div className="mt-5">{children}</div>
           </motion.div>
         </div>
       )}
@@ -170,7 +178,7 @@ export function DialogFooter({
   return (
     <div
       className={cn(
-        "mt-6 flex flex-col-reverse sm:flex-row sm:justify-end sm:space-x-2 gap-2 border-t border-slate-100 pt-4",
+        "mt-6 flex flex-col-reverse gap-2 border-t border-divider pt-4 sm:flex-row sm:justify-end",
         className
       )}
       {...props}

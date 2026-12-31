@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useTransition } from "react";
+import React, { useState } from "react";
 import { type DeliverableItem, type DeliverableStatus } from "@/lib/data/deliverables";
 import {
   createDeliverableAction,
@@ -14,6 +14,7 @@ import { Badge } from "@/components/ui/Badge";
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from "@/components/ui/Card";
 import { Dialog, DialogFooter } from "@/components/ui/Dialog";
 import { Plus, Trash2, Edit2, Layers, AlertCircle, CheckCircle2 } from "lucide-react";
+import { usePendingAction } from "@/lib/use-pending-action";
 
 interface DeliverablesManagerProps {
   projectId: string;
@@ -26,7 +27,7 @@ export function DeliverablesManager({
   initialDeliverables,
   canManage,
 }: DeliverablesManagerProps) {
-  const [isPending, startTransition] = useTransition();
+  const [isPending, runAction] = usePendingAction();
   const [message, setMessage] = useState<{ text: string; isError: boolean } | null>(null);
 
   // New deliverable inputs
@@ -51,7 +52,7 @@ export function DeliverablesManager({
     formData.append("title", newTitle);
     if (newDesc) formData.append("description", newDesc);
 
-    startTransition(async () => {
+    runAction(async () => {
       const res = await createDeliverableAction(projectId, null, formData);
       if (res.success) {
         setNewTitle("");
@@ -79,7 +80,7 @@ export function DeliverablesManager({
     formData.append("description", editDesc);
     formData.append("status", editStatus);
 
-    startTransition(async () => {
+    runAction(async () => {
       const res = await updateDeliverableAction(editingItem.id, projectId, null, formData);
       if (res.success) {
         setEditingItem(null);
@@ -94,7 +95,7 @@ export function DeliverablesManager({
     if (!deletingItem) return;
 
     setMessage(null);
-    startTransition(async () => {
+    runAction(async () => {
       const res = await deleteDeliverableAction(deletingItem.id, projectId);
       if (res.success) {
         setDeletingItem(null);
@@ -122,8 +123,8 @@ export function DeliverablesManager({
   return (
     <Card>
       <CardHeader>
-        <CardTitle className="text-base text-slate-900 flex items-center gap-2">
-          <Layers className="w-4 h-4 text-indigo-600" />
+        <CardTitle as="h2" className="text-base text-ink flex items-center gap-2">
+          <Layers aria-hidden="true" className="w-4 h-4 text-brand" />
           Project Deliverables
         </CardTitle>
         <CardDescription className="text-xs">
@@ -136,14 +137,14 @@ export function DeliverablesManager({
             role={message.isError ? "alert" : "status"}
             className={`p-3 rounded-lg text-xs flex items-start gap-2 ${
               message.isError
-                ? "bg-rose-50 border border-rose-200 text-rose-800"
-                : "bg-emerald-50 border border-emerald-200 text-emerald-800"
+                ? "bg-danger-soft border border-danger/25 text-danger-ink"
+                : "bg-success-soft border border-success/25 text-success-ink"
             }`}
           >
             {message.isError ? (
-              <AlertCircle className="w-4 h-4 shrink-0 text-rose-600 mt-0.5" />
+              <AlertCircle aria-hidden="true" className="w-4 h-4 shrink-0 text-danger mt-0.5" />
             ) : (
-              <CheckCircle2 className="w-4 h-4 shrink-0 text-emerald-600 mt-0.5" />
+              <CheckCircle2 aria-hidden="true" className="w-4 h-4 shrink-0 text-success mt-0.5" />
             )}
             <span>{message.text}</span>
           </div>
@@ -153,9 +154,9 @@ export function DeliverablesManager({
         {canManage && (
           <form
             onSubmit={handleCreate}
-            className="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80 space-y-3"
+            className="p-3.5 rounded-xl bg-surface-2/60 border border-line/80 space-y-3"
           >
-            <span className="text-xs font-semibold text-slate-800 block">Add New Deliverable</span>
+            <span className="text-xs font-semibold text-ink block">Add New Deliverable</span>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <Input
                 placeholder="Title (e.g. User Authentication)"
@@ -180,7 +181,7 @@ export function DeliverablesManager({
                 type="submit"
                 variant="primary"
                 size="sm"
-                leftIcon={<Plus className="w-3.5 h-3.5" />}
+                leftIcon={<Plus aria-hidden="true" className="w-3.5 h-3.5" />}
                 isLoading={isPending}
                 disabled={isPending || newTitle.trim().length < 2}
                 id="saveDeliverableButton"
@@ -193,11 +194,11 @@ export function DeliverablesManager({
 
         {/* Deliverables List */}
         {initialDeliverables.length === 0 ? (
-          <div className="text-center py-6 text-xs text-slate-500">
+          <div className="text-center py-6 text-xs text-ink-2">
             No deliverables exist for this project yet.
           </div>
         ) : (
-          <div className="divide-y divide-slate-100">
+          <div className="divide-y divide-divider">
             {initialDeliverables.map((del) => (
               <div
                 key={del.id}
@@ -205,11 +206,11 @@ export function DeliverablesManager({
               >
                 <div className="min-w-0 flex-1">
                   <div className="flex items-center gap-2 flex-wrap">
-                    <span className="font-semibold text-slate-900">{del.title}</span>
+                    <span className="font-semibold text-ink">{del.title}</span>
                     {getStatusBadge(del.status)}
                   </div>
                   {del.description && (
-                    <p className="text-slate-500 text-[11px] mt-0.5">{del.description}</p>
+                    <p className="text-ink-2 text-xs mt-0.5">{del.description}</p>
                   )}
                 </div>
 
@@ -220,20 +221,20 @@ export function DeliverablesManager({
                       variant="ghost"
                       size="sm"
                       onClick={() => openEdit(del)}
-                      className="text-slate-600 hover:text-slate-900 h-8 px-2"
+                      className="text-ink-2 hover:text-ink h-8 px-2"
                       aria-label={`Edit ${del.title}`}
                     >
-                      <Edit2 className="w-3.5 h-3.5" />
+                      <Edit2 aria-hidden="true" className="w-3.5 h-3.5" />
                     </Button>
                     <Button
                       type="button"
                       variant="ghost"
                       size="sm"
                       onClick={() => setDeletingItem(del)}
-                      className="text-rose-600 hover:text-rose-700 hover:bg-rose-50 h-8 px-2"
+                      className="text-danger hover:text-danger-ink hover:bg-danger-soft h-8 px-2"
                       aria-label={`Delete ${del.title}`}
                     >
-                      <Trash2 className="w-3.5 h-3.5" />
+                      <Trash2 aria-hidden="true" className="w-3.5 h-3.5" />
                     </Button>
                   </div>
                 )}
@@ -252,7 +253,7 @@ export function DeliverablesManager({
       >
         <div className="space-y-4 pt-2">
           <div>
-            <label htmlFor="editDeliverableTitleInput" className="text-xs font-medium text-slate-700 block mb-1">
+            <label htmlFor="editDeliverableTitleInput" className="text-xs font-medium text-ink-2 block mb-1">
               Title
             </label>
             <Input
@@ -263,7 +264,7 @@ export function DeliverablesManager({
             />
           </div>
           <div>
-            <label htmlFor="editDeliverableDescInput" className="text-xs font-medium text-slate-700 block mb-1">
+            <label htmlFor="editDeliverableDescInput" className="text-xs font-medium text-ink-2 block mb-1">
               Description
             </label>
             <Input
@@ -274,7 +275,7 @@ export function DeliverablesManager({
             />
           </div>
           <div>
-            <label htmlFor="editDeliverableStatusSelect" className="text-xs font-medium text-slate-700 block mb-1">
+            <label htmlFor="editDeliverableStatusSelect" className="text-xs font-medium text-ink-2 block mb-1">
               Status
             </label>
             <Select

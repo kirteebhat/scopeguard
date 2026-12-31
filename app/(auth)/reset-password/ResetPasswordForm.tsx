@@ -14,10 +14,10 @@ export function ResetPasswordForm() {
   return (
     <form action={formAction} className="space-y-4" noValidate>
       <div>
-        <h1 className="text-xl font-bold tracking-tight text-slate-900">
+        <h1 className="headline text-2xl text-ink">
           Set new password
         </h1>
-        <p className="mt-1 text-xs text-slate-600">
+        <p className="mt-2 text-sm text-ink-3">
           Choose a secure password for your ScopeGuard account.
         </p>
       </div>
@@ -26,9 +26,9 @@ export function ResetPasswordForm() {
       {state?.message && (
         <div
           role="alert"
-          className="p-3.5 rounded-xl bg-rose-50 border border-rose-200 text-rose-800 text-xs flex items-start gap-2.5 animate-in fade-in-50"
+          className="p-3.5 rounded-xl bg-danger-soft border border-danger/25 text-danger-ink text-xs flex items-start gap-2.5 enter"
         >
-          <AlertCircle className="w-4 h-4 text-rose-600 shrink-0 mt-0.5" />
+          <AlertCircle aria-hidden="true" className="w-4 h-4 text-danger shrink-0 mt-0.5" />
           <span className="leading-relaxed">{state.message}</span>
         </div>
       )}
@@ -48,10 +48,10 @@ export function ResetPasswordForm() {
           placeholder="••••••••••••"
           required
           disabled={isPending}
-          prefixElement={<Lock className="w-4 h-4 text-slate-600" />}
+          prefixElement={<Lock aria-hidden="true" className="w-4 h-4 text-ink-2" />}
           hasError={!!state?.fieldErrors?.password?.[0]}
         />
-        <p className="mt-1 text-[11px] text-slate-600">
+        <p className="mt-1 text-xs text-ink-2">
           Must be at least 8 characters with 1 uppercase letter and 1 number.
         </p>
       </FormField>
@@ -71,7 +71,7 @@ export function ResetPasswordForm() {
           placeholder="••••••••••••"
           required
           disabled={isPending}
-          prefixElement={<Lock className="w-4 h-4 text-slate-600" />}
+          prefixElement={<Lock aria-hidden="true" className="w-4 h-4 text-ink-2" />}
           hasError={!!state?.fieldErrors?.confirmPassword?.[0]}
         />
       </FormField>
@@ -85,7 +85,7 @@ export function ResetPasswordForm() {
           isLoading={isPending}
           disabled={isPending}
         >
-          {isPending ? "Updating password..." : "Update password"}
+          {isPending ? "Updating password…" : "Update password"}
         </Button>
       </div>
 
@@ -93,9 +93,9 @@ export function ResetPasswordForm() {
       <div className="pt-2 text-center">
         <Link
           href="/login"
-          className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-600 hover:text-slate-900 transition-colors focus-visible:outline-hidden focus-visible:underline"
+          className="inline-flex items-center gap-1.5 text-xs font-semibold text-ink-2 hover:text-ink transition-colors focus-visible:underline"
         >
-          <ArrowLeft className="w-3.5 h-3.5" />
+          <ArrowLeft aria-hidden="true" className="w-3.5 h-3.5" />
           Back to Sign In
         </Link>
       </div>

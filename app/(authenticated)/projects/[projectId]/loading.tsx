@@ -9,7 +9,7 @@ export default function ProjectDetailLoading() {
       <Skeleton className="h-4 w-48" />
 
       {/* Header Skeleton */}
-      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-2 border-b border-slate-200">
+      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-2 border-b border-line">
         <div className="space-y-2">
           <Skeleton className="h-8 w-64" />
           <Skeleton className="h-4 w-96" />
@@ -21,7 +21,7 @@ export default function ProjectDetailLoading() {
       </div>
 
       {/* Impact Card Skeleton */}
-      <div className="p-6 bg-white rounded-2xl border border-slate-200 space-y-4">
+      <div className="p-6 bg-surface rounded-2xl border border-line space-y-4">
         <div className="flex justify-between items-center">
           <Skeleton className="h-6 w-56" />
           <Skeleton className="h-6 w-32 rounded-full" />
@@ -34,7 +34,7 @@ export default function ProjectDetailLoading() {
       </div>
 
       {/* Deliverables Card Skeleton */}
-      <Card className="border-slate-200">
+      <Card className="border-line">
         <CardHeader>
           <Skeleton className="h-5 w-40" />
           <Skeleton className="h-4 w-64" />

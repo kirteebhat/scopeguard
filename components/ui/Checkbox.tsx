@@ -45,10 +45,10 @@ export function Checkbox({
       onClick={() => !disabled && onCheckedChange(!checked)}
       onKeyDown={handleKeyDown}
       className={cn(
-        "h-5 w-5 shrink-0 rounded-md border transition-all duration-150 flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-600 focus-visible:ring-offset-1 select-none",
+        "h-5 w-5 shrink-0 rounded-md border transition-[background-color,border-color] duration-150 flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-1 select-none touch-manipulation",
         checked
-          ? "bg-indigo-600 border-indigo-600 text-white shadow-xs"
-          : "border-slate-300 bg-white hover:border-slate-400 text-transparent",
+          ? "bg-brand border-brand text-on-brand shadow-xs"
+          : "border-line-strong/70 bg-surface hover:border-line-strong text-transparent",
         disabled && "opacity-50 cursor-not-allowed",
         className
       )}

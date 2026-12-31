@@ -48,10 +48,10 @@ export function LoginForm({ next, initialError, defaultEmail }: LoginFormProps) 
       }}
     >
       <div>
-        <h1 className="text-xl font-bold tracking-tight text-slate-900">
+        <h1 className="headline text-2xl text-ink">
           Sign in to your account
         </h1>
-        <p className="mt-1 text-xs text-slate-600">
+        <p className="mt-2 text-sm text-ink-3">
           Enter your agency email and password to access your dashboard.
         </p>
       </div>
@@ -63,22 +63,22 @@ export function LoginForm({ next, initialError, defaultEmail }: LoginFormProps) 
       {isUnconfirmed && (
         <div
           role="alert"
-          className="p-3.5 rounded-xl bg-amber-50 border border-amber-200 text-amber-900 text-xs space-y-2.5 animate-in fade-in-50"
+          className="p-3.5 rounded-xl bg-warning-soft border border-warning/25 text-warning-ink text-xs space-y-2.5 enter"
         >
           <div className="flex items-start gap-2.5">
-            <AlertCircle className="w-4 h-4 text-amber-600 shrink-0 mt-0.5" />
+            <AlertCircle aria-hidden="true" className="w-4 h-4 text-warning-ink shrink-0 mt-0.5" />
             <div className="space-y-1">
-              <p className="font-semibold text-amber-950">Email confirmation required</p>
-              <p className="leading-relaxed text-amber-800">
-                Your email address <strong className="font-medium text-amber-950">{state?.data?.email}</strong> has not been confirmed. Please check your inbox or click below to receive a new link.
+              <p className="font-semibold text-warning-ink">Email confirmation required</p>
+              <p className="leading-relaxed text-warning-ink">
+                Your email address <strong className="font-medium text-warning-ink">{state?.data?.email}</strong> has not been confirmed. Please check your inbox or click below to receive a new link.
               </p>
             </div>
           </div>
 
           <div className="pl-6.5 pt-0.5">
             {resendState?.success ? (
-              <div className="flex items-center gap-1.5 text-emerald-700 font-medium">
-                <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
+              <div className="flex items-center gap-1.5 text-success-ink font-medium">
+                <CheckCircle2 aria-hidden="true" className="w-4 h-4 text-success shrink-0" />
                 <span>Verification link sent! Check your inbox.</span>
               </div>
             ) : (
@@ -90,12 +90,12 @@ export function LoginForm({ next, initialError, defaultEmail }: LoginFormProps) 
                   onClick={handleResend}
                   isLoading={isResending}
                   disabled={isResending}
-                  className="bg-white hover:bg-amber-100/50 border-amber-300 text-amber-900 font-medium shadow-none h-7 px-2.5 text-xs"
+                  className="bg-surface hover:bg-warning-soft/50 border-warning/45 text-warning-ink font-medium shadow-none h-7 px-2.5 text-xs"
                 >
-                  {isResending ? "Sending link..." : "Resend verification email"}
+                  {isResending ? "Sending link…" : "Resend verification email"}
                 </Button>
                 {resendState?.message && (
-                  <p className="text-rose-600 font-medium">{resendState.message}</p>
+                  <p className="text-danger font-medium">{resendState.message}</p>
                 )}
               </div>
             )}
@@ -107,9 +107,9 @@ export function LoginForm({ next, initialError, defaultEmail }: LoginFormProps) 
       {errorMessage && (
         <div
           role="alert"
-          className="p-3.5 rounded-xl bg-rose-50 border border-rose-200 text-rose-800 text-xs flex items-start gap-2.5 animate-in fade-in-50"
+          className="p-3.5 rounded-xl bg-danger-soft border border-danger/25 text-danger-ink text-xs flex items-start gap-2.5 enter"
         >
-          <AlertCircle className="w-4 h-4 text-rose-600 shrink-0 mt-0.5" />
+          <AlertCircle aria-hidden="true" className="w-4 h-4 text-danger shrink-0 mt-0.5" />
           <span className="leading-relaxed">{errorMessage}</span>
         </div>
       )}
@@ -130,7 +130,7 @@ export function LoginForm({ next, initialError, defaultEmail }: LoginFormProps) 
           defaultValue={defaultEmail}
           required
           disabled={isPending}
-          prefixElement={<Mail className="w-4 h-4 text-slate-600" />}
+          prefixElement={<Mail aria-hidden="true" className="w-4 h-4 text-ink-2" />}
           hasError={!!state?.fieldErrors?.email?.[0]}
         />
       </FormField>
@@ -150,19 +150,19 @@ export function LoginForm({ next, initialError, defaultEmail }: LoginFormProps) 
           placeholder="••••••••••••"
           required
           disabled={isPending}
-          prefixElement={<Lock className="w-4 h-4 text-slate-600" />}
+          prefixElement={<Lock aria-hidden="true" className="w-4 h-4 text-ink-2" />}
           suffixElement={
             <button
               type="button"
               onClick={() => setShowPassword((prev) => !prev)}
-              className="text-slate-500 hover:text-slate-700 transition-colors focus-visible:outline-indigo-600 p-0.5 rounded cursor-pointer"
+              className="text-ink-2 hover:text-ink-2 transition-colors focus-visible:outline-brand p-0.5 rounded cursor-pointer"
               aria-label={showPassword ? "Hide password" : "Show password"}
               tabIndex={0}
             >
               {showPassword ? (
-                <EyeOff className="w-4 h-4" />
+                <EyeOff aria-hidden="true" className="w-4 h-4" />
               ) : (
-                <Eye className="w-4 h-4" />
+                <Eye aria-hidden="true" className="w-4 h-4" />
               )}
             </button>
           }
@@ -173,7 +173,7 @@ export function LoginForm({ next, initialError, defaultEmail }: LoginFormProps) 
       <div className="flex items-center justify-end">
         <Link
           href="/forgot-password"
-          className="text-xs font-semibold text-indigo-600 hover:text-indigo-700 transition-colors focus-visible:outline-hidden focus-visible:underline"
+          className="text-xs font-semibold text-brand hover:text-brand-ink transition-colors focus-visible:underline"
         >
           Forgot your password?
         </Link>
@@ -187,15 +187,15 @@ export function LoginForm({ next, initialError, defaultEmail }: LoginFormProps) 
         isLoading={isPending}
         disabled={isPending}
       >
-        {isPending ? "Signing in..." : "Sign in"}
+        {isPending ? "Signing in…" : "Sign in"}
       </Button>
 
       {/* Footer link to Sign Up */}
-      <div className="pt-2 text-center text-xs text-slate-600">
+      <div className="pt-2 text-center text-xs text-ink-2">
         Don&apos;t have an account?{" "}
         <Link
           href="/signup"
-          className="font-semibold text-indigo-600 hover:text-indigo-700 transition-colors focus-visible:outline-hidden focus-visible:underline"
+          className="font-semibold text-brand hover:text-brand-ink transition-colors focus-visible:underline"
         >
           Create one now
         </Link>

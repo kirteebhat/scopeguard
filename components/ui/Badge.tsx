@@ -35,37 +35,38 @@ export function Badge({
   ...props
 }: BadgeProps) {
   const variantStyles: Record<BadgeVariant, string> = {
-    draft: "bg-slate-100 text-slate-700 border-slate-300",
-    pending: "bg-amber-50 text-amber-900 border-amber-300",
-    approved: "bg-emerald-50 text-emerald-900 border-emerald-300",
-    rejected: "bg-rose-50 text-rose-900 border-rose-300",
-    withdrawn: "bg-slate-100 text-slate-600 border-slate-200",
-    default: "bg-slate-100 text-slate-800 border-slate-200",
-    info: "bg-indigo-50 text-indigo-800 border-indigo-200",
-    success: "bg-emerald-50 text-emerald-900 border-emerald-300",
-    warning: "bg-amber-50 text-amber-900 border-amber-300",
-    error: "bg-rose-50 text-rose-900 border-rose-300",
+    // Each status differs by hue and icon; draft and withdrawn also by border treatment.
+    draft: "bg-transparent text-ink-2 border-dashed border-line-strong",
+    pending: "bg-warning-soft text-warning-ink border-warning/30",
+    approved: "bg-success-soft text-success-ink border-success/30",
+    rejected: "bg-danger-soft text-danger-ink border-danger/30",
+    withdrawn: "bg-surface-2 text-ink-2 border-transparent",
+    default: "bg-surface-2 text-ink border-line",
+    info: "bg-brand-soft text-brand-ink border-brand/25",
+    success: "bg-success-soft text-success-ink border-success/30",
+    warning: "bg-warning-soft text-warning-ink border-warning/30",
+    error: "bg-danger-soft text-danger-ink border-danger/30",
   };
 
   const renderIcon = () => {
-    const iconClass = "w-3 h-3 flex-shrink-0";
+    const iconClass = "w-3.5 h-3.5 flex-shrink-0";
     switch (variant) {
       case "draft":
-        return <FileEdit className={iconClass} />;
+        return <FileEdit aria-hidden="true" className={iconClass} />;
       case "pending":
-        return <Clock className={iconClass} />;
+        return <Clock aria-hidden="true" className={iconClass} />;
       case "approved":
       case "success":
-        return <CheckCircle2 className={iconClass} />;
+        return <CheckCircle2 aria-hidden="true" className={iconClass} />;
       case "rejected":
       case "error":
-        return <XCircle className={iconClass} />;
+        return <XCircle aria-hidden="true" className={iconClass} />;
       case "withdrawn":
-        return <Ban className={iconClass} />;
+        return <Ban aria-hidden="true" className={iconClass} />;
       case "warning":
-        return <AlertTriangle className={iconClass} />;
+        return <AlertTriangle aria-hidden="true" className={iconClass} />;
       case "info":
-        return <Info className={iconClass} />;
+        return <Info aria-hidden="true" className={iconClass} />;
       default:
         return null;
     }
@@ -74,13 +75,13 @@ export function Badge({
   return (
     <span
       className={cn(
-        "inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold border transition-colors select-none",
+        "inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-xs font-medium whitespace-nowrap select-none",
         variantStyles[variant],
         className
       )}
       {...props}
     >
-      {showIcon && renderIcon()}
+      {showIcon && <span aria-hidden="true" className="contents">{renderIcon()}</span>}
       <span>{children}</span>
     </span>
   );

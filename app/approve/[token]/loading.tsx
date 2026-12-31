@@ -4,20 +4,20 @@ import { Card, CardHeader, CardContent } from "@/components/ui/Card";
 
 export default function ClientApprovalLoading() {
   return (
-    <div className="min-h-screen bg-slate-50 py-8 px-4 sm:px-6 lg:px-8">
+    <div className="min-h-screen bg-canvas py-8 px-4 sm:px-6 lg:px-8">
       <div className="max-w-2xl mx-auto space-y-6">
         {/* Banner Skeleton */}
         <Skeleton className="h-10 w-full rounded-xl" />
 
         {/* Card Skeleton */}
-        <Card className="rounded-2xl border-slate-200 overflow-hidden shadow-sm">
-          <CardHeader className="bg-slate-900 text-white p-6 space-y-3">
+        <Card className="rounded-2xl border-line overflow-hidden shadow-sm">
+          <CardHeader className="bg-deep text-on-deep p-6 space-y-3">
             <div className="flex justify-between items-center">
-              <Skeleton className="h-4 w-32 bg-slate-800" />
-              <Skeleton className="h-4 w-24 bg-slate-800" />
+              <Skeleton className="h-4 w-32 bg-on-deep/15" />
+              <Skeleton className="h-4 w-24 bg-on-deep/15" />
             </div>
-            <Skeleton className="h-7 w-3/4 bg-slate-800" />
-            <Skeleton className="h-4 w-1/2 bg-slate-800" />
+            <Skeleton className="h-7 w-3/4 bg-on-deep/15" />
+            <Skeleton className="h-4 w-1/2 bg-on-deep/15" />
           </CardHeader>
           <CardContent className="p-6 space-y-6">
             <div className="space-y-2">
@@ -31,7 +31,7 @@ export default function ClientApprovalLoading() {
               <Skeleton className="h-24 rounded-xl" />
             </div>
 
-            <div className="space-y-3 pt-4 border-t border-slate-100">
+            <div className="space-y-3 pt-4 border-t border-divider">
               <Skeleton className="h-10 w-full rounded-xl" />
               <div className="flex gap-3">
                 <Skeleton className="h-10 w-1/2 rounded-xl" />

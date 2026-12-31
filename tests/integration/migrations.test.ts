@@ -93,7 +93,7 @@ describe("Database Migrations & Transactional Functions", () => {
     const proj = (
       await db.query<{ id: string }>(
         `insert into public.projects (workspace_id, name, client_name, currency, budget_minor, hourly_rate_minor, original_deadline)
-         values ($1, 'Mobile App', 'Client Co', 'INR', 50000000, 150000, '2026-12-31')
+         values ($1, 'Mobile App', 'Client Co', 'INR', 50000000, 150000, current_date + 90)
          returning id`,
         [ws.id]
       )

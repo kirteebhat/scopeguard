@@ -9,7 +9,7 @@ export default function ChangeRequestDetailLoading() {
       <Skeleton className="h-4 w-48" />
 
       {/* Header Skeleton */}
-      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-2 border-b border-slate-200">
+      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-2 border-b border-line">
         <div className="space-y-2">
           <Skeleton className="h-8 w-64" />
           <Skeleton className="h-4 w-80" />
@@ -24,7 +24,7 @@ export default function ChangeRequestDetailLoading() {
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         {/* Left 2 Cols */}
         <div className="lg:col-span-2 space-y-6">
-          <Card className="border-slate-200">
+          <Card className="border-line">
             <CardHeader>
               <Skeleton className="h-5 w-48" />
             </CardHeader>
@@ -35,7 +35,7 @@ export default function ChangeRequestDetailLoading() {
             </CardContent>
           </Card>
 
-          <Card className="border-slate-200">
+          <Card className="border-line">
             <CardHeader>
               <Skeleton className="h-5 w-40" />
             </CardHeader>
@@ -48,7 +48,7 @@ export default function ChangeRequestDetailLoading() {
 
         {/* Right Col */}
         <div className="space-y-6">
-          <Card className="border-slate-200">
+          <Card className="border-line">
             <CardHeader>
               <Skeleton className="h-5 w-36" />
             </CardHeader>

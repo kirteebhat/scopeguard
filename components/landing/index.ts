@@ -6,4 +6,5 @@ export * from "./LandingBenefits";
 export * from "./LandingPricing";
 export * from "./LandingFAQ";
 export * from "./LandingFooter";
-
+export * from "./LandingProblem";
+export * from "./LandingCta";

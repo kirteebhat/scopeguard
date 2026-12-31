@@ -129,7 +129,7 @@ describe("Row-Level Security (RLS) & Multi-Tenant Isolation Suite", () => {
     // Create Project A in Workspace A
     const projARes = await db.query<{ id: string }>(
       `insert into public.projects (workspace_id, name, client_name, currency, budget_minor, hourly_rate_minor, original_deadline)
-       values ($1, 'Project Alpha', 'Acme Client', 'USD', 1000000, 15000, '2026-12-31')
+       values ($1, 'Project Alpha', 'Acme Client', 'USD', 1000000, 15000, current_date + 90)
        returning id`,
       [wsAId]
     );
@@ -182,7 +182,7 @@ describe("Row-Level Security (RLS) & Multi-Tenant Isolation Suite", () => {
 
     const projBRes = await db.query<{ id: string }>(
       `insert into public.projects (workspace_id, name, client_name, currency, budget_minor, hourly_rate_minor, original_deadline)
-       values ($1, 'Project Beta', 'Beta Client', 'EUR', 2000000, 20000, '2026-11-30')
+       values ($1, 'Project Beta', 'Beta Client', 'EUR', 2000000, 20000, current_date + 60)
        returning id`,
       [wsBId]
     );
@@ -320,7 +320,7 @@ describe("Row-Level Security (RLS) & Multi-Tenant Isolation Suite", () => {
       await expect(
         db.query(
           `insert into public.projects (workspace_id, name, client_name, currency, budget_minor, hourly_rate_minor, original_deadline)
-           values ($1, 'Member Project', 'Client', 'USD', 50000, 10000, '2026-12-31')`,
+           values ($1, 'Member Project', 'Client', 'USD', 50000, 10000, current_date + 90)`,
           [wsAId]
         )
       ).rejects.toThrow(/row-level security/i);

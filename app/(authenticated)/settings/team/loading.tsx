@@ -9,7 +9,7 @@ export default function TeamSettingsLoading() {
         <Skeleton className="h-4 w-96" />
       </div>
 
-      <div className="flex gap-4 border-b border-slate-200 pb-2">
+      <div className="flex gap-4 border-b border-line pb-2">
         <Skeleton className="h-8 w-24" />
         <Skeleton className="h-8 w-28" />
       </div>

@@ -1,7 +1,6 @@
 "use client";
 
-import React, { useState, useTransition } from "react";
-import Link from "next/link";
+import React, { useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
@@ -16,6 +15,8 @@ import { FormField } from "@/components/ui/FormField";
 import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter } from "@/components/ui/Card";
 import { AlertCircle, Plus, Trash2, Layers, DollarSign, Calendar } from "lucide-react";
 import { useUnsavedChangesWarning } from "@/lib/hooks/useUnsavedChangesWarning";
+import { ButtonLink } from "@/components/ui/ButtonLink";
+import { usePendingAction } from "@/lib/use-pending-action";
 
 const clientProjectFormSchema = z
   .object({
@@ -70,7 +71,7 @@ interface LocalDeliverable {
 }
 
 export function NewProjectForm() {
-  const [isPending, startTransition] = useTransition();
+  const [isPending, runAction] = usePendingAction();
   const [serverError, setServerError] = useState<string | null>(null);
 
   // Deliverables local state
@@ -155,7 +156,7 @@ export function NewProjectForm() {
       );
     }
 
-    startTransition(async () => {
+    runAction(async () => {
       const result = await createProjectAction(null, formData);
       if (result && result.success && (result.data as { id?: string })?.id) {
         window.location.href = `/projects/${(result.data as { id?: string }).id}`;
@@ -170,9 +171,9 @@ export function NewProjectForm() {
       {serverError && (
         <div
           role="alert"
-          className="p-4 rounded-xl bg-rose-50 border border-rose-200 text-rose-800 text-xs flex items-start gap-2.5"
+          className="p-4 rounded-xl bg-danger-soft border border-danger/25 text-danger-ink text-xs flex items-start gap-2.5"
         >
-          <AlertCircle className="w-4 h-4 flex-shrink-0 text-rose-600 mt-0.5" />
+          <AlertCircle aria-hidden="true" className="w-4 h-4 flex-shrink-0 text-danger mt-0.5" />
           <span>{serverError}</span>
         </div>
       )}
@@ -180,7 +181,7 @@ export function NewProjectForm() {
       {/* Project Identity */}
       <Card>
         <CardHeader>
-          <CardTitle className="text-base text-slate-900">Project Identity</CardTitle>
+          <CardTitle as="h2" className="text-base text-ink">Project Identity</CardTitle>
           <CardDescription className="text-xs">
             Client name and contractual project title as stated in the master services agreement.
           </CardDescription>
@@ -196,6 +197,7 @@ export function NewProjectForm() {
               <Input
                 id="nameInput"
                 placeholder="e.g. Mobile App Redesign"
+                autoComplete="off"
                 {...register("name")}
                 hasError={!!errors.name}
                 disabled={isPending}
@@ -211,6 +213,7 @@ export function NewProjectForm() {
               <Input
                 id="clientNameInput"
                 placeholder="e.g. Acme Corporation"
+                autoComplete="off"
                 {...register("clientName")}
                 hasError={!!errors.clientName}
                 disabled={isPending}
@@ -226,7 +229,7 @@ export function NewProjectForm() {
           >
             <Textarea
               id="descriptionInput"
-              placeholder="Provide a brief summary of the agreed project scope..."
+              placeholder="Provide a brief summary of the agreed project scope…"
               rows={3}
               {...register("description")}
               disabled={isPending}
@@ -238,8 +241,8 @@ export function NewProjectForm() {
       {/* Financial Baseline */}
       <Card>
         <CardHeader>
-          <CardTitle className="text-base text-slate-900 flex items-center gap-2">
-            <DollarSign className="w-4 h-4 text-indigo-600" />
+          <CardTitle as="h2" className="text-base text-ink flex items-center gap-2">
+            <DollarSign aria-hidden="true" className="w-4 h-4 text-brand" />
             Financial Baseline
           </CardTitle>
           <CardDescription className="text-xs">
@@ -303,8 +306,8 @@ export function NewProjectForm() {
       {/* Timeline Baseline */}
       <Card>
         <CardHeader>
-          <CardTitle className="text-base text-slate-900 flex items-center gap-2">
-            <Calendar className="w-4 h-4 text-indigo-600" />
+          <CardTitle as="h2" className="text-base text-ink flex items-center gap-2">
+            <Calendar aria-hidden="true" className="w-4 h-4 text-brand" />
             Timeline Baseline
           </CardTitle>
           <CardDescription className="text-xs">
@@ -350,8 +353,8 @@ export function NewProjectForm() {
       {/* Initial Deliverables (Optional) */}
       <Card>
         <CardHeader>
-          <CardTitle className="text-base text-slate-900 flex items-center gap-2">
-            <Layers className="w-4 h-4 text-indigo-600" />
+          <CardTitle as="h2" className="text-base text-ink flex items-center gap-2">
+            <Layers aria-hidden="true" className="w-4 h-4 text-brand" />
             Core Deliverables (Optional)
           </CardTitle>
           <CardDescription className="text-xs">
@@ -360,7 +363,7 @@ export function NewProjectForm() {
         </CardHeader>
         <CardContent className="space-y-4">
           {/* Add deliverable bar */}
-          <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80 space-y-3">
+          <div className="p-3.5 rounded-xl bg-surface-2/60 border border-line/80 space-y-3">
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <Input
                 placeholder="Deliverable title (e.g. Design System)"
@@ -379,14 +382,14 @@ export function NewProjectForm() {
                 aria-label="Deliverable description"
               />
             </div>
-            {delError && <p className="text-xs text-rose-600 font-medium">{delError}</p>}
+            {delError && <p className="text-xs text-danger font-medium">{delError}</p>}
             <div className="flex justify-end">
               <Button
                 type="button"
                 variant="secondary"
                 size="sm"
                 onClick={handleAddDeliverable}
-                leftIcon={<Plus className="w-3.5 h-3.5" />}
+                leftIcon={<Plus aria-hidden="true" className="w-3.5 h-3.5" />}
                 disabled={isPending}
                 id="addDeliverableButton"
               >
@@ -398,19 +401,19 @@ export function NewProjectForm() {
           {/* List of deliverables added */}
           {deliverables.length > 0 && (
             <div className="space-y-2">
-              <span className="text-xs font-semibold text-slate-700 block">
+              <span className="text-xs font-semibold text-ink-2 block">
                 Deliverables included ({deliverables.length}):
               </span>
               <div className="space-y-2">
                 {deliverables.map((del) => (
                   <div
                     key={del.id}
-                    className="flex items-center justify-between p-3 rounded-lg bg-white border border-slate-200 text-xs"
+                    className="flex items-center justify-between p-3 rounded-lg bg-surface border border-line text-xs"
                   >
                     <div>
-                      <p className="font-semibold text-slate-900">{del.title}</p>
+                      <p className="font-semibold text-ink">{del.title}</p>
                       {del.description && (
-                        <p className="text-slate-500 text-[11px] mt-0.5">{del.description}</p>
+                        <p className="text-ink-2 text-xs mt-0.5">{del.description}</p>
                       )}
                     </div>
                     <Button
@@ -418,10 +421,10 @@ export function NewProjectForm() {
                       variant="ghost"
                       size="sm"
                       onClick={() => handleRemoveDeliverable(del.id)}
-                      className="text-rose-600 hover:text-rose-700 hover:bg-rose-50"
+                      className="text-danger hover:text-danger-ink hover:bg-danger-soft"
                       aria-label={`Remove ${del.title}`}
                     >
-                      <Trash2 className="w-3.5 h-3.5" />
+                      <Trash2 aria-hidden="true" className="w-3.5 h-3.5" />
                     </Button>
                   </div>
                 ))}
@@ -429,12 +432,16 @@ export function NewProjectForm() {
             </div>
           )}
         </CardContent>
-        <CardFooter className="flex justify-between border-t border-slate-100 pt-4">
-          <Link href="/projects">
-            <Button type="button" variant="secondary" disabled={isPending}>
-              Cancel
-            </Button>
-          </Link>
+        <CardFooter className="flex justify-between border-t border-divider pt-4">
+          <ButtonLink
+            href="/projects"
+            variant="secondary"
+            aria-disabled={isPending}
+            tabIndex={isPending ? -1 : undefined}
+            className={isPending ? "pointer-events-none opacity-55" : undefined}
+          >
+            Cancel
+          </ButtonLink>
           <Button
             type="submit"
             variant="primary"
@@ -442,7 +449,7 @@ export function NewProjectForm() {
             disabled={isPending}
             id="createProjectSubmitButton"
           >
-            {isPending ? "Creating Project..." : "Create Project"}
+            {isPending ? "Creating Project…" : "Create Project"}
           </Button>
         </CardFooter>
       </Card>

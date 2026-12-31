@@ -9,7 +9,12 @@
     "lint": "next lint",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
-    "test:e2e": "playwright test"
+    "test:e2e": "playwright test",
+    "demo:start": "node scripts/demo/demo.mjs start",
+    "demo:reset": "node scripts/demo/demo.mjs reset",
+    "demo:seed": "node scripts/demo/demo.mjs seed",
+    "demo:dev": "node scripts/demo/demo.mjs dev",
+    "demo:stop": "node scripts/demo/demo.mjs stop"
   },
   "dependencies": {
     "@hookform/resolvers": "^3.10.0",

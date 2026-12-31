@@ -1,10 +1,13 @@
 "use client";
 
 import React, { useState } from "react";
-import { ChevronDown, HelpCircle } from "lucide-react";
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { Plus } from "lucide-react";
+import { DURATION, EASE_OUT } from "@/lib/motion";
 
 export function LandingFAQ() {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
+  const reducedMotion = useReducedMotion();
 
   const faqs = [
     {
@@ -34,54 +37,60 @@ export function LandingFAQ() {
   ];
 
   return (
-    <section id="faq" className="py-16 sm:py-24 bg-white border-b border-slate-200">
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Header */}
-        <div className="text-center space-y-4 mb-12 sm:mb-16">
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-indigo-50 text-indigo-700 border border-indigo-100">
-            <HelpCircle className="w-3.5 h-3.5" />
-            <span>Frequently Asked Questions</span>
+    <section id="faq" aria-labelledby="faq-heading" className="scroll-mt-16 bg-canvas py-20 sm:py-28">
+      <div className="mx-auto grid max-w-7xl gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:gap-12 lg:px-8">
+        <div className="lg:col-span-4">
+          <div className="lg:sticky lg:top-28">
+            <h2 id="faq-heading" className="headline text-3xl text-ink sm:text-[2.75rem]">
+              Common Questions & Answers
+            </h2>
+            <p className="mt-4 text-base leading-relaxed text-ink-2">
+              Everything you need to know about ScopeGuard approval workflows, security boundaries, and accounting rules.
+            </p>
           </div>
-
-          <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
-            Common Questions & Answers
-          </h2>
-
-          <p className="text-base text-slate-600">
-            Everything you need to know about ScopeGuard approval workflows, security boundaries, and accounting rules.
-          </p>
         </div>
 
         {/* Accordion List */}
-        <div className="divide-y divide-slate-200 border-y border-slate-200">
+        <div className="border-b border-line lg:col-span-8">
           {faqs.map((faq, idx) => {
             const isOpen = openIndex === idx;
 
             return (
-              <div key={idx} className="py-5 sm:py-6">
-                <button
-                  type="button"
-                  onClick={() => setOpenIndex(isOpen ? null : idx)}
-                  className="w-full flex items-center justify-between text-left gap-4 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 rounded-lg p-1 group"
-                  aria-expanded={isOpen}
-                >
-                  <span className="text-base sm:text-lg font-bold text-slate-900 group-hover:text-indigo-600 transition-colors">
-                    {faq.q}
-                  </span>
-                  <div
-                    className={`w-7 h-7 rounded-full bg-slate-100 flex items-center justify-center shrink-0 transition-transform duration-200 ${
-                      isOpen ? "rotate-180 bg-indigo-50 text-indigo-600" : "text-slate-500"
-                    }`}
+              <div key={faq.q} className="border-t border-line">
+                <h3>
+                  <button
+                    type="button"
+                    onClick={() => setOpenIndex(isOpen ? null : idx)}
+                    className="group flex min-h-16 w-full items-center justify-between gap-6 py-4 text-left transition-colors hover:bg-surface-2/50 active:bg-surface-2"
+                    aria-expanded={isOpen}
                   >
-                    <ChevronDown className="w-4 h-4" />
-                  </div>
-                </button>
+                    <span className="font-display text-base font-semibold text-ink transition-transform duration-300 ease-out group-hover:translate-x-1 sm:text-lg">
+                      {faq.q}
+                    </span>
+                    <span
+                      aria-hidden="true"
+                      className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-md border transition-colors duration-300 ${
+                        isOpen ? "border-brand bg-brand text-on-brand" : "border-line text-ink-2"
+                      }`}
+                    >
+                      <Plus className={`h-4 w-4 transition-transform duration-300 ease-out ${isOpen ? "rotate-45" : ""}`} />
+                    </span>
+                  </button>
+                </h3>
 
-                {isOpen && (
-                  <div className="mt-3.5 pr-8 text-sm text-slate-600 leading-relaxed animate-in fade-in duration-150">
-                    {faq.a}
-                  </div>
-                )}
+                <AnimatePresence initial={false}>
+                  {isOpen && (
+                    <motion.div
+                      initial={{ height: 0, opacity: 0 }}
+                      animate={{ height: "auto", opacity: 1 }}
+                      exit={{ height: 0, opacity: 0 }}
+                      transition={{ duration: reducedMotion ? 0 : DURATION.ui, ease: EASE_OUT }}
+                      className="overflow-hidden"
+                    >
+                      <p className="max-w-2xl pb-6 pr-4 text-sm leading-relaxed text-ink-2 sm:text-base">{faq.a}</p>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
               </div>
             );
           })}
@@ -90,4 +99,3 @@ export function LandingFAQ() {
     </section>
   );
 }
-

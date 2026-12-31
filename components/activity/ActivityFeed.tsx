@@ -1,6 +1,5 @@
-"use client";
-
 import React from "react";
+import Link from "next/link";
 import {
   FileText,
   CheckCircle2,
@@ -11,8 +10,8 @@ import {
   FolderPlus,
   Edit3,
   Globe,
-  User,
   Clock,
+  ListChecks,
 } from "lucide-react";
 import { formatMinorToCurrency } from "@/lib/domain/money";
 import type { ActivityLogItem } from "@/lib/data/activity";
@@ -21,87 +20,137 @@ interface ActivityFeedProps {
   activities: ActivityLogItem[];
   title?: string;
   emptyMessage?: string;
+  /** Set when this is a shortened list; adds a link to the full one. */
+  viewAllHref?: string;
+  /** Adds a link from each event to the project or change request it is about. */
+  linkResources?: boolean;
 }
 
 export function ActivityFeed({
   activities,
   title = "Activity & Audit Trail",
   emptyMessage = "No activity recorded yet.",
+  viewAllHref,
+  linkResources = false,
 }: ActivityFeedProps) {
   if (!activities || activities.length === 0) {
     return (
-      <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs">
-        <h3 className="text-sm font-semibold text-slate-900">{title}</h3>
-        <div className="py-8 text-center text-xs text-slate-400">
-          <Clock className="w-6 h-6 mx-auto mb-2 text-slate-300" />
+      <section className="panel p-6">
+        <h2 className="headline text-lg text-ink">{title}</h2>
+        <div className="py-8 text-center text-sm text-ink-2">
+          <Clock aria-hidden="true" className="mx-auto mb-2 h-6 w-6 text-faint" />
           <p>{emptyMessage}</p>
         </div>
-      </div>
+      </section>
     );
   }
 
   return (
-    <div className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-6 shadow-xs">
-      <div className="flex items-center justify-between border-b border-slate-100 pb-3 mb-4">
-        <h3 className="text-sm font-semibold text-slate-900 flex items-center gap-2">
-          <Clock className="w-4 h-4 text-indigo-600" />
-          {title} ({activities.length})
-        </h3>
-        <span className="text-[11px] text-slate-400">Immutable audit log</span>
+    <section className="panel overflow-hidden">
+      <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-divider p-5 sm:px-6">
+        <div>
+          <h2 className="headline text-lg text-ink">
+            {viewAllHref ? title : `${title} (${activities.length})`}
+          </h2>
+          <p className="mt-0.5 text-sm text-ink-2">
+            {viewAllHref ? "The latest events in this workspace." : "Immutable audit log"}
+          </p>
+        </div>
+        {viewAllHref && (
+          <Link href={viewAllHref} className="rounded text-sm font-semibold text-brand-ink hover:underline">
+            View all
+          </Link>
+        )}
       </div>
 
-      <div className="relative pl-6 space-y-5 before:absolute before:left-2.5 before:top-3 before:bottom-3 before:w-0.5 before:bg-slate-200">
-        {activities.map((log) => {
+      <ActivityList activities={activities} linkResources={linkResources} className="p-5 sm:px-6" />
+    </section>
+  );
+}
+
+/** The events themselves, shared by the feed and the workspace activity page. */
+export function ActivityList({
+  activities,
+  linkResources = false,
+  className,
+}: {
+  activities: ActivityLogItem[];
+  linkResources?: boolean;
+  className?: string;
+}) {
+  return (
+    <ol className={className}>
+        {activities.map((log, index) => {
           const config = getActionConfig(log);
           const actorDisplay = formatActor(log);
-          const relativeTime = getRelativeTime(log.createdAt);
-          const absoluteTime = new Date(log.createdAt).toLocaleString(undefined, {
-            dateStyle: "medium",
-            timeStyle: "short",
-          });
 
           return (
-            <div key={log.id} className="relative group text-xs">
-              {/* Timeline marker icon */}
-              <div
-                className={`absolute -left-6 top-0 flex h-5 w-5 items-center justify-center rounded-full border bg-white ${config.iconBg} ${config.iconColor}`}
+            <li key={log.id} className="relative flex gap-3 pb-5 last:pb-0">
+              {/* Connector to the next event */}
+              {index < activities.length - 1 && (
+                <span aria-hidden="true" className="absolute bottom-0 left-4 top-9 w-px bg-line" />
+              )}
+              <span
+                aria-hidden="true"
                 title={config.label}
+                className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full border ${config.iconBg} ${config.iconColor}`}
               >
                 {config.icon}
-              </div>
+              </span>
 
-              <div className="flex flex-col">
-                <div className="text-slate-700 leading-relaxed">
-                  <span className="font-semibold text-slate-900 mr-1.5 inline-flex items-center gap-1">
-                    {log.actorType === "client_link" ? (
-                      <span className="inline-flex items-center gap-1 text-emerald-800 bg-emerald-50 px-2 py-0.5 rounded-md border border-emerald-200/70 font-semibold text-[11px]">
-                        <Globe className="w-3 h-3 text-emerald-600 shrink-0" />
-                        {actorDisplay}
-                      </span>
-                    ) : (
-                      <span className="inline-flex items-center gap-1 text-slate-800 bg-slate-100 px-2 py-0.5 rounded-md border border-slate-200/60 font-semibold text-[11px]">
-                        <User className="w-3 h-3 text-slate-500 shrink-0" />
-                        {actorDisplay}
-                      </span>
-                    )}
-                  </span>
-                  <span className="text-slate-700">{config.sentence}</span>
-                </div>
-
-                {/* Timestamp on clean, roomier second line below */}
-                <div className="mt-1 text-[11px] text-slate-400 flex items-center gap-1.5">
-                  <Clock className="w-3 h-3 text-slate-300 shrink-0" />
-                  <span>{relativeTime}</span>
-                  <span className="text-slate-300">•</span>
-                  <span title={absoluteTime}>{absoluteTime}</span>
-                </div>
+              <div className="min-w-0 flex-1 text-sm">
+                <p className="break-words leading-relaxed text-ink-2">
+                  {log.actorType === "client_link" ? (
+                    <span className="mr-1.5 inline-flex items-center gap-1 rounded-md border border-success/25 bg-success-soft px-1.5 align-baseline text-xs font-semibold leading-5 text-success-ink">
+                      <Globe aria-hidden="true" className="h-3 w-3 shrink-0" />
+                      {actorDisplay}
+                    </span>
+                  ) : (
+                    <span className="mr-1.5 font-semibold text-ink">{actorDisplay}</span>
+                  )}
+                  <span>{config.sentence}</span>
+                </p>
+                <p className="mt-1 flex flex-wrap gap-x-2 text-xs text-ink-3">
+                  <span className="font-semibold text-ink-2">{config.label}</span>
+                  {/* Rendered in the viewer's locale and time zone, which the server cannot know. */}
+                  {getRelativeTime(log.createdAt) && (
+                    <span suppressHydrationWarning>{getRelativeTime(log.createdAt)}</span>
+                  )}
+                  <time dateTime={log.createdAt} suppressHydrationWarning>
+                    {new Date(log.createdAt).toLocaleString(undefined, {
+                      dateStyle: "medium",
+                      timeStyle: "short",
+                    })}
+                  </time>
+                  {linkResources && resourceFor(log) && (
+                    <Link
+                      href={resourceFor(log)!.href}
+                      className="rounded font-semibold text-brand-ink underline-offset-2 hover:underline"
+                    >
+                      {resourceFor(log)!.label}
+                    </Link>
+                  )}
+                </p>
               </div>
-            </div>
+            </li>
           );
         })}
-      </div>
-    </div>
+    </ol>
   );
+}
+
+function resourceFor(log: ActivityLogItem): { href: string; label: string } | null {
+  if (log.entityType === "change_request") {
+    return { href: `/changes/${log.entityId}`, label: "Open request" };
+  }
+  if (log.entityType === "project") {
+    return { href: `/projects/${log.entityId}`, label: "Open project" };
+  }
+  const projectId = log.metadata?.projectId;
+  if (log.entityType === "deliverable" && typeof projectId === "string") {
+    return { href: `/projects/${projectId}`, label: "Open project" };
+  }
+  return null;
 }
 
 /**
@@ -138,9 +187,9 @@ function getActionConfig(log: ActivityLogItem): {
   switch (log.action) {
     case "project_created":
       return {
-        icon: <FolderPlus className="w-3 h-3" />,
-        iconBg: "border-indigo-200 bg-indigo-50",
-        iconColor: "text-indigo-600",
+        icon: <FolderPlus aria-hidden="true" className="w-3.5 h-3.5" />,
+        iconBg: "border-brand/25 bg-brand-soft",
+        iconColor: "text-brand",
         label: "Project Created",
         sentence: (
           <>
@@ -149,7 +198,7 @@ function getActionConfig(log: ActivityLogItem): {
             {meta.budgetMinor !== undefined && meta.currency ? (
               <>
                 {" "}with baseline budget{" "}
-                <span className="font-semibold text-slate-900">
+                <span className="font-semibold text-ink">
                   {formatMinorToCurrency(Number(meta.budgetMinor), String(meta.currency))}
                 </span>
               </>
@@ -161,28 +210,28 @@ function getActionConfig(log: ActivityLogItem): {
 
     case "project_updated":
       return {
-        icon: <Edit3 className="w-3 h-3" />,
-        iconBg: "border-slate-200 bg-slate-50",
-        iconColor: "text-slate-600",
+        icon: <Edit3 aria-hidden="true" className="w-3.5 h-3.5" />,
+        iconBg: "border-line bg-surface-2/60",
+        iconColor: "text-ink-2",
         label: "Project Updated",
         sentence: <>updated project parameters and settings.</>,
       };
 
     case "change_request_created":
       return {
-        icon: <FileText className="w-3 h-3" />,
-        iconBg: "border-blue-200 bg-blue-50",
-        iconColor: "text-blue-600",
+        icon: <FileText aria-hidden="true" className="w-3.5 h-3.5" />,
+        iconBg: "border-brand/25 bg-brand-soft",
+        iconColor: "text-brand",
         label: "Draft Created",
         sentence: (
           <>
             created draft change request{" "}
             <strong>{String(meta.title || "Change Request")}</strong>
-            {meta.costMinor !== undefined ? (
+            {meta.costMinor !== undefined && meta.currency ? (
               <>
                 {" "}with estimated cost{" "}
-                <span className="font-semibold text-slate-900">
-                  {formatMinorToCurrency(Number(meta.costMinor), String(meta.currency || "USD"))}
+                <span className="font-semibold text-ink">
+                  {formatMinorToCurrency(Number(meta.costMinor), String(meta.currency))}
                 </span>
               </>
             ) : null}
@@ -193,9 +242,9 @@ function getActionConfig(log: ActivityLogItem): {
 
     case "change_request_updated":
       return {
-        icon: <Edit3 className="w-3 h-3" />,
-        iconBg: "border-slate-200 bg-slate-50",
-        iconColor: "text-slate-600",
+        icon: <Edit3 aria-hidden="true" className="w-3.5 h-3.5" />,
+        iconBg: "border-line bg-surface-2/60",
+        iconColor: "text-ink-2",
         label: "Draft Updated",
         sentence: (
           <>
@@ -207,9 +256,9 @@ function getActionConfig(log: ActivityLogItem): {
 
     case "change_request_published":
       return {
-        icon: <Send className="w-3 h-3" />,
-        iconBg: "border-indigo-200 bg-indigo-50",
-        iconColor: "text-indigo-600",
+        icon: <Send aria-hidden="true" className="w-3.5 h-3.5" />,
+        iconBg: "border-brand/25 bg-brand-soft",
+        iconColor: "text-brand",
         label: "Proposal Published",
         sentence: (
           <>
@@ -217,7 +266,7 @@ function getActionConfig(log: ActivityLogItem): {
             {meta.cost_minor !== undefined || meta.costMinor !== undefined ? (
               <>
                 {" "}valued at{" "}
-                <span className="font-semibold text-slate-900">
+                <span className="font-semibold text-ink">
                   {formatMinorToCurrency(
                     Number(meta.cost_minor ?? meta.costMinor),
                     String(meta.currency || "USD")
@@ -232,9 +281,9 @@ function getActionConfig(log: ActivityLogItem): {
 
     case "approval_token_regenerated":
       return {
-        icon: <RefreshCw className="w-3 h-3" />,
-        iconBg: "border-amber-200 bg-amber-50",
-        iconColor: "text-amber-600",
+        icon: <RefreshCw aria-hidden="true" className="w-3.5 h-3.5" />,
+        iconBg: "border-warning/25 bg-warning-soft",
+        iconColor: "text-warning-ink",
         label: "Link Regenerated",
         sentence: (
           <>
@@ -246,9 +295,9 @@ function getActionConfig(log: ActivityLogItem): {
 
     case "change_request_revised":
       return {
-        icon: <RefreshCw className="w-3 h-3" />,
-        iconBg: "border-amber-200 bg-amber-50",
-        iconColor: "text-amber-600",
+        icon: <RefreshCw aria-hidden="true" className="w-3.5 h-3.5" />,
+        iconBg: "border-warning/25 bg-warning-soft",
+        iconColor: "text-warning-ink",
         label: "Proposal Revised",
         sentence: (
           <>
@@ -259,9 +308,9 @@ function getActionConfig(log: ActivityLogItem): {
 
     case "change_request_withdrawn":
       return {
-        icon: <Ban className="w-3 h-3" />,
-        iconBg: "border-slate-300 bg-slate-100",
-        iconColor: "text-slate-500",
+        icon: <Ban aria-hidden="true" className="w-3.5 h-3.5" />,
+        iconBg: "border-line-strong/70 bg-surface-2",
+        iconColor: "text-ink-2",
         label: "Proposal Withdrawn",
         sentence: (
           <>withdrew proposal (client link revoked permanently).</>
@@ -270,9 +319,9 @@ function getActionConfig(log: ActivityLogItem): {
 
     case "change_request_approved":
       return {
-        icon: <CheckCircle2 className="w-3 h-3" />,
-        iconBg: "border-emerald-200 bg-emerald-50",
-        iconColor: "text-emerald-600",
+        icon: <CheckCircle2 aria-hidden="true" className="w-3.5 h-3.5" />,
+        iconBg: "border-success/25 bg-success-soft",
+        iconColor: "text-success",
         label: "Proposal Approved",
         sentence: (
           <>
@@ -280,7 +329,7 @@ function getActionConfig(log: ActivityLogItem): {
             {meta.cost_minor !== undefined ? (
               <>
                 {" "}for{" "}
-                <span className="font-semibold text-emerald-700">
+                <span className="font-semibold text-success-ink">
                   {formatMinorToCurrency(Number(meta.cost_minor), String(meta.currency || "USD"))}
                 </span>
               </>
@@ -292,20 +341,37 @@ function getActionConfig(log: ActivityLogItem): {
 
     case "change_request_rejected":
       return {
-        icon: <XCircle className="w-3 h-3" />,
-        iconBg: "border-rose-200 bg-rose-50",
-        iconColor: "text-rose-600",
+        icon: <XCircle aria-hidden="true" className="w-3.5 h-3.5" />,
+        iconBg: "border-danger/25 bg-danger-soft",
+        iconColor: "text-danger",
         label: "Proposal Declined",
         sentence: (
           <>declined scope modification Version {String(meta.version_number || "1")}.</>
         ),
       };
 
+    case "deliverable_created":
+    case "deliverable_updated":
+    case "deliverable_deleted": {
+      const verb = log.action === "deliverable_created" ? "added" : log.action === "deliverable_updated" ? "updated" : "removed";
+      return {
+        icon: <ListChecks aria-hidden="true" className="w-3.5 h-3.5" />,
+        iconBg: "border-accent/25 bg-accent-soft",
+        iconColor: "text-accent-ink",
+        label: `Deliverable ${verb[0].toUpperCase()}${verb.slice(1)}`,
+        sentence: (
+          <>
+            {verb} deliverable <strong>{String(meta.title || "Deliverable")}</strong>.
+          </>
+        ),
+      };
+    }
+
     default:
       return {
-        icon: <FileText className="w-3 h-3" />,
-        iconBg: "border-slate-200 bg-slate-50",
-        iconColor: "text-slate-600",
+        icon: <FileText aria-hidden="true" className="w-3.5 h-3.5" />,
+        iconBg: "border-line bg-surface-2/60",
+        iconColor: "text-ink-2",
         label: "Activity",
         sentence: <>{log.action.replace(/_/g, " ")}.</>,
       };
@@ -313,24 +379,14 @@ function getActionConfig(log: ActivityLogItem): {
 }
 
 /**
- * Calculates human-friendly relative time.
+ * Relative time for the past week. Older events return null; their full date is already shown.
  */
-function getRelativeTime(dateStr: string): string {
-  try {
-    const diffMs = Date.now() - new Date(dateStr).getTime();
-    const diffSec = Math.floor(diffMs / 1000);
+function getRelativeTime(dateStr: string): string | null {
+  const diffSec = Math.floor((Date.now() - new Date(dateStr).getTime()) / 1000);
 
-    if (diffSec < 45) return "just now";
-    if (diffSec < 3600) return `${Math.floor(diffSec / 60)}m ago`;
-    if (diffSec < 86400) return `${Math.floor(diffSec / 3600)}h ago`;
-    if (diffSec < 604800) return `${Math.floor(diffSec / 86400)}d ago`;
-
-    return new Date(dateStr).toLocaleDateString(undefined, {
-      month: "short",
-      day: "numeric",
-    });
-  } catch {
-    return dateStr;
-  }
+  if (diffSec < 45) return "just now";
+  if (diffSec < 3600) return `${Math.floor(diffSec / 60)}m ago`;
+  if (diffSec < 86400) return `${Math.floor(diffSec / 3600)}h ago`;
+  if (diffSec < 604800) return `${Math.floor(diffSec / 86400)}d ago`;
+  return null;
 }
-

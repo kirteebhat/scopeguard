@@ -1,10 +1,9 @@
 "use client";
 
 import React, { useEffect } from "react";
-import Link from "next/link";
 import { ErrorState } from "@/components/ui/ErrorState";
-import { Button } from "@/components/ui/Button";
 import { ArrowLeft } from "lucide-react";
+import { ButtonLink } from "@/components/ui/ButtonLink";
 
 export default function AuthenticatedError({
   error,
@@ -36,11 +35,14 @@ export default function AuthenticatedError({
         retryLabel="Try Again"
       />
 
-      <Link href="/dashboard">
-        <Button variant="secondary" size="sm" leftIcon={<ArrowLeft className="w-4 h-4" />}>
-          Back to Dashboard
-        </Button>
-      </Link>
+      <ButtonLink
+        href="/dashboard"
+        variant="secondary"
+        size="sm"
+        leftIcon={<ArrowLeft aria-hidden="true" className="w-4 h-4" />}
+      >
+        Back to Dashboard
+      </ButtonLink>
     </div>
   );
 }

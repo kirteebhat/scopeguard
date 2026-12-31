@@ -2,34 +2,290 @@
 @tailwind components;
 @tailwind utilities;
 
+/*
+ * Design tokens. The landing page moves from a tinted "stage" (work nobody has agreed to yet) to
+ * plain "paper" (work on record). Green means signed, apricot means waiting for a signature.
+ * Every token has its own light and dark value; components never pick a theme themselves.
+ * Values are RGB channels so Tailwind opacity modifiers work.
+ */
 @layer base {
   :root {
-    --bg-surface: #ffffff;
-    --bg-canvas: #f8fafc;
-    --surface-canvas: #f8fafc;
-    --surface-card: #ffffff;
-    --surface-subtle: #f1f5f9;
-    --surface-border: #e2e8f0;
-    --text-primary: #0f172a;
-    --text-muted: #475569;
-    --border-subtle: #e2e8f0;
-    --border-strong: #cbd5e1;
-    --primary: #4f46e5;
-    --primary-hover: #4338ca;
-    --focus-ring: #6366f1;
+    color-scheme: light;
+
+    --canvas: 244 248 246;
+    --surface: 255 255 255;
+    --surface-2: 236 243 240;
+    --face: 255 255 255; /* card face */
+    --well: 244 248 246; /* what surface-2 becomes inside a card */
+    --frame: 219 230 225;
+    --elevated: 255 255 255;
+    --sidebar: 255 255 255;
+
+    --ink: 10 18 15;
+    --ink-2: 55 70 64;
+    --ink-3: 88 103 97;
+    --faint: 134 148 142; /* decorative only: below text contrast */
+
+    --line: 219 230 225;
+    --line-strong: 128 144 137; /* input and control edges: 3:1 on white */
+    --divider: 228 236 233;
+
+    --brand: 27 121 83;
+    --brand-hover: 20 96 66;
+    --brand-soft: 226 243 234;
+    --brand-ink: 17 90 62;
+    --on-brand: 255 255 255;
+
+    --accent: 172 68 14;
+    --accent-soft: 253 236 224;
+    --accent-ink: 140 55 10;
+
+    --success: 27 121 83;
+    --success-soft: 226 243 234;
+    --success-ink: 17 90 62;
+
+    --warning: 172 68 14;
+    --warning-soft: 253 236 224;
+    --warning-ink: 140 55 10;
+
+    --danger: 185 44 52;
+    --danger-solid: 170 36 44;
+    --danger-soft: 251 231 232;
+    --danger-ink: 146 30 38;
+    --on-danger: 255 255 255;
+
+    --sun: 226 98 42; /* decorative orange */
+    --mint: 43 172 122; /* decorative green */
+
+    --chart-baseline: 61 64 70;
+    --chart-approved: 30 158 108;
+    --chart-pending: 226 98 42;
+    --chart-raised: 226 98 42;
+    --chart-declined: 122 79 168;
+
+    /* Emphasis surface: tinted in light, lifted off the page in dark. */
+    --deep: 231 243 238;
+    --deep-2: 255 255 255;
+    --deep-line: 196 222 212;
+    --on-deep: 10 10 11;
+    --on-deep-2: 61 64 70;
+
+    --overlay: 10 10 11;
+    --overlay-alpha: 0.45;
+    --shadow-color: 10 10 11;
+    --shadow-card: 0 1px 2px rgb(var(--shadow-color) / 0.03);
+    --shadow-lift: 0 16px 32px -18px rgb(var(--shadow-color) / 0.22), 0 3px 8px -3px rgb(var(--shadow-color) / 0.08);
+    --shadow-pop: 0 28px 60px -22px rgb(var(--shadow-color) / 0.32), 0 8px 18px -10px rgb(var(--shadow-color) / 0.14);
+
+    /* Stage, paper, footer and the client's sheet of paper. */
+    --stage: 236 245 241;
+    --stage-2: 219 237 230;
+    --signed: 16 128 88;
+    --unsigned: 184 84 26;
+    --glow-warm: 0.11;
+    --glow-cool: 0.13;
+    --beam-core: 255 255 255;
+    --beam-alpha: 0.92;
+    --grid-alpha: 0.14;
+    --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 .2 0 0 0 0 .15 0 0 0 .5 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+    --paper: 253 254 254;
+    --footer: 233 242 238;
+    --slip: 255 255 255;
+    --slip-ink: 12 24 20;
+    --slip-line: 205 220 214;
+
+    /* Motion: one set of timings and curves for the whole product. */
+    --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+    --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+    --dur-press: 120ms;
+    --dur-micro: 180ms;
+    --dur-ui: 280ms;
+    --dur-reveal: 700ms;
+  }
+
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+
+    --canvas: 8 16 14;
+    --surface: 15 26 23;
+    --surface-2: 23 37 33;
+    --face: 15 26 23;
+    --well: 10 20 17;
+    --frame: 35 53 47;
+    --elevated: 24 40 35;
+    --sidebar: 8 16 14;
+
+    --ink: 238 245 242;
+    --ink-2: 188 203 197;
+    --ink-3: 143 161 154;
+    --faint: 100 116 110;
+
+    --line: 35 53 47;
+    --line-strong: 104 126 118;
+    --divider: 30 46 41;
+
+    --brand: 72 201 150;
+    --brand-hover: 104 214 170;
+    --brand-soft: 20 48 37;
+    --brand-ink: 140 226 191;
+    --on-brand: 5 30 20;
+
+    --accent: 255 150 96;
+    --accent-soft: 56 32 20;
+    --accent-ink: 255 181 141;
+
+    --success: 72 201 150;
+    --success-soft: 20 48 37;
+    --success-ink: 140 226 191;
+
+    --warning: 255 150 96;
+    --warning-soft: 56 32 20;
+    --warning-ink: 255 181 141;
+
+    --danger: 240 124 128;
+    --danger-solid: 240 124 128;
+    --danger-soft: 60 28 30;
+    --danger-ink: 250 164 167;
+    --on-danger: 24 8 9;
+
+    --sun: 232 128 72;
+    --mint: 47 174 126;
+
+    --chart-baseline: 150 154 164;
+    --chart-approved: 47 174 126;
+    --chart-pending: 224 116 60;
+    --chart-raised: 224 116 60;
+    --chart-declined: 138 114 208;
+
+    --deep: 27 46 40; /* emphasised panel: lifted off the canvas, not a black hole */
+    --deep-2: 36 58 51;
+    --deep-line: 52 80 70;
+    --on-deep: 255 255 255;
+    --on-deep-2: 194 209 203;
+
+    --stage: 4 15 14;
+    --stage-2: 10 32 28;
+    --signed: 72 214 158;
+    --unsigned: 244 150 94;
+    --glow-warm: 0.19;
+    --glow-cool: 0.17;
+    --beam-core: 72 214 158;
+    --beam-alpha: 0.17;
+    --grid-alpha: 0.2;
+    --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .7 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+    --paper: 16 18 19;
+    --footer: 4 15 14;
+
+    --overlay: 0 0 0;
+    --overlay-alpha: 0.72;
+    --shadow-color: 0 0 0;
+    --shadow-card: 0 1px 2px rgb(var(--shadow-color) / 0.4);
+    --shadow-lift: 0 16px 32px -16px rgb(var(--shadow-color) / 0.75);
+    --shadow-pop: 0 30px 64px -20px rgb(var(--shadow-color) / 0.82), 0 0 0 1px rgb(255 255 255 / 0.05);
+  }
+
+  html {
+    background-color: rgb(var(--canvas));
   }
 
   body {
-    color: var(--text-primary);
-    background-color: var(--bg-canvas);
-    font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    color: rgb(var(--ink));
+    background-color: rgb(var(--canvas));
     -webkit-font-smoothing: antialiased;
+    -webkit-tap-highlight-color: transparent;
   }
 
-  /* Accessible focus ring styling */
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  ::selection {
+    background-color: rgb(var(--brand) / 0.22);
+  }
+
+  /* No double-tap zoom delay on controls. */
+  a,
+  button,
+  label,
+  summary {
+    touch-action: manipulation;
+  }
+
+  /* Controls focused on the landing page stop below its fixed header. */
+  .landing :is(a, button, input) {
+    scroll-margin-top: 5rem;
+  }
+
   *:focus-visible {
-    outline: 2px solid var(--focus-ring);
+    outline: 2px solid rgb(var(--brand));
     outline-offset: 2px;
+  }
+
+  input::placeholder,
+  textarea::placeholder {
+    color: rgb(var(--ink-3));
+  }
+
+  /* Native controls and autofill follow the theme instead of the browser's light default. */
+  select,
+  option {
+    background-color: rgb(var(--surface));
+    color: rgb(var(--ink));
+  }
+
+  input:-webkit-autofill,
+  input:-webkit-autofill:focus {
+    -webkit-text-fill-color: rgb(var(--ink));
+    -webkit-box-shadow: 0 0 0 1000px rgb(var(--surface)) inset;
+  }
+
+  input[type="date"]::-webkit-calendar-picker-indicator {
+    cursor: pointer;
+  }
+}
+
+@layer components {
+  /* Card surface shared by Card and by hand-built panels. surface-2 becomes a light well inside. */
+  .panel {
+    --surface-2: var(--well);
+    border: 1px solid rgb(var(--frame));
+    border-radius: 16px;
+    background-color: rgb(var(--face));
+    box-shadow: var(--shadow-card);
+  }
+
+  /* Emphasis card. */
+  .panel-deep {
+    border: 1px solid rgb(var(--deep-line));
+    border-radius: 16px;
+    background-color: rgb(var(--deep));
+    color: rgb(var(--on-deep));
+  }
+
+  /* Page and section headlines. */
+  .headline {
+    font-family: var(--font-display), var(--font-sans), system-ui, sans-serif;
+    font-weight: 620;
+    line-height: 1.1;
+    letter-spacing: -0.022em;
+    text-wrap: balance;
+  }
+
+  /*
+   * The scope line: agreed contract, approved additions, then pending estimates.
+   * Pending is hatched so it never relies on colour alone.
+   */
+  .scope-pending {
+    background-color: rgb(var(--chart-pending) / 0.28);
+    background-image: repeating-linear-gradient(
+      135deg,
+      rgb(var(--chart-pending)) 0,
+      rgb(var(--chart-pending)) 2px,
+      transparent 2px,
+      transparent 6px
+    );
   }
 }
 
@@ -40,11 +296,11 @@
     top: -100px;
     left: 1rem;
     z-index: 100;
-    padding: 0.5rem 1rem;
-    background-color: var(--primary);
-    color: #ffffff;
+    padding: 0.625rem 1rem;
+    background-color: rgb(var(--brand));
+    color: rgb(var(--on-brand));
     font-weight: 600;
-    border-radius: 0.375rem;
+    border-radius: 10px;
     transition: top 0.15s ease;
   }
 
@@ -52,13 +308,40 @@
     top: 1rem;
   }
 
-  /* Skeleton shimmer animation */
-  @keyframes shimmer {
-    100% {
-      transform: translateX(100%);
-    }
+  /*
+   * Entrances are CSS so server and client render the same markup. "backwards" fill leaves no
+   * transform behind, which would otherwise trap fixed-position dialogs inside the wrapper.
+   */
+  .enter {
+    animation: enter 360ms var(--ease-out) backwards;
+    animation-delay: calc(var(--i, 0) * 55ms);
   }
 
+  .grow-x {
+    animation: grow-x 700ms var(--ease-out) backwards;
+    animation-delay: calc(var(--i, 0) * 90ms + 120ms);
+    transform-origin: left center;
+  }
+
+  .grow-y {
+    animation: grow-y 600ms var(--ease-out) backwards;
+    animation-delay: calc(var(--i, 0) * 60ms + 120ms);
+    transform-origin: center bottom;
+  }
+
+  /* The entrance sequence plays on the first view only (see IntroOnce). */
+  [data-intro-seen] .intro {
+    animation: none;
+  }
+
+  /* Stroke that draws itself once; the element needs pathLength="1". */
+  .draw-stroke {
+    stroke-dasharray: 1;
+    animation: draw-stroke 450ms var(--ease-out) backwards;
+    animation-delay: calc(var(--i, 0) * 250ms);
+  }
+
+  /* Skeleton shimmer */
   .shimmer-effect {
     position: relative;
     overflow: hidden;
@@ -66,30 +349,451 @@
 
   .shimmer-effect::after {
     position: absolute;
-    top: 0;
-    right: 0;
-    bottom: 0;
-    left: 0;
+    inset: 0;
     transform: translateX(-100%);
-    background-image: linear-gradient(
-      90deg,
-      rgba(255, 255, 255, 0) 0,
-      rgba(255, 255, 255, 0.4) 50%,
-      rgba(255, 255, 255, 0) 100%
-    );
+    background-image: linear-gradient(90deg, transparent, rgb(var(--surface) / 0.65), transparent);
     animation: shimmer 1.8s infinite;
     content: "";
   }
 
-  /* Subtle gradient utility for B2B surfaces */
-  .bg-gradient-subtle {
-    background-image: linear-gradient(
-      135deg,
-      rgba(248, 250, 252, 0.9) 0%,
-      rgba(255, 255, 255, 1) 50%,
-      rgba(238, 242, 255, 0.35) 100%
+  .pb-safe {
+    padding-bottom: max(1rem, env(safe-area-inset-bottom));
+  }
+}
+
+/*
+ * Stage, paper and the motion language built on them.
+ */
+@layer components {
+  /* Inside a stage the page colour is the stage colour; in dark the surfaces deepen with it. */
+  .on-stage {
+    --canvas: var(--stage);
+    color: rgb(var(--ink));
+  }
+
+  :root:not([data-theme="dark"]) .on-stage {
+    --line: 204 223 216;
+    --divider: 212 229 222;
+  }
+
+  [data-theme="dark"] .on-stage {
+    --surface: 14 37 33;
+    --surface-2: 22 50 44;
+    --well: 14 37 33;
+    --face: 14 37 33;
+    --frame: 40 68 61;
+    --elevated: 17 43 38;
+    --ink: 237 247 243;
+    --ink-2: 196 216 209;
+    --ink-3: 150 178 168;
+    --line: 40 68 61;
+    --line-strong: 106 139 129;
+    --divider: 33 57 51;
+    --brand: var(--signed);
+    --brand-hover: 122 232 184;
+    --brand-soft: 18 58 45;
+    --brand-ink: 148 232 196;
+    --on-brand: 4 28 19;
+    --accent: var(--unsigned);
+    --accent-soft: 62 37 24;
+    --accent-ink: 255 188 148;
+    --success: var(--signed);
+    --success-soft: 18 58 45;
+    --success-ink: 148 232 196;
+    --warning: var(--unsigned);
+    --warning-soft: 62 37 24;
+    --warning-ink: 255 188 148;
+    --chart-baseline: 128 156 146;
+    --chart-approved: var(--signed);
+    --chart-pending: var(--unsigned);
+    --shadow-color: 0 0 0;
+  }
+
+  .stage {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    background-color: rgb(var(--stage));
+    background-image:
+      radial-gradient(52rem 34rem at 94% -6%, rgb(var(--unsigned) / var(--glow-warm)), transparent 64%),
+      radial-gradient(46rem 40rem at -8% 88%, rgb(var(--signed) / var(--glow-cool)), transparent 66%),
+      radial-gradient(70rem 40rem at 64% 60%, rgb(var(--stage-2)), transparent 72%),
+      linear-gradient(168deg, rgb(var(--stage)) 12%, rgb(var(--stage-2)) 58%, rgb(var(--stage)) 100%);
+  }
+
+  /* Fine grain, so the long gradients do not band. */
+  .stage::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    opacity: 0.09;
+    background-image: var(--grain);
+  }
+
+  .paper {
+    background-color: rgb(var(--paper));
+    background-image:
+      radial-gradient(44rem 28rem at 100% 0%, rgb(var(--mint) / 0.1), transparent 70%),
+      radial-gradient(40rem 30rem at 0% 100%, rgb(var(--sun) / 0.07), transparent 70%);
+  }
+
+  /* The client's sheet of paper: stays paper-white in both themes. */
+  .slip {
+    border: 1px solid rgb(var(--slip-line));
+    background-color: rgb(var(--slip));
+    color: rgb(var(--slip-ink));
+  }
+
+  /* A sheet of paper coming up over the stage. */
+  .sheet {
+    position: relative;
+    z-index: 1;
+    margin-top: -1.75rem;
+    border-radius: 1.75rem 1.75rem 0 0;
+  }
+
+  /* Load sequence: CSS only, so it needs no JavaScript and shifts no layout. */
+  .line-mask {
+    display: block;
+    overflow: hidden;
+    padding-bottom: 0.12em;
+    margin-bottom: -0.12em;
+  }
+
+  .line-rise {
+    display: block;
+    animation: line-rise 760ms var(--ease-out) backwards;
+    animation-delay: var(--d, 0ms);
+  }
+
+  .rise {
+    animation: rise var(--dur-reveal) var(--ease-out) backwards;
+    animation-delay: var(--d, 0ms);
+  }
+
+  /* One slow pass of light across the hero, then it rests. */
+  .sweep {
+    animation: sweep 4.6s var(--ease-in-out) backwards;
+  }
+
+  /* Pointer depth: the variables come from usePointerVars and stay at 0 on touch screens. */
+  .depth {
+    transform: translate3d(
+      calc(var(--px, 0) * var(--depth, 8px)),
+      calc(var(--py, 0) * var(--depth, 8px)),
+      0
     );
   }
+
+  /* Primary call to action: a block with its arrow in a separate compartment. */
+  .cta {
+    --cta-bg: var(--brand);
+    --cta-fg: var(--on-brand);
+    --cta-wipe: var(--brand-hover);
+    position: relative;
+    isolation: isolate;
+    display: inline-flex;
+    min-height: 3.25rem;
+    align-items: stretch;
+    overflow: hidden;
+    border-radius: 8px;
+    background-color: rgb(var(--cta-bg));
+    color: rgb(var(--cta-fg));
+    font-weight: 600;
+    touch-action: manipulation;
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.22),
+      0 14px 28px -20px rgb(var(--cta-bg));
+    transition:
+      transform var(--dur-press) var(--ease-out),
+      box-shadow var(--dur-ui) var(--ease-out);
+  }
+
+  .cta::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background-color: rgb(var(--cta-wipe));
+    transform: scaleX(0);
+    transform-origin: left center;
+    transition: transform var(--dur-ui) var(--ease-out);
+  }
+
+  .cta-label {
+    display: flex;
+    flex: 1;
+    align-items: center;
+    justify-content: center;
+    padding: 0.625rem 1.25rem;
+  }
+
+  .cta-arrow {
+    display: grid;
+    width: 3.25rem;
+    flex-shrink: 0;
+    place-items: center;
+    overflow: hidden;
+    border-left: 1px solid rgb(var(--cta-fg) / 0.24);
+  }
+
+  .cta-arrow > svg {
+    grid-area: 1 / 1;
+    transition: transform var(--dur-ui) var(--ease-out);
+  }
+
+  .cta-arrow > svg + svg {
+    transform: translateX(-280%);
+  }
+
+  .cta:focus-visible::before,
+  .cta:active::before {
+    transform: scaleX(1);
+  }
+
+  .cta:focus-visible .cta-arrow > svg:first-child {
+    transform: translateX(280%);
+  }
+
+  .cta:focus-visible .cta-arrow > svg + svg {
+    transform: none;
+  }
+
+  .cta:active {
+    transform: translateY(2px);
+    box-shadow: inset 0 3px 10px rgb(0 0 0 / 0.28);
+  }
+
+  /* Secondary: corner marks that close into a full frame, like marking the boundary of a job. */
+  .cta-quiet {
+    --mark: rgb(var(--ink) / 0.6);
+    --corner: 12px;
+    display: inline-flex;
+    min-height: 3.25rem;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    padding: 0.625rem 1.25rem;
+    color: rgb(var(--ink));
+    font-weight: 600;
+    touch-action: manipulation;
+    background-image:
+      linear-gradient(var(--mark), var(--mark)), linear-gradient(var(--mark), var(--mark)),
+      linear-gradient(var(--mark), var(--mark)), linear-gradient(var(--mark), var(--mark)),
+      linear-gradient(var(--mark), var(--mark)), linear-gradient(var(--mark), var(--mark)),
+      linear-gradient(var(--mark), var(--mark)), linear-gradient(var(--mark), var(--mark));
+    background-repeat: no-repeat;
+    background-position: 0 0, 0 0, 100% 0, 100% 0, 0 100%, 0 100%, 100% 100%, 100% 100%;
+    background-size:
+      var(--corner) 1.5px, 1.5px var(--corner), var(--corner) 1.5px, 1.5px var(--corner),
+      var(--corner) 1.5px, 1.5px var(--corner), var(--corner) 1.5px, 1.5px var(--corner);
+    transition:
+      background-size var(--dur-ui) var(--ease-out),
+      background-color var(--dur-ui) var(--ease-out),
+      transform var(--dur-press) var(--ease-out);
+  }
+
+  .cta-quiet > svg {
+    transition: transform var(--dur-ui) var(--ease-out);
+  }
+
+  .cta-quiet:focus-visible {
+    background-size:
+      51% 1.5px, 1.5px 51%, 51% 1.5px, 1.5px 51%, 51% 1.5px, 1.5px 51%, 51% 1.5px, 1.5px 51%;
+  }
+
+  .cta-quiet:active {
+    transform: translateY(2px);
+    background-color: rgb(var(--ink) / 0.1);
+  }
+
+  @media (max-width: 359px) {
+    .cta-label {
+      padding-inline: 0.75rem;
+      font-size: 0.9375rem;
+    }
+
+    .cta-arrow {
+      width: 2.75rem;
+    }
+
+    .cta-quiet {
+      padding-inline: 0.75rem;
+      font-size: 0.9375rem;
+    }
+  }
+
+  /* The labels stay on one line wherever there is room for the buttons side by side. */
+  @media (min-width: 640px) {
+    .cta,
+    .cta-quiet {
+      white-space: nowrap;
+    }
+  }
+
+  @media (hover: hover) {
+    .cta:hover::before {
+      transform: scaleX(1);
+    }
+
+    .cta:hover .cta-arrow > svg:first-child {
+      transform: translateX(280%);
+    }
+
+    .cta:hover .cta-arrow > svg + svg {
+      transform: none;
+    }
+
+    .cta-quiet:hover {
+      background-color: rgb(var(--ink) / 0.06);
+      background-size:
+        51% 1.5px, 1.5px 51%, 51% 1.5px, 1.5px 51%, 51% 1.5px, 1.5px 51%, 51% 1.5px, 1.5px 51%;
+    }
+
+    .cta-quiet:hover > svg {
+      transform: translateY(3px);
+    }
+  }
+
+  /* Flashlight: a soft beam, and a layer that shows only where it falls. */
+  .beam {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background-image: radial-gradient(
+      26rem circle at var(--mx, 50%) var(--my, 45%),
+      rgb(var(--beam-core) / var(--beam-alpha)),
+      rgb(var(--unsigned) / 0.07) 40%,
+      transparent 70%
+    );
+  }
+
+  .beam-grid {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background-image:
+      linear-gradient(rgb(var(--signed) / var(--grid-alpha)) 1px, transparent 1px),
+      linear-gradient(90deg, rgb(var(--signed) / var(--grid-alpha)) 1px, transparent 1px);
+    background-size: 44px 44px;
+    mask-image: radial-gradient(19rem circle at var(--mx, 50%) var(--my, 45%), black, transparent 75%);
+  }
+
+  .beam-reveal {
+    mask-image: radial-gradient(22rem circle at var(--mx, 50%) var(--my, 45%), black 52%, transparent 84%);
+  }
+
+  [data-lit="all"] .beam-reveal {
+    mask-image: none;
+  }
+
+  [data-lit="all"] .beam-grid {
+    opacity: 0.45;
+    mask-image: none;
+  }
+
+  /* No pointer to aim with, or motion turned down: everything is simply lit. */
+  @media (hover: none), (prefers-reduced-motion: reduce) {
+    .beam-reveal {
+      mask-image: none;
+    }
+  }
+
+  /* Underline that draws from the left. */
+  .link-draw {
+    background-image: linear-gradient(currentColor, currentColor);
+    background-repeat: no-repeat;
+    background-position: 0 100%;
+    background-size: 0% 1px;
+    transition: background-size var(--dur-ui) var(--ease-out);
+  }
+
+  .link-draw:hover,
+  .link-draw:focus-visible {
+    background-size: 100% 1px;
+  }
+}
+
+/*
+ * Scroll reveal (see components/marketing/Reveal.tsx). Only elements still below the screen
+ * are ever hidden, and only once JavaScript runs, so content is never lost without it.
+ */
+/* The closing line draws itself as it is revealed. */
+.signed-off-part {
+  transform-origin: left center;
+  transition: transform 700ms var(--ease-out);
+}
+
+[data-reveal="hidden"] .signed-off-part {
+  transform: scaleX(0);
+}
+
+[data-reveal] {
+  transition: opacity 600ms var(--ease-out), transform 600ms var(--ease-out);
+}
+
+[data-reveal="hidden"] {
+  opacity: 0;
+  transform: translateY(22px);
+}
+
+@keyframes line-rise {
+  from {
+    transform: translateY(112%);
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+}
+
+@keyframes sweep {
+  from {
+    opacity: 0;
+    transform: translate3d(-22%, -12%, 0);
+  }
+}
+
+@keyframes enter {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+
+@keyframes grow-x {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+@keyframes grow-y {
+  from {
+    transform: scaleY(0);
+  }
+}
+
+@keyframes draw-stroke {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+
+@keyframes shimmer {
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+/* Theme change crossfade (View Transitions, where supported). */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 220ms;
 }
 
 /* Global Prefers-Reduced-Motion Reset */
@@ -98,6 +802,7 @@
   ::before,
   ::after {
     animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;

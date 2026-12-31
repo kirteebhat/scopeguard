@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useTransition } from "react";
+import React, { useState } from "react";
 import { Dialog, DialogFooter } from "@/components/ui/Dialog";
 import { Button } from "@/components/ui/Button";
 import { Input } from "@/components/ui/Input";
@@ -20,6 +20,7 @@ import {
 } from "lucide-react";
 import { sendProposalToClientAction } from "@/app/actions/proposal-emails";
 import { ProposalEmailPreviewModal } from "./ProposalEmailPreviewModal";
+import { usePendingAction } from "@/lib/use-pending-action";
 
 export interface SendProposalModalProps {
   isOpen: boolean;
@@ -74,7 +75,7 @@ export function SendProposalModal({
       : `attempt_${Date.now()}_${Math.random().toString(36).substring(2, 9)}`
   );
 
-  const [isPending, startTransition] = useTransition();
+  const [isPending, runAction] = usePendingAction();
   const [isPreviewOpen, setIsPreviewOpen] = useState(false);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [result, setResult] = useState<{
@@ -119,7 +120,7 @@ export function SendProposalModal({
       return;
     }
 
-    startTransition(async () => {
+    runAction(async () => {
       const res = await sendProposalToClientAction({
         changeRequestId,
         recipientEmail: recipientEmail.trim(),
@@ -173,36 +174,36 @@ export function SendProposalModal({
           /* Result view after sending */
           <div className="space-y-5 pt-2 pb-2">
             {result.status === "sent" ? (
-              <div className="p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-900 text-xs flex items-start gap-3">
-                <CheckCircle2 className="w-5 h-5 text-emerald-600 shrink-0 mt-0.5" />
+              <div className="p-4 rounded-xl bg-success-soft border border-success/25 text-success-ink text-xs flex items-start gap-3">
+                <CheckCircle2 aria-hidden="true" className="w-5 h-5 text-success shrink-0 mt-0.5" />
                 <div className="space-y-1">
-                  <strong className="text-sm font-semibold text-emerald-950 block">
+                  <strong className="text-sm font-semibold text-success-ink block">
                     Proposal Email Dispatched
                   </strong>
-                  <p className="text-emerald-800 leading-relaxed">{result.message}</p>
-                  <p className="text-[11px] text-emerald-700 pt-1">
+                  <p className="text-success-ink leading-relaxed">{result.message}</p>
+                  <p className="text-xs text-success-ink pt-1">
                     Your client received an email with proposal summary details and a direct sign-off button.
                   </p>
                 </div>
               </div>
             ) : result.status === "not_configured" ? (
-              <div className="p-4 rounded-xl bg-amber-50 border border-amber-200 text-amber-900 text-xs flex items-start gap-3">
-                <AlertTriangle className="w-5 h-5 text-amber-600 shrink-0 mt-0.5" />
+              <div className="p-4 rounded-xl bg-warning-soft border border-warning/25 text-warning-ink text-xs flex items-start gap-3">
+                <AlertTriangle aria-hidden="true" className="w-5 h-5 text-warning-ink shrink-0 mt-0.5" />
                 <div className="space-y-1">
-                  <strong className="text-sm font-semibold text-amber-950 block">
+                  <strong className="text-sm font-semibold text-warning-ink block">
                     Email Service Not Configured
                   </strong>
-                  <p className="text-amber-800 leading-relaxed">{result.message}</p>
+                  <p className="text-warning-ink leading-relaxed">{result.message}</p>
                 </div>
               </div>
             ) : (
-              <div className="p-4 rounded-xl bg-rose-50 border border-rose-200 text-rose-900 text-xs flex items-start gap-3">
-                <AlertCircle className="w-5 h-5 text-rose-600 shrink-0 mt-0.5" />
+              <div className="p-4 rounded-xl bg-danger-soft border border-danger/25 text-danger-ink text-xs flex items-start gap-3">
+                <AlertCircle aria-hidden="true" className="w-5 h-5 text-danger shrink-0 mt-0.5" />
                 <div className="space-y-1">
-                  <strong className="text-sm font-semibold text-rose-950 block">
+                  <strong className="text-sm font-semibold text-danger-ink block">
                     Delivery Attempt Encountered an Issue
                   </strong>
-                  <p className="text-rose-800 leading-relaxed">{result.message}</p>
+                  <p className="text-danger-ink leading-relaxed">{result.message}</p>
                 </div>
               </div>
             )}
@@ -210,28 +211,27 @@ export function SendProposalModal({
             {/* Direct Approval Link */}
             {result.shareUrl && (
               <div className="space-y-1.5 pt-1">
-                <label className="text-xs font-semibold text-slate-800 block">
+                <label className="text-xs font-semibold text-ink block">
                   Client Approval Link (Active)
                 </label>
                 <div className="flex items-center gap-2">
                   <Input
                     readOnly
                     value={result.shareUrl}
-                    className="text-xs font-mono bg-slate-50 select-all"
+                    className="text-xs font-mono bg-surface-2/60 select-all"
                     onFocus={(e) => e.target.select()}
                   />
                   <Button
                     type="button"
-                    variant={copied ? "primary" : "secondary"}
+                    variant={copied ? "accent" : "secondary"}
                     onClick={handleCopyLink}
                     leftIcon={
                       copied ? (
-                        <Check className="w-3.5 h-3.5 text-emerald-400" />
+                        <Check aria-hidden="true" className="w-3.5 h-3.5" />
                       ) : (
-                        <Copy className="w-3.5 h-3.5" />
+                        <Copy aria-hidden="true" className="w-3.5 h-3.5" />
                       )
                     }
-                    className={copied ? "bg-emerald-700 hover:bg-emerald-800" : ""}
                   >
                     {copied ? "Copied" : "Copy"}
                   </Button>
@@ -250,10 +250,10 @@ export function SendProposalModal({
           <form onSubmit={handleSubmit} className="space-y-4 pt-1">
             {/* Warning if regenerating link */}
             {mode === "regenerate_link" && (
-              <div className="p-3.5 rounded-xl bg-amber-50 border border-amber-200 text-amber-900 text-xs flex items-start gap-2.5">
-                <ShieldAlert className="w-4 h-4 text-amber-600 shrink-0 mt-0.5" />
+              <div className="p-3.5 rounded-xl bg-warning-soft border border-warning/25 text-warning-ink text-xs flex items-start gap-2.5">
+                <ShieldAlert aria-hidden="true" className="w-4 h-4 text-warning-ink shrink-0 mt-0.5" />
                 <div className="leading-relaxed">
-                  <strong className="font-semibold block text-amber-950 mb-0.5">
+                  <strong className="font-semibold block text-warning-ink mb-0.5">
                     Revocation Warning
                   </strong>
                   Sending this proposal email generates a fresh approval link and immediately revokes
@@ -265,16 +265,16 @@ export function SendProposalModal({
             {errorMessage && (
               <div
                 role="alert"
-                className="p-3 rounded-lg bg-rose-50 border border-rose-200 text-rose-800 text-xs flex items-center gap-2"
+                className="p-3 rounded-lg bg-danger-soft border border-danger/25 text-danger-ink text-xs flex items-center gap-2"
               >
-                <AlertCircle className="w-4 h-4 shrink-0 text-rose-600" />
+                <AlertCircle aria-hidden="true" className="w-4 h-4 shrink-0 text-danger" />
                 <span>{errorMessage}</span>
               </div>
             )}
 
             {/* Recipient Details */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              <FormField label="Client Recipient Email" required>
+              <FormField htmlFor="proposalRecipientEmailInput" label="Client Recipient Email" required>
                 <Input
                   type="email"
                   value={recipientEmail}
@@ -286,7 +286,7 @@ export function SendProposalModal({
                 />
               </FormField>
 
-              <FormField label="Client Contact Name" hint="Optional greeting">
+              <FormField htmlFor="proposalRecipientNameInput" label="Client Contact Name" hint="Optional greeting">
                 <Input
                   type="text"
                   value={recipientName}
@@ -299,24 +299,24 @@ export function SendProposalModal({
             </div>
 
             {/* Proposal Snapshot Summary */}
-            <div className="p-3 bg-slate-50 rounded-xl border border-slate-200/80 text-xs space-y-1.5">
-              <div className="flex items-center justify-between font-semibold text-slate-800">
+            <div className="p-3 bg-surface-2/60 rounded-xl border border-line/80 text-xs space-y-1.5">
+              <div className="flex items-center justify-between font-semibold text-ink">
                 <span className="truncate max-w-[280px]">{changeRequestTitle}</span>
-                <span className="text-emerald-700 font-bold">{additionalCostFormatted} {currency}</span>
+                <span className="text-success-ink font-bold">{additionalCostFormatted} {currency}</span>
               </div>
-              <p className="text-[11px] text-slate-500 line-clamp-2 leading-relaxed">
+              <p className="text-xs text-ink-2 line-clamp-2 leading-relaxed">
                 {changeRequestDescription}
               </p>
               {proposedDeadline && (
-                <div className="pt-1 text-[11px] text-slate-600 flex items-center gap-1.5 border-t border-slate-200/60">
-                  <Clock className="w-3.5 h-3.5 text-indigo-600" />
+                <div className="pt-1 text-xs text-ink-2 flex items-center gap-1.5 border-t border-line/60">
+                  <Clock aria-hidden="true" className="w-3.5 h-3.5 text-brand" />
                   <span>Proposed deadline: {proposedDeadline}</span>
                 </div>
               )}
             </div>
 
             {/* Personal Note */}
-            <FormField
+            <FormField htmlFor="proposalPersonalNoteInput"
               label="Personal Note to Client"
               hint={`${charsRemaining} characters left`}
             >
@@ -329,15 +329,15 @@ export function SendProposalModal({
                 maxLength={maxNoteLength}
                 id="proposalPersonalNoteInput"
               />
-              <p className="text-[11px] text-slate-400 mt-1">
+              <p className="text-xs text-ink-3 mt-1">
                 This note will be prominently highlighted at the top of the client&apos;s email.
                 Internal notes are never included.
               </p>
             </FormField>
 
             {/* Preferences */}
-            <div className="space-y-2 pt-1 border-t border-slate-100">
-              <label className="flex items-center gap-2.5 text-xs text-slate-700 cursor-pointer">
+            <div className="space-y-2 pt-1 border-t border-divider">
+              <label className="flex items-center gap-2.5 text-xs text-ink-2 cursor-pointer">
                 <Checkbox
                   checked={sendCopyToMe}
                   onCheckedChange={(checked) => setSendCopyToMe(!!checked)}
@@ -346,7 +346,7 @@ export function SendProposalModal({
                 <span>Send a confirmation copy to my email</span>
               </label>
 
-              <label className="flex items-center gap-2.5 text-xs text-slate-700 cursor-pointer">
+              <label className="flex items-center gap-2.5 text-xs text-ink-2 cursor-pointer">
                 <Checkbox
                   checked={saveAsProjectContact}
                   onCheckedChange={(checked) => setSaveAsProjectContact(!!checked)}
@@ -363,7 +363,7 @@ export function SendProposalModal({
                 size="sm"
                 onClick={() => setIsPreviewOpen(true)}
                 disabled={isPending}
-                leftIcon={<Eye className="w-3.5 h-3.5 text-indigo-600" />}
+                leftIcon={<Eye aria-hidden="true" className="w-3.5 h-3.5 text-brand" />}
                 id="previewProposalEmailButton"
               >
                 Preview Email
@@ -383,7 +383,7 @@ export function SendProposalModal({
                   variant="primary"
                   isLoading={isPending}
                   disabled={isPending || !recipientEmail.trim()}
-                  leftIcon={<Send className="w-3.5 h-3.5" />}
+                  leftIcon={<Send aria-hidden="true" className="w-3.5 h-3.5" />}
                   id="confirmSendProposalButton"
                 >
                   Send Proposal

@@ -1,9 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
-import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { motion, useReducedMotion } from "motion/react";
 import type { ChangeRequestDetail } from "@/lib/data/change-requests";
 import { formatMinorToCurrency } from "@/lib/domain/money";
 import { ProposalPreviewModal } from "./ProposalPreviewModal";
@@ -15,14 +13,13 @@ import {
   withdrawChangeRequestAction,
 } from "@/app/actions/change-requests";
 import { Button } from "@/components/ui/Button";
+import { PageHeader } from "@/components/ui/PageHeader";
 import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/Card";
 import { Badge } from "@/components/ui/Badge";
 import { Dialog, DialogFooter } from "@/components/ui/Dialog";
 import {
   Lock,
-  DollarSign,
   Eye,
-  ArrowLeft,
   History,
   Link2,
   Edit3,
@@ -31,7 +28,6 @@ import {
   CheckCircle2,
   Calendar,
   User,
-  Compass,
   Send,
 } from "lucide-react";
 
@@ -39,6 +35,8 @@ import { ActivityFeed } from "@/components/activity/ActivityFeed";
 import type { ActivityLogItem } from "@/lib/data/activity";
 import { SendProposalModal } from "./SendProposalModal";
 import { ProposalEmailHistory } from "./ProposalEmailHistory";
+import { endSentence } from "@/lib/utils";
+import { useFollowUps } from "@/lib/use-pending-action";
 
 interface ChangeRequestReadOnlyDetailProps {
   changeRequest: ChangeRequestDetail;
@@ -52,6 +50,12 @@ export function ChangeRequestReadOnlyDetail({
   activities,
 }: ChangeRequestReadOnlyDetailProps) {
   const router = useRouter();
+  const followUp = useFollowUps();
+  /** A refresh that also reaches the screen in production (see lib/use-pending-action). */
+  const refreshPage = () => {
+    router.refresh();
+    followUp();
+  };
   const [isPreviewOpen, setIsPreviewOpen] = useState(false);
   const [isSendModalOpen, setIsSendModalOpen] = useState(false);
   const [isRegenerating, setIsRegenerating] = useState(false);
@@ -69,7 +73,6 @@ export function ChangeRequestReadOnlyDetail({
   } | null>(null);
 
   const { project, versions } = changeRequest;
-  const shouldReduceMotion = useReducedMotion();
 
   const formattedCost = formatMinorToCurrency(changeRequest.costMinor, project.currency);
   const formattedRate = changeRequest.hourlyRateMinor
@@ -187,7 +190,7 @@ export function ChangeRequestReadOnlyDetail({
         return;
       }
       setShowReviseConfirm(false);
-      router.refresh();
+      refreshPage();
     } catch (err: unknown) {
       const errorMsg =
         err instanceof Error ? err.message : "Failed to revise proposal";
@@ -208,7 +211,7 @@ export function ChangeRequestReadOnlyDetail({
         return;
       }
       setShowWithdrawConfirm(false);
-      router.refresh();
+      refreshPage();
     } catch (err: unknown) {
       const errorMsg =
         err instanceof Error ? err.message : "Failed to withdraw proposal";
@@ -220,26 +223,23 @@ export function ChangeRequestReadOnlyDetail({
 
   return (
     <div className="space-y-6">
-      {/* Navigation header */}
-      <div className="flex items-center justify-between">
-        <Link href={`/projects/${project.id}/changes`}>
-          <Button variant="ghost" size="sm" leftIcon={<ArrowLeft className="w-4 h-4" />}>
-            Back to Change Requests
-          </Button>
-        </Link>
-        <div className="flex items-center gap-2">
-          {getStatusBadge()}
+      <PageHeader
+        backHref={`/projects/${project.id}/changes`}
+        backLabel="Back to Change Requests"
+        title={changeRequest.title}
+        badge={getStatusBadge()}
+        description={endSentence(`${project.name}, for ${project.clientName}`)}
+        actions={
           <Button
-            variant="secondary"
-            size="sm"
-            leftIcon={<Eye className="w-4 h-4" />}
+            variant="outline"
+            leftIcon={<Eye className="w-4 h-4" aria-hidden="true" />}
             onClick={() => setIsPreviewOpen(true)}
             id="viewClientProposalButton"
           >
             Preview Client View
           </Button>
-        </div>
-      </div>
+        }
+      />
 
       {/* Workflow Status Stepper */}
       <ChangeRequestStatusStepper
@@ -253,75 +253,63 @@ export function ChangeRequestReadOnlyDetail({
       {errorMessage && (
         <div
           role="alert"
-          className="p-3.5 rounded-xl bg-rose-50 border border-rose-200 text-rose-800 text-xs flex items-center justify-between"
+          className="p-3.5 rounded-xl bg-danger-soft border border-danger/25 text-danger-ink text-xs flex items-center justify-between"
         >
           <span>{errorMessage}</span>
           <button
             type="button"
             onClick={() => setErrorMessage(null)}
-            className="text-rose-500 hover:text-rose-700 font-bold ml-2"
+            className="text-danger hover:text-danger-ink font-bold ml-2"
           >
             ✕
           </button>
         </div>
       )}
 
-      {/* Contextual Next Action Callout */}
-      {nextAction && (
-        <div className="p-4 rounded-xl bg-gradient-to-r from-indigo-50/80 via-white to-indigo-50/40 border border-indigo-100 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-2xs">
-          <div className="flex items-start gap-3">
-            <div className="w-8 h-8 rounded-lg bg-indigo-600 text-white flex items-center justify-center shrink-0 mt-0.5">
-              <Compass className="w-4 h-4" />
-            </div>
-            <div>
-              <div className="flex items-center gap-2">
-                <span className="text-[10px] font-bold uppercase tracking-wider text-indigo-600 bg-indigo-100/70 px-2 py-0.5 rounded-full">
-                  {nextAction.badge}
-                </span>
-                <h3 className="text-xs font-bold text-slate-900">{nextAction.title}</h3>
+      {/* Where the request stands, and what to do about it */}
+      {(banner || nextAction) && (
+        <div className="panel overflow-hidden">
+          {banner && (
+            <div role="status" className="flex items-start gap-3.5 p-5 sm:px-6">
+              <span aria-hidden="true" className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-deep text-on-deep">
+                <Lock aria-hidden="true" className="h-4 w-4" />
+              </span>
+              <div>
+                <p className="text-base font-bold text-ink">{banner.title}</p>
+                <p className="mt-0.5 max-w-3xl text-sm leading-relaxed text-ink-2">{banner.text}</p>
               </div>
-              <p className="text-xs text-slate-600 mt-0.5 leading-relaxed">
-                {nextAction.text}
-              </p>
             </div>
-          </div>
-        </div>
-      )}
-
-      {/* State banner */}
-      {banner && (
-        <div
-          role="status"
-          className="p-4 rounded-xl bg-slate-900 text-white flex items-start gap-3 shadow-xs"
-        >
-          <Lock className="w-5 h-5 text-amber-400 shrink-0 mt-0.5" />
-          <div className="text-xs">
-            <strong className="text-amber-300 block font-semibold mb-0.5">{banner.title}</strong>
-            <p className="text-slate-300 leading-relaxed">{banner.text}</p>
-          </div>
+          )}
+          {nextAction && (
+            <div className="border-t border-divider bg-brand-soft/50 px-5 py-4 sm:px-6">
+              <p className="text-xs font-semibold text-brand-ink">{nextAction.badge}</p>
+              <h2 className="text-sm font-semibold text-ink">{nextAction.title}</h2>
+              <p className="mt-0.5 max-w-3xl text-sm text-ink-2">{nextAction.text}</p>
+            </div>
+          )}
         </div>
       )}
 
       {/* Workflow Action Bar (governed by state machine) */}
       {changeRequest.status === "pending_approval" && (
         <div
-          className="p-4 rounded-2xl bg-white border border-slate-200/90 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-3"
+          className="panel flex flex-col gap-4 p-5 sm:px-6"
           id="pendingWorkflowBar"
         >
           <div>
             <div className="flex items-center gap-2 flex-wrap">
-              <h3 className="text-xs font-bold text-slate-900">
+              <h2 className="headline text-base text-ink">
                 Proposal Decision Pending (Version {changeRequest.currentVersion || 1})
-              </h3>
+              </h2>
               <Badge variant="pending">Active Client Token</Badge>
             </div>
-            <p className="text-[11px] text-slate-500 mt-0.5">
+            <p className="text-sm text-ink-2 mt-0.5">
               Client approval link is active. If needed, you can revoke and generate a new link or revise back to draft.
             </p>
           </div>
 
           {userRole === "member" ? (
-            <span className="text-xs text-slate-400 italic">
+            <span className="text-xs text-ink-3 italic">
               Only workspace owners and managers can revise, withdraw, or regenerate links.
             </span>
           ) : (
@@ -332,7 +320,7 @@ export function ChangeRequestReadOnlyDetail({
                 size="sm"
                 onClick={() => setIsSendModalOpen(true)}
                 disabled={isRegenerating || isRevising || isWithdrawing}
-                leftIcon={<Send className="w-3.5 h-3.5" />}
+                leftIcon={<Send aria-hidden="true" className="w-3.5 h-3.5" />}
                 id="sendProposalToClientButton"
               >
                 Send to Client
@@ -345,7 +333,7 @@ export function ChangeRequestReadOnlyDetail({
                 onClick={handleRegenerateLink}
                 isLoading={isRegenerating}
                 disabled={isRegenerating || isRevising || isWithdrawing}
-                leftIcon={<Link2 className="w-3.5 h-3.5 text-indigo-600" />}
+                leftIcon={<Link2 aria-hidden="true" className="w-3.5 h-3.5 text-brand" />}
                 id="regenerateApprovalLinkButton"
               >
                 Revoke & Generate New Link
@@ -357,7 +345,7 @@ export function ChangeRequestReadOnlyDetail({
                 size="sm"
                 onClick={() => setShowReviseConfirm(true)}
                 disabled={isRegenerating || isRevising || isWithdrawing}
-                leftIcon={<Edit3 className="w-3.5 h-3.5 text-amber-600" />}
+                leftIcon={<Edit3 aria-hidden="true" className="w-3.5 h-3.5 text-warning-ink" />}
                 id="reviseProposalButton"
               >
                 Revise Proposal
@@ -369,8 +357,8 @@ export function ChangeRequestReadOnlyDetail({
                 size="sm"
                 onClick={() => setShowWithdrawConfirm(true)}
                 disabled={isRegenerating || isRevising || isWithdrawing}
-                leftIcon={<XCircle className="w-3.5 h-3.5 text-rose-600" />}
-                className="hover:text-rose-700 hover:border-rose-300"
+                leftIcon={<XCircle aria-hidden="true" className="w-3.5 h-3.5 text-danger" />}
+                className="hover:text-danger-ink hover:border-danger/45"
                 id="withdrawProposalButton"
               >
                 Withdraw Proposal
@@ -381,31 +369,25 @@ export function ChangeRequestReadOnlyDetail({
       )}
 
       {/* Main Grid */}
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+      <div className="grid grid-cols-1 items-start gap-5 xl:grid-cols-3">
         {/* Left Column: Scope Details & Version History */}
-        <div className="lg:col-span-2 space-y-6">
+        <div className="min-w-0 space-y-5 xl:col-span-2">
           <Card>
             <CardHeader>
-              <CardTitle className="text-lg font-bold text-slate-900">
-                {changeRequest.title}
-              </CardTitle>
+              <CardTitle>Proposal details</CardTitle>
             </CardHeader>
-            <CardContent className="space-y-4 text-xs">
+            <CardContent className="space-y-6">
               <div>
-                <span className="text-[11px] font-semibold text-slate-500 uppercase tracking-wider block mb-1">
-                  Scope Description
-                </span>
-                <p className="p-3 rounded-lg bg-slate-50 text-slate-700 whitespace-pre-wrap border border-slate-200/60 leading-relaxed">
+                <h3 className="text-xs font-semibold text-ink-3">Scope Description</h3>
+                <p className="mt-1.5 max-w-prose whitespace-pre-wrap break-words text-base leading-relaxed text-ink">
                   {changeRequest.description}
                 </p>
               </div>
 
               {changeRequest.reason && (
                 <div>
-                  <span className="text-[11px] font-semibold text-slate-500 uppercase tracking-wider block mb-1">
-                    Reason for Adjustment
-                  </span>
-                  <p className="p-3 rounded-lg bg-slate-50 text-slate-700 border border-slate-200/60">
+                  <h3 className="text-xs font-semibold text-ink-3">Reason for Adjustment</h3>
+                  <p className="mt-1.5 max-w-prose break-words text-sm leading-relaxed text-ink-2">
                     {changeRequest.reason}
                   </p>
                 </div>
@@ -413,27 +395,21 @@ export function ChangeRequestReadOnlyDetail({
 
               {changeRequest.deliverableTitle && (
                 <div>
-                  <span className="text-[11px] font-semibold text-slate-500 uppercase tracking-wider block mb-1">
-                    Affected Milestone Deliverable
-                  </span>
-                  <div className="p-2.5 rounded-lg bg-indigo-50 border border-indigo-100 text-indigo-900 font-medium">
+                  <h3 className="text-xs font-semibold text-ink-3">Affected Milestone Deliverable</h3>
+                  <p className="mt-1.5 inline-block rounded-lg bg-brand-soft px-3 py-1.5 text-sm font-semibold text-brand-ink">
                     {changeRequest.deliverableTitle}
-                  </div>
+                  </p>
                 </div>
               )}
 
               {changeRequest.internalNotes && (
-                <div className="pt-2">
-                  <div className="p-3 rounded-lg bg-amber-50/50 border border-amber-200/60">
-                    <div className="flex items-center gap-1.5 text-amber-900 font-semibold mb-1">
-                      <Lock className="w-3.5 h-3.5 text-amber-600" />
-                      <span>Internal Agency Notes</span>
-                      <span className="text-[10px] text-amber-700 font-normal">
-                        (Never visible to client)
-                      </span>
-                    </div>
-                    <p className="text-slate-700 whitespace-pre-wrap">{changeRequest.internalNotes}</p>
-                  </div>
+                <div className="rounded-xl border border-dashed border-warning/50 bg-warning-soft/50 p-4">
+                  <p className="flex flex-wrap items-center gap-1.5 text-sm font-semibold text-warning-ink">
+                    <Lock className="h-4 w-4" aria-hidden="true" />
+                    <span>Internal Agency Notes</span>
+                    <span className="text-xs font-normal">(Never visible to client)</span>
+                  </p>
+                  <p className="mt-1.5 whitespace-pre-wrap break-words text-sm text-ink">{changeRequest.internalNotes}</p>
                 </div>
               )}
             </CardContent>
@@ -443,8 +419,8 @@ export function ChangeRequestReadOnlyDetail({
           {versions.length > 0 && (
             <Card id="versionHistoryCard">
               <CardHeader>
-                <CardTitle className="text-sm font-semibold text-slate-900 flex items-center gap-2">
-                  <History className="w-4 h-4 text-indigo-600" />
+                <CardTitle className="text-sm font-semibold text-ink flex items-center gap-2">
+                  <History aria-hidden="true" className="w-4 h-4 text-brand" />
                   Version History Timeline
                 </CardTitle>
               </CardHeader>
@@ -455,16 +431,14 @@ export function ChangeRequestReadOnlyDetail({
                     changeRequest.status === "pending_approval" && isCurrent;
 
                   return (
-                    <motion.div
+                    <div
                       key={ver.id}
-                      initial={shouldReduceMotion ? false : { opacity: 0, y: 8 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      transition={{ duration: 0.2, delay: idx * 0.04, ease: "easeOut" }}
-                      className="p-3.5 rounded-xl bg-slate-50/80 border border-slate-200/80 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs"
+                      style={{ "--i": idx } as React.CSSProperties}
+                      className="enter flex flex-col justify-between gap-3 rounded-xl border border-line bg-surface-2/40 p-4 text-xs sm:flex-row sm:items-center"
                     >
                       <div className="space-y-1">
                         <div className="flex items-center gap-2">
-                          <span className="font-bold text-slate-900">
+                          <span className="font-bold text-ink">
                             Version {ver.versionNumber}
                           </span>
 
@@ -482,26 +456,26 @@ export function ChangeRequestReadOnlyDetail({
                             <Badge variant="pending">Awaiting Client Sign-off</Badge>
                           )}
                           {!ver.decision && !isPendingVer && (
-                            <Badge variant="default" className="text-slate-500 bg-slate-200">
+                            <Badge variant="default" className="text-ink-2 bg-line">
                               Superseded / Revoked
                             </Badge>
                           )}
                         </div>
 
-                        <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] text-slate-500">
-                          <span className="flex items-center gap-1">
-                            <Calendar className="w-3 h-3" />
+                        <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-ink-2">
+                          <span className="flex items-center gap-1" suppressHydrationWarning>
+                            <Calendar aria-hidden="true" className="w-3 h-3" />
                             Published {new Date(ver.createdAt).toLocaleDateString()}
                           </span>
                           {ver.publisherName && (
                             <span className="flex items-center gap-1">
-                              <User className="w-3 h-3" />
+                              <User aria-hidden="true" className="w-3 h-3" />
                               By {ver.publisherName}
                             </span>
                           )}
                           {ver.decidedAt && (
-                            <span className="flex items-center gap-1 text-slate-600">
-                              <CheckCircle2 className="w-3 h-3 text-emerald-600" />
+                            <span className="flex items-center gap-1 text-ink-2" suppressHydrationWarning>
+                              <CheckCircle2 aria-hidden="true" className="w-3 h-3 text-success" />
                               Decided {new Date(ver.decidedAt).toLocaleDateString()}
                             </span>
                           )}
@@ -509,14 +483,14 @@ export function ChangeRequestReadOnlyDetail({
                       </div>
 
                       <div className="text-left sm:text-right shrink-0">
-                        <span className="font-bold text-slate-900 block text-sm">
+                        <span className="font-bold text-ink block text-sm">
                           {formatMinorToCurrency(ver.costMinor, ver.currency)}
                         </span>
-                        <span className="text-[11px] text-slate-500">
+                        <span className="text-xs text-ink-2">
                           {ver.proposedDeadline ? `Due ${ver.proposedDeadline}` : "No deadline shift"}
                         </span>
                       </div>
-                    </motion.div>
+                    </div>
                   );
                 })}
               </CardContent>
@@ -524,49 +498,43 @@ export function ChangeRequestReadOnlyDetail({
           )}
         </div>
 
-        {/* Right Column: Agreed Terms Summary */}
-        <div className="space-y-6">
+        {/* Right Column: Terms Summary */}
+        <div className="min-w-0 space-y-5">
           <Card>
             <CardHeader>
-              <CardTitle className="text-sm font-semibold text-slate-900 flex items-center gap-2">
-                <DollarSign className="w-4 h-4 text-emerald-600" />
-                Agreed Terms Summary
+              <CardTitle>
+                {changeRequest.status === "approved" ? "Agreed Terms Summary" : "Terms Summary"}
               </CardTitle>
             </CardHeader>
-            <CardContent className="space-y-3 text-xs">
-              <div className="flex justify-between items-center py-1.5 border-b border-slate-100">
-                <span className="text-slate-500">Pricing Method:</span>
-                <span className="font-semibold text-slate-800 capitalize">
-                  {changeRequest.pricingMethod}
-                </span>
-              </div>
-
-              {changeRequest.pricingMethod === "hourly" && (
-                <>
-                  <div className="flex justify-between items-center py-1.5 border-b border-slate-100">
-                    <span className="text-slate-500">Estimated Effort:</span>
-                    <span className="font-semibold text-slate-800">
-                      {changeRequest.estimatedHours} hours
-                    </span>
-                  </div>
-                  <div className="flex justify-between items-center py-1.5 border-b border-slate-100">
-                    <span className="text-slate-500">Hourly Rate:</span>
-                    <span className="font-semibold text-slate-800">{formattedRate}</span>
-                  </div>
-                </>
-              )}
-
-              <div className="flex justify-between items-center py-1.5 border-b border-slate-100">
-                <span className="text-slate-500">Total Additional Cost:</span>
-                <span className="text-base font-bold text-indigo-950">{formattedCost}</span>
-              </div>
-
-              <div className="flex justify-between items-center py-1.5 border-b border-slate-100">
-                <span className="text-slate-500">Target Deadline:</span>
-                <span className="font-semibold text-slate-800">
-                  {changeRequest.proposedDeadline || project.originalDeadline}
-                </span>
-              </div>
+            <CardContent>
+              <p className="text-sm text-ink-2">Total Additional Cost:</p>
+              <p className="text-4xl font-medium tracking-[-0.03em] tabular-nums text-ink">
+                {formattedCost}
+              </p>
+              <dl className="mt-5 divide-y divide-divider border-t border-divider text-sm">
+                <div className="flex justify-between gap-4 py-2.5">
+                  <dt className="text-ink-2">Pricing Method:</dt>
+                  <dd className="font-semibold capitalize text-ink">{changeRequest.pricingMethod}</dd>
+                </div>
+                {changeRequest.pricingMethod === "hourly" && (
+                  <>
+                    <div className="flex justify-between gap-4 py-2.5">
+                      <dt className="text-ink-2">Estimated Effort:</dt>
+                      <dd className="font-semibold text-ink">{changeRequest.estimatedHours} hours</dd>
+                    </div>
+                    <div className="flex justify-between gap-4 py-2.5">
+                      <dt className="text-ink-2">Hourly Rate:</dt>
+                      <dd className="font-semibold tabular-nums text-ink">{formattedRate}</dd>
+                    </div>
+                  </>
+                )}
+                <div className="flex justify-between gap-4 py-2.5">
+                  <dt className="text-ink-2">Target Deadline:</dt>
+                  <dd className="font-semibold tabular-nums text-ink">
+                    {changeRequest.proposedDeadline || project.originalDeadline}
+                  </dd>
+                </div>
+              </dl>
             </CardContent>
           </Card>
 
@@ -631,7 +599,7 @@ export function ChangeRequestReadOnlyDetail({
         title="Revise Proposal?"
         description="Reverting this proposal to draft will revoke the active client approval link."
       >
-        <div className="space-y-3 text-xs text-slate-600">
+        <div className="space-y-3 text-xs text-ink-2">
           <p>
             Any client attempting to access the existing sign-off link will see that it has
             been revoked.
@@ -670,9 +638,9 @@ export function ChangeRequestReadOnlyDetail({
         title="Withdraw Proposal?"
         description="Withdrawing is a terminal action and cannot be reversed."
       >
-        <div className="space-y-3 text-xs text-slate-600">
-          <div className="p-3 rounded-lg bg-rose-50 border border-rose-200/80 text-rose-900 flex items-start gap-2">
-            <AlertTriangle className="w-4 h-4 text-rose-600 shrink-0 mt-0.5" />
+        <div className="space-y-3 text-xs text-ink-2">
+          <div className="p-3 rounded-lg bg-danger-soft border border-danger/25 text-danger-ink flex items-start gap-2">
+            <AlertTriangle aria-hidden="true" className="w-4 h-4 text-danger shrink-0 mt-0.5" />
             <span>
               All active client links will be permanently revoked immediately. This proposal
               will be marked as withdrawn and cannot be reopened.
@@ -719,7 +687,7 @@ export function ChangeRequestReadOnlyDetail({
         defaultRecipientName={project.clientContactName}
         mode="regenerate_link"
         onSuccess={() => {
-          router.refresh();
+          refreshPage();
         }}
       />
     </div>

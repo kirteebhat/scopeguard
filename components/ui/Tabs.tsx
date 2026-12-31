@@ -46,7 +46,7 @@ export function TabsList({
     <div
       role="tablist"
       className={cn(
-        "inline-flex items-center gap-1 p-1 bg-slate-100 rounded-xl border border-slate-200/80 text-slate-600 text-xs font-medium",
+        "inline-flex max-w-full items-center gap-1 overflow-x-auto p-1 bg-surface-2 rounded-xl text-ink-2 text-sm font-medium",
         className
       )}
     >
@@ -85,10 +85,10 @@ export function TabTrigger({
       disabled={disabled}
       onClick={() => context.setActiveTab(value)}
       className={cn(
-        "relative px-3.5 py-1.5 rounded-lg font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-600 select-none z-10",
+        "relative min-h-9 whitespace-nowrap px-4 py-1.5 rounded-md font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand select-none z-10",
         isActive
-          ? "text-slate-900 font-semibold"
-          : "text-slate-600 hover:text-slate-900",
+          ? "text-canvas"
+          : "text-ink-2 hover:text-ink",
         disabled && "opacity-50 cursor-not-allowed",
         className
       )}
@@ -101,7 +101,7 @@ export function TabTrigger({
               ? { duration: 0 }
               : { type: "spring", stiffness: 400, damping: 30 }
           }
-          className="absolute inset-0 bg-white rounded-lg shadow-xs z-[-1] border border-slate-200/60"
+          className="absolute inset-0 bg-ink rounded-md z-[-1]"
         />
       )}
       <span className="relative z-10">{children}</span>
@@ -128,7 +128,7 @@ export function TabContent({ value, children, className }: TabContentProps) {
   return (
     <motion.div
       role="tabpanel"
-      initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: 4 }}
+      initial={{ opacity: 0, y: 4 }}
       animate={{ opacity: 1, y: 0 }}
       exit={{ opacity: 0, y: 4 }}
       transition={{ duration: shouldReduceMotion ? 0 : 0.18, ease: "easeOut" }}

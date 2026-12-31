@@ -31,11 +31,11 @@ export function FormField({
       )}
       {children}
       {hint && !error && (
-        <p className="text-xs text-slate-500">{hint}</p>
+        <p className="text-xs text-ink-2 leading-relaxed">{hint}</p>
       )}
       {error && (
-        <div className="flex items-center gap-1.5 text-xs text-rose-600 font-medium" role="alert">
-          <AlertCircle className="w-3.5 h-3.5 flex-shrink-0" />
+        <div className="flex items-center gap-1.5 text-xs text-danger font-medium" role="alert">
+          <AlertCircle aria-hidden="true" className="w-3.5 h-3.5 flex-shrink-0" />
           <span>{error}</span>
         </div>
       )}

@@ -9,7 +9,7 @@ export interface SpinnerProps extends React.SVGAttributes<SVGSVGElement> {
 export function Spinner({
   size = "md",
   className,
-  label = "Loading...",
+  label = "Loading…",
   ...props
 }: SpinnerProps) {
   const sizeClasses = {

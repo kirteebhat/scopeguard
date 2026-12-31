@@ -101,10 +101,10 @@ export function PublishedLinkDialog({
         <div className="space-y-4">
           {/* Status banner */}
           {emailSentStatus === "sent" ? (
-            <div className="p-3.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-900 text-xs flex items-start gap-2.5">
-              <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
+            <div className="p-3.5 rounded-xl bg-success-soft border border-success/25 text-success-ink text-xs flex items-start gap-2.5">
+              <CheckCircle2 aria-hidden="true" className="w-4 h-4 text-success shrink-0 mt-0.5" />
               <div className="leading-relaxed">
-                <strong className="font-semibold block text-emerald-950 mb-0.5">
+                <strong className="font-semibold block text-success-ink mb-0.5">
                   Proposal Email Sent
                 </strong>
                 The proposal summary and approval link were dispatched to your client. You can also
@@ -112,11 +112,11 @@ export function PublishedLinkDialog({
               </div>
             </div>
           ) : (
-            <div className="p-3.5 rounded-xl bg-indigo-50/70 border border-indigo-100 text-indigo-950 text-xs flex items-start justify-between gap-3">
+            <div className="p-3.5 rounded-xl bg-brand-soft/70 border border-brand/25 text-brand-ink text-xs flex items-start justify-between gap-3">
               <div className="flex items-start gap-2.5">
-                <Mail className="w-4 h-4 text-indigo-600 shrink-0 mt-0.5" />
+                <Mail aria-hidden="true" className="w-4 h-4 text-brand shrink-0 mt-0.5" />
                 <div className="leading-relaxed">
-                  <strong className="font-semibold block text-indigo-950 mb-0.5">
+                  <strong className="font-semibold block text-brand-ink mb-0.5">
                     Proposal Ready for Client Review
                   </strong>
                   Send the proposal directly to your client via email, or copy the secure link below to share via Slack or messaging.
@@ -128,7 +128,7 @@ export function PublishedLinkDialog({
                   variant="primary"
                   size="sm"
                   onClick={() => setIsSendModalOpen(true)}
-                  leftIcon={<Send className="w-3.5 h-3.5" />}
+                  leftIcon={<Send aria-hidden="true" className="w-3.5 h-3.5" />}
                   id="sendToClientFromPublishButton"
                   className="shrink-0"
                 >
@@ -142,7 +142,7 @@ export function PublishedLinkDialog({
           <div>
             <label
               htmlFor="approvalLinkInput"
-              className="text-xs font-semibold text-slate-700 block mb-1.5"
+              className="text-xs font-semibold text-ink-2 block mb-1.5"
             >
               Client Approval Link
             </label>
@@ -151,22 +151,21 @@ export function PublishedLinkDialog({
                 id="approvalLinkInput"
                 readOnly
                 value={fullUrl}
-                className="text-xs font-mono bg-slate-50 border-slate-200 select-all"
+                className="text-xs font-mono bg-surface-2/60 border-line select-all"
                 onFocus={(e) => e.target.select()}
               />
               <Button
                 type="button"
-                variant={copied ? "primary" : "secondary"}
+                variant={copied ? "accent" : "secondary"}
                 onClick={handleCopy}
                 leftIcon={
                   copied ? (
-                    <Check className="w-3.5 h-3.5 text-emerald-400" />
+                    <Check aria-hidden="true" className="w-3.5 h-3.5" />
                   ) : (
-                    <Copy className="w-3.5 h-3.5" />
+                    <Copy aria-hidden="true" className="w-3.5 h-3.5" />
                   )
                 }
                 id="copyApprovalLinkButton"
-                className={copied ? "bg-emerald-700 hover:bg-emerald-800" : ""}
               >
                 {copied ? "Copied" : "Copy"}
               </Button>
@@ -174,16 +173,16 @@ export function PublishedLinkDialog({
           </div>
 
           {/* Expiry & Security Metadata */}
-          <div className="p-3 rounded-xl bg-slate-50 border border-slate-200/80 space-y-2 text-xs text-slate-600">
+          <div className="p-3 rounded-xl bg-surface-2/60 border border-line/80 space-y-2 text-xs text-ink-2">
             <div className="flex items-center gap-2">
-              <Clock className="w-3.5 h-3.5 text-indigo-600 shrink-0" />
+              <Clock aria-hidden="true" className="w-3.5 h-3.5 text-brand shrink-0" />
               <span>
                 Expires on <strong>{formattedExpiry}</strong> (14 days from generation).
               </span>
             </div>
 
-            <div className="flex items-start gap-2 pt-1.5 border-t border-slate-200/60 text-[11px] text-slate-500 leading-normal">
-              <ShieldCheck className="w-3.5 h-3.5 text-slate-400 shrink-0 mt-0.5" />
+            <div className="flex items-start gap-2 pt-1.5 border-t border-line/60 text-xs text-ink-2 leading-normal">
+              <ShieldCheck aria-hidden="true" className="w-3.5 h-3.5 text-ink-3 shrink-0 mt-0.5" />
               <span>
                 For security, only a cryptographic SHA-256 hash is stored in the
                 database. This raw link cannot be retrieved once you close this dialog.
@@ -201,7 +200,7 @@ export function PublishedLinkDialog({
               variant="outline"
               size="sm"
               onClick={() => setIsSendModalOpen(true)}
-              leftIcon={<Send className="w-3.5 h-3.5 text-indigo-600" />}
+              leftIcon={<Send aria-hidden="true" className="w-3.5 h-3.5 text-brand" />}
             >
               Email to Client
             </Button>

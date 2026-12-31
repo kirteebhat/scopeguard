@@ -17,9 +17,9 @@ export interface AppShellProps {
 
 export function AppShell({
   children,
-  workspaceName = "Acme Agency",
-  userEmail = "founder@acme.agency",
-  userRole = "owner",
+  workspaceName = "Workspace",
+  userEmail = "",
+  userRole = "member",
   pageTitle,
   onLogout,
 }: AppShellProps) {
@@ -29,7 +29,7 @@ export function AppShell({
 
   return (
     <ToastProvider>
-      <div className="min-h-screen bg-slate-50 flex flex-col">
+      <div className="flex min-h-screen flex-col bg-canvas">
         {/* Skip to Content link for Keyboard Accessibility */}
         <a href="#main-content" className="skip-to-content">
           Skip to main content
@@ -61,13 +61,16 @@ export function AppShell({
             <Header
               onOpenMobileNav={handleOpenMobileNav}
               workspaceName={workspaceName}
+              userEmail={userEmail}
+              userRole={userRole}
               pageTitle={pageTitle}
+              onLogout={onLogout}
             />
 
             <main
               id="main-content"
               tabIndex={-1}
-              className="flex-1 p-4 sm:p-6 lg:p-8 max-w-7xl w-full mx-auto focus:outline-none"
+              className="mx-auto w-full max-w-[1280px] flex-1 px-4 py-6 pb-16 focus:outline-none sm:px-6 lg:px-10 lg:py-9"
             >
               {children}
             </main>

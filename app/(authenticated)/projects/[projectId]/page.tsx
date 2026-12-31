@@ -8,22 +8,25 @@ import { getProjectChangeRequests } from "@/lib/data/change-requests";
 import { getWorkspaceContextOrRedirect } from "@/lib/data/auth-context";
 import { formatMinorToCurrency } from "@/lib/domain/money";
 import { PageHeader } from "@/components/ui/PageHeader";
-import { Button } from "@/components/ui/Button";
+import { ButtonLink } from "@/components/ui/ButtonLink";
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from "@/components/ui/Card";
-import { Badge } from "@/components/ui/Badge";
+import { Badge, type BadgeVariant } from "@/components/ui/Badge";
 import { EmptyState } from "@/components/ui/EmptyState";
 import { ProjectImpactCard } from "@/components/projects/ProjectImpactCard";
+import { ProjectTabs } from "@/components/projects/ProjectTabs";
+import { DeliverableProgressPanel } from "@/components/dashboard/ProjectHealth";
+import { summarizeDeliverables } from "@/lib/domain/overview";
 import { ActivityFeed } from "@/components/activity/ActivityFeed";
 import { getProjectActivityLogs } from "@/lib/data/activity";
 import {
   Settings,
-  Layers,
   FileText,
   ArrowRight,
   Plus,
   Download,
   Compass,
 } from "lucide-react";
+import { endSentence } from "@/lib/utils";
 
 interface ProjectDetailPageProps {
   params: Promise<{ projectId: string }>;
@@ -37,7 +40,7 @@ export async function generateMetadata({
     const project = await getProjectById(projectId);
     return {
       title: `${project.name} - ScopeGuard`,
-      description: `Contract scope and budget baseline for ${project.clientName}.`,
+      description: endSentence(`Contract scope and budget baseline for ${project.clientName}`),
     };
   } catch {
     return {
@@ -110,272 +113,246 @@ export default async function ProjectDetailPage({ params }: ProjectDetailPagePro
     }
   };
 
+  const projectStatus: Record<string, { label: string; variant: BadgeVariant }> = {
+    active: { label: "Active", variant: "success" },
+    completed: { label: "Completed", variant: "info" },
+    on_hold: { label: "On Hold", variant: "warning" },
+    archived: { label: "Archived", variant: "default" },
+  };
+  const requestStatus: Record<string, { label: string; variant: BadgeVariant }> = {
+    draft: { label: "Draft", variant: "draft" },
+    pending_approval: { label: "Pending approval", variant: "pending" },
+    approved: { label: "Approved", variant: "approved" },
+    rejected: { label: "Rejected", variant: "rejected" },
+    withdrawn: { label: "Withdrawn", variant: "withdrawn" },
+  };
+  const status = projectStatus[project.status] ?? { label: project.status, variant: "default" as const };
+
+  const baseline: Array<{ term: string; value: React.ReactNode }> = [
+    { term: "Status", value: status.label },
+    { term: "Client Organization", value: project.clientName },
+    {
+      term: "Primary Contact",
+      value: project.clientContactName || (
+        <Link href={`/projects/${project.id}/settings`} className="text-brand-ink underline-offset-4 hover:underline">
+          + Add contact
+        </Link>
+      ),
+    },
+    ...(project.clientContactEmail ? [{ term: "Contact Email", value: project.clientContactEmail }] : []),
+    { term: "Currency", value: project.currency },
+    { term: "Default Hourly Rate", value: `${formatMinorToCurrency(project.hourlyRateMinor, project.currency)}/hr` },
+    { term: "Contract Start Date", value: project.startDate },
+    { term: "Contract Deadline", value: project.originalDeadline },
+  ];
+
   return (
-    <div className="space-y-6">
-      {/* Page Header */}
+    <div className="space-y-5">
       <PageHeader
+        backHref="/projects"
+        backLabel="All projects"
         title={project.name}
-        description={`Client: ${project.clientName} • Currency: ${project.currency} • Start Date: ${project.startDate}`}
-        actions={
-          <div className="flex items-center gap-2">
-            <a
-              href={`/api/projects/${project.id}/export-csv`}
-              download
-              className="inline-flex"
-              id="exportProjectCsvButton"
-            >
-              <Button variant="secondary" size="sm" leftIcon={<Download className="w-4 h-4" />}>
-                Export CSV
-              </Button>
-            </a>
-            <Link href={`/projects/${project.id}/changes`}>
-              <Button variant="ghost" size="sm" leftIcon={<FileText className="w-4 h-4" />}>
-                Change Orders ({changeRequests.length})
-              </Button>
-            </Link>
-            <Link href={`/changes/new?projectId=${project.id}`}>
-              <Button variant="primary" size="sm" leftIcon={<Plus className="w-4 h-4" />}>
-                New Change
-              </Button>
-            </Link>
-            <Link href={`/projects/${project.id}/settings`}>
-              <Button
-                variant="secondary"
-                size="sm"
-                leftIcon={<Settings className="w-4 h-4" />}
-                id="projectSettingsButton"
-              >
-                Project Settings
-              </Button>
-            </Link>
-          </div>
-        }
+        badge={<Badge variant={status.variant}>{status.label}</Badge>}
+        description={`Client: ${project.clientName}, billed in ${project.currency} from ${project.startDate}.`}
       />
+
+      <ProjectTabs projectId={project.id} />
+
+      <div className="flex flex-wrap items-center gap-2.5">
+        <ButtonLink
+          href={`/changes/new?projectId=${project.id}`}
+          leftIcon={<Plus className="h-4 w-4" aria-hidden="true" />}
+        >
+          New Change
+        </ButtonLink>
+        <ButtonLink
+          href={`/projects/${project.id}/settings`}
+          variant="outline"
+          leftIcon={<Settings className="h-4 w-4" aria-hidden="true" />}
+          id="projectSettingsButton"
+        >
+          Project Settings
+        </ButtonLink>
+        {/* A file download, so a plain anchor rather than a client-side navigation. */}
+        <a
+          href={`/api/projects/${project.id}/export-csv`}
+          download
+          id="exportProjectCsvButton"
+          className="inline-flex min-h-10 items-center gap-2 rounded-md px-4 text-sm font-medium text-ink-2 transition-colors hover:bg-surface-2 hover:text-ink sm:ml-auto"
+        >
+          <Download className="h-4 w-4" aria-hidden="true" />
+          Export CSV
+        </a>
+      </div>
 
       {/* Contextual Next Action Prompt */}
       {nextAction && (
-        <div className="p-4 rounded-xl bg-gradient-to-r from-indigo-50/80 via-white to-indigo-50/40 border border-indigo-100 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-2xs">
-          <div className="flex items-start gap-3">
-            <div className="w-8 h-8 rounded-lg bg-indigo-600 text-white flex items-center justify-center shrink-0 mt-0.5">
-              <Compass className="w-4 h-4" />
-            </div>
+        <div className="panel-deep flex flex-col gap-4 p-5 sm:flex-row sm:items-center sm:justify-between">
+          <div className="flex items-start gap-3.5">
+            <span aria-hidden="true" className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-on-deep text-deep">
+              <Compass aria-hidden="true" className="h-5 w-5" />
+            </span>
             <div>
-              <div className="flex items-center gap-2">
-                <span className="text-[10px] font-bold uppercase tracking-wider text-indigo-600 bg-indigo-100/70 px-2 py-0.5 rounded-full">
-                  Recommended Next Step
-                </span>
-                <h3 className="text-xs font-bold text-slate-900">{nextAction.title}</h3>
-              </div>
-              <p className="text-xs text-slate-600 mt-0.5 leading-relaxed">
-                {nextAction.description}
-              </p>
+              <p className="text-xs font-medium text-on-deep-2">Recommended next step</p>
+              <h2 className="headline mt-1 text-base">{nextAction.title}</h2>
+              <p className="mt-1 max-w-2xl text-sm text-on-deep-2">{nextAction.description}</p>
             </div>
           </div>
-          <Link href={nextAction.href} className="shrink-0">
-            <Button variant="primary" size="sm" rightIcon={<ArrowRight className="w-3.5 h-3.5" />}>
-              {nextAction.label}
-            </Button>
-          </Link>
+          <ButtonLink
+            href={nextAction.href}
+            variant="accent"
+            className="shrink-0"
+            rightIcon={<ArrowRight className="h-4 w-4" aria-hidden="true" />}
+          >
+            {nextAction.label}
+          </ButtonLink>
         </div>
       )}
 
-      {/* Project Impact Card (Pillars for Contract Value, Approved Changes, Estimates Pending) */}
       <ProjectImpactCard project={project} />
 
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        {/* Left Column: Scope & Deliverables (2 cols) */}
-        <div className="lg:col-span-2 space-y-6">
+      <div className="grid grid-cols-1 items-start gap-5 xl:grid-cols-3">
+        <div className="min-w-0 space-y-5 xl:col-span-2">
           {/* Deliverables Section */}
           <Card>
-            <CardHeader className="flex flex-row items-center justify-between pb-3">
-              <div>
-                <CardTitle className="text-base text-slate-900 flex items-center gap-2">
-                  <Layers className="w-4 h-4 text-indigo-600" />
-                  Contract Deliverables ({deliverables.length})
-                </CardTitle>
-                <CardDescription className="text-xs">
-                  Agreed deliverables defined in the initial statement of work.
-                </CardDescription>
+            <CardHeader className="flex flex-row items-start justify-between gap-3 space-y-0">
+              <div className="min-w-0 flex-1 space-y-1.5">
+                <CardTitle>Contract Deliverables ({deliverables.length})</CardTitle>
+                <CardDescription>Agreed deliverables defined in the initial statement of work.</CardDescription>
               </div>
-              <Link href={`/projects/${project.id}/settings`}>
-                <Button variant="ghost" size="sm" rightIcon={<ArrowRight className="w-3.5 h-3.5" />}>
-                  Manage
-                </Button>
-              </Link>
+              <ButtonLink
+                href={`/projects/${project.id}/settings`}
+                variant="ghost"
+                size="sm"
+                rightIcon={<ArrowRight className="h-4 w-4" aria-hidden="true" />}
+              >
+                Manage
+              </ButtonLink>
             </CardHeader>
-            <CardContent>
+            <CardContent className="py-2 sm:py-2">
               {deliverables.length === 0 ? (
-                <div className="text-center py-8 bg-slate-50 rounded-xl border border-dashed border-slate-200">
-                  <p className="text-xs text-slate-500">No deliverables added to this project yet.</p>
-                  <Link href={`/projects/${project.id}/settings`}>
-                    <Button variant="secondary" size="sm" className="mt-3">
-                      Add Deliverable
-                    </Button>
-                  </Link>
+                <div className="py-8 text-center">
+                  <p className="text-sm text-ink-2">No deliverables added to this project yet.</p>
+                  <ButtonLink href={`/projects/${project.id}/settings`} variant="secondary" size="sm" className="mt-3">
+                    Add Deliverable
+                  </ButtonLink>
                 </div>
               ) : (
-                <div className="divide-y divide-slate-100">
+                <ul className="divide-y divide-divider">
                   {deliverables.map((del) => (
-                    <div key={del.id} className="py-3 flex items-start justify-between gap-4">
+                    <li key={del.id} className="flex items-start justify-between gap-4 py-3.5">
                       <div className="min-w-0">
-                        <p className="text-xs font-semibold text-slate-900">{del.title}</p>
-                        {del.description && (
-                          <p className="text-xs text-slate-500 mt-0.5">{del.description}</p>
-                        )}
+                        <p className="break-words text-sm font-semibold text-ink">{del.title}</p>
+                        {del.description && <p className="mt-0.5 break-words text-sm text-ink-2">{del.description}</p>}
                       </div>
                       <div className="shrink-0">{getDeliverableStatusBadge(del.status)}</div>
-                    </div>
+                    </li>
                   ))}
-                </div>
+                </ul>
               )}
             </CardContent>
           </Card>
 
           {/* Change Requests Section */}
           <Card>
-            <CardHeader className="flex flex-row items-center justify-between">
-              <div>
-                <CardTitle className="text-base text-slate-900 flex items-center gap-2">
-                  <FileText className="w-4 h-4 text-indigo-600" />
-                  Scope Change Requests
-                </CardTitle>
-                <CardDescription className="text-xs">
-                  Formal client proposals capturing out-of-scope tasks, budget additions, and timeline adjustments.
-                </CardDescription>
+            <CardHeader className="flex flex-row items-start justify-between gap-3 space-y-0">
+              <div className="min-w-0 flex-1 space-y-1.5">
+                <CardTitle>Scope Change Requests</CardTitle>
+                <CardDescription>Work beyond the baseline, with its cost and timeline.</CardDescription>
               </div>
               {changeRequests.length > 0 && (
-                <Link href={`/projects/${project.id}/changes`}>
-                  <Button variant="ghost" size="sm" rightIcon={<ArrowRight className="w-3.5 h-3.5" />}>
-                    View All ({changeRequests.length})
-                  </Button>
-                </Link>
+                <ButtonLink
+                  href={`/projects/${project.id}/changes`}
+                  variant="ghost"
+                  size="sm"
+                  rightIcon={<ArrowRight className="h-4 w-4" aria-hidden="true" />}
+                >
+                  View All ({changeRequests.length})
+                </ButtonLink>
               )}
             </CardHeader>
-            <CardContent className="pt-2 pb-6">
+            <CardContent className="py-2 sm:py-2">
               {changeRequests.length === 0 ? (
-                <EmptyState
-                  icon={<FileText className="w-8 h-8 text-slate-400" />}
-                  title="No change requests yet"
-                  description="When client requirements expand beyond this baseline, create a formal scope proposal to compute cost, extend deadlines, and secure client sign-off."
-                  action={
-                    <Link href={`/changes/new?projectId=${project.id}`}>
-                      <Button variant="primary" size="sm" leftIcon={<Plus className="w-4 h-4" />}>
+                <div className="py-4">
+                  <EmptyState
+                    icon={<FileText aria-hidden="true" className="h-6 w-6" />}
+                    title="No change requests yet"
+                    description="When client requirements expand beyond this baseline, create a formal scope proposal to compute cost, extend deadlines, and secure client sign-off."
+                    action={
+                      <ButtonLink
+                        href={`/changes/new?projectId=${project.id}`}
+                        size="sm"
+                        leftIcon={<Plus className="h-4 w-4" aria-hidden="true" />}
+                      >
                         Create Change Request
-                      </Button>
-                    </Link>
-                  }
-                />
+                      </ButtonLink>
+                    }
+                  />
+                </div>
               ) : (
-                <div className="divide-y divide-slate-100">
+                <ul className="divide-y divide-divider">
                   {changeRequests.slice(0, 5).map((cr) => (
-                    <div key={cr.id} className="py-3 flex items-center justify-between gap-4 text-xs">
+                    <li key={cr.id} className="relative flex flex-wrap items-center justify-between gap-x-4 gap-y-2 py-3.5">
                       <div className="min-w-0">
-                        <Link href={`/changes/${cr.id}`} className="font-semibold text-slate-900 hover:text-indigo-600">
+                        <Link
+                          href={`/changes/${cr.id}`}
+                          className="break-words text-sm font-semibold text-ink after:absolute after:inset-0 hover:text-brand-ink"
+                        >
                           {cr.title}
                         </Link>
                         {cr.deliverableTitle && (
-                          <p className="text-slate-500 text-[11px] mt-0.5">
-                            Target: {cr.deliverableTitle}
-                          </p>
+                          <p className="mt-0.5 text-xs text-ink-2">Target: {cr.deliverableTitle}</p>
                         )}
                       </div>
-                      <div className="flex items-center gap-3 shrink-0">
-                        <span className="font-bold text-slate-800">
+                      <div className="ml-auto flex shrink-0 items-center gap-3">
+                        <span className="text-sm font-bold tabular-nums text-ink">
                           {formatMinorToCurrency(cr.costMinor, project.currency)}
                         </span>
-                        <Badge
-                          variant={
-                            cr.status === "approved"
-                              ? "approved"
-                              : cr.status === "pending_approval"
-                              ? "pending"
-                              : cr.status === "rejected"
-                              ? "rejected"
-                              : "default"
-                          }
-                        >
-                          {cr.status}
+                        <Badge variant={requestStatus[cr.status]?.variant ?? "default"}>
+                          {requestStatus[cr.status]?.label ?? cr.status}
                         </Badge>
                       </div>
-                    </div>
+                    </li>
                   ))}
-                </div>
+                </ul>
               )}
             </CardContent>
           </Card>
         </div>
 
-        {/* Right Column: Baseline Details & Terms (1 col) */}
-        <div className="space-y-6">
+        <div className="min-w-0 space-y-5">
+          <DeliverableProgressPanel
+            progress={summarizeDeliverables(deliverables.map((d) => d.status))}
+            href={`/deliverables?project=${project.id}`}
+          />
+
           <Card>
             <CardHeader>
-              <CardTitle className="text-sm font-semibold text-slate-900">Contract Baseline</CardTitle>
-              <CardDescription className="text-xs">Fixed parameters from original contract.</CardDescription>
+              <CardTitle>Contract Baseline</CardTitle>
+              <CardDescription>Fixed parameters from original contract.</CardDescription>
             </CardHeader>
-            <CardContent className="space-y-3.5 text-xs">
-              <div className="flex justify-between py-1 border-b border-slate-100">
-                <span className="text-slate-500">Status</span>
-                <span className="font-semibold text-slate-800 capitalize">{project.status}</span>
-              </div>
-              <div className="flex justify-between py-1 border-b border-slate-100">
-                <span className="text-slate-500">Client Organization</span>
-                <span className="font-semibold text-slate-800">{project.clientName}</span>
-              </div>
-              <div className="flex justify-between py-1 border-b border-slate-100">
-                <span className="text-slate-500">Primary Contact</span>
-                <span className="font-semibold text-slate-800">
-                  {project.clientContactName || (
-                    <Link
-                      href={`/projects/${project.id}/settings`}
-                      className="text-indigo-600 hover:underline font-normal text-[11px]"
-                    >
-                      + Add contact
-                    </Link>
-                  )}
-                </span>
-              </div>
-              {project.clientContactEmail && (
-                <div className="flex justify-between py-1 border-b border-slate-100">
-                  <span className="text-slate-500">Contact Email</span>
-                  <span className="font-mono text-slate-700 text-[11px] truncate max-w-[180px]">
-                    {project.clientContactEmail}
-                  </span>
-                </div>
-              )}
-              <div className="flex justify-between py-1 border-b border-slate-100">
-                <span className="text-slate-500">Currency</span>
-                <span className="font-semibold text-slate-800">{project.currency}</span>
-              </div>
-              <div className="flex justify-between py-1 border-b border-slate-100">
-                <span className="text-slate-500">Default Hourly Rate</span>
-                <span className="font-semibold text-slate-800">
-                  {formatMinorToCurrency(project.hourlyRateMinor, project.currency)}/hr
-                </span>
-              </div>
-              <div className="flex justify-between py-1 border-b border-slate-100">
-                <span className="text-slate-500">Contract Start Date</span>
-                <span className="font-semibold text-slate-800">{project.startDate}</span>
-              </div>
-              <div className="flex justify-between py-1">
-                <span className="text-slate-500">Contract Deadline</span>
-                <span className="font-semibold text-slate-800">{project.originalDeadline}</span>
-              </div>
-
+            <CardContent className="py-2 sm:py-2">
+              <dl className="divide-y divide-divider text-sm">
+                {baseline.map((row) => (
+                  <div key={row.term} className="flex justify-between gap-4 py-2.5">
+                    <dt className="shrink-0 text-ink-2">{row.term}</dt>
+                    <dd className="min-w-0 break-words text-right font-semibold text-ink">{row.value}</dd>
+                  </div>
+                ))}
+              </dl>
               {project.description && (
-                <div className="pt-2 border-t border-slate-100">
-                  <span className="text-slate-500 block font-medium mb-1">Scope Description:</span>
-                  <p className="text-slate-700 text-xs leading-relaxed bg-slate-50 p-2.5 rounded-lg border border-slate-100">
-                    {project.description}
-                  </p>
+                <div className="border-t border-divider py-3 text-sm">
+                  <p className="font-medium text-ink">Scope Description:</p>
+                  <p className="mt-1 break-words leading-relaxed text-ink-2">{project.description}</p>
                 </div>
               )}
             </CardContent>
           </Card>
 
-          {/* Activity & Audit Trail Feed */}
-          <ActivityFeed activities={activities} title="Project Activity & Audit Trail" />
         </div>
       </div>
+
+      <ActivityFeed activities={activities} title="Project Activity & Audit Trail" linkResources />
     </div>
   );
 }

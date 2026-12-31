@@ -19,9 +19,9 @@ export function OnboardingForm() {
       {state?.message && !state.success && (
         <div
           role="alert"
-          className="flex items-start gap-2.5 p-3.5 rounded-lg bg-rose-50 border border-rose-200 text-rose-800 text-xs"
+          className="flex items-start gap-2.5 p-3.5 rounded-lg bg-danger-soft border border-danger/25 text-danger-ink text-sm"
         >
-          <AlertCircle className="w-4 h-4 flex-shrink-0 mt-0.5 text-rose-600" />
+          <AlertCircle aria-hidden="true" className="w-4 h-4 flex-shrink-0 mt-0.5 text-danger" />
           <span>{state.message}</span>
         </div>
       )}
@@ -36,7 +36,8 @@ export function OnboardingForm() {
         <Input
           id="workspaceName"
           name="name"
-          placeholder="e.g., Acme Studio, Apex Digital"
+          autoComplete="organization"
+          placeholder="e.g. Acme Studio, Apex Digital…"
           required
           hasError={!!state?.fieldErrors?.name?.[0]}
           disabled={isPending}
@@ -49,9 +50,9 @@ export function OnboardingForm() {
         variant="primary"
         className="w-full justify-center"
         isLoading={isPending}
-        leftIcon={<Building2 className="w-4 h-4" />}
+        leftIcon={<Building2 aria-hidden="true" className="w-4 h-4" />}
       >
-        {isPending ? "Creating Workspace..." : "Create Workspace & Continue"}
+        {isPending ? "Creating Workspace…" : "Create Workspace & Continue"}
       </Button>
     </form>
   );
