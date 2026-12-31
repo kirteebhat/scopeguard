@@ -85,7 +85,7 @@ export function Sidebar({
   const [isCollapsed, setIsCollapsed] = useState(false);
 
   const brandMark = (
-    <span aria-hidden="true" className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-brand text-on-brand">
+    <span aria-hidden="true" className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-ink text-canvas">
       <Shield aria-hidden="true" className="h-5 w-5" />
     </span>
   );
@@ -106,7 +106,7 @@ export function Sidebar({
             className="flex min-w-0 items-center gap-2.5 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"
           >
             {brandMark}
-            <span className="truncate font-display text-lg font-extrabold tracking-[-0.02em] text-ink" translate="no">
+            <span className="truncate text-lg font-bold tracking-tight text-ink" translate="no">
               ScopeGuard
             </span>
           </Link>
@@ -116,7 +116,7 @@ export function Sidebar({
           onClick={() => setIsCollapsed(!isCollapsed)}
           aria-label={isCollapsed ? "Expand sidebar" : "Collapse sidebar"}
           aria-expanded={!isCollapsed}
-          className="group relative flex h-10 w-10 shrink-0 items-center justify-center rounded-lg text-ink-3 transition-colors hover:bg-surface-2 hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"
+          className="group relative flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-ink-3 transition-colors hover:bg-surface-2 hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"
         >
           {isCollapsed ? (
             <PanelLeftOpen className="h-4 w-4" aria-hidden="true" />
@@ -131,13 +131,13 @@ export function Sidebar({
       <div className="px-3 pt-1">
         <Link
           href="/settings"
-          aria-label={`Workspace settings for ${workspaceName}`}
+          aria-label={isCollapsed ? `${workspaceName}, workspace settings` : undefined}
           className={cn(
-            "group relative flex items-center gap-2.5 rounded-xl border border-line transition-colors hover:border-line-strong hover:bg-surface-2/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand",
+            "group relative flex items-center gap-2.5 rounded-2xl border-[3px] border-frame bg-face transition-colors hover:border-line-strong focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand",
             isCollapsed ? "h-11 justify-center" : "px-2.5 py-2"
           )}
         >
-          <span aria-hidden="true" className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-sand/50 text-sm font-bold text-ink">
+          <span aria-hidden="true" className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-well text-sm font-semibold text-ink">
             {workspaceName.trim().charAt(0).toUpperCase() || "W"}
           </span>
           {isCollapsed ? (
@@ -145,6 +145,7 @@ export function Sidebar({
           ) : (
             <>
               <span className="min-w-0 flex-1">
+                <span className="sr-only">Workspace settings: </span>
                 <span className="block truncate text-sm font-semibold text-ink">{workspaceName}</span>
                 <span className="block text-xs capitalize text-ink-2">{userRole} access</span>
               </span>
@@ -164,7 +165,7 @@ export function Sidebar({
             {isCollapsed ? (
               <div className="mx-auto mb-2 h-px w-6 bg-line" aria-hidden="true" />
             ) : (
-              <p className="mb-1.5 px-3 text-xs font-medium text-ink-3">{section.label}</p>
+              <p className="mb-1.5 px-3 text-xs font-medium uppercase text-ink-3">{section.label}</p>
             )}
             <ul className="space-y-0.5">
               {section.items.map((item) => {
@@ -177,10 +178,10 @@ export function Sidebar({
                       aria-current={isActive ? "page" : undefined}
                       aria-label={isCollapsed ? item.label : undefined}
                       className={cn(
-                        "group relative flex min-h-10 items-center rounded-lg text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand",
+                        "group relative flex min-h-10 items-center rounded-full text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand",
                         isCollapsed ? "justify-center" : "gap-3 px-3",
                         isActive
-                          ? "font-semibold text-brand-ink"
+                          ? "font-medium text-canvas"
                           : "font-medium text-ink-2 hover:bg-surface-2/70 hover:text-ink"
                       )}
                     >
@@ -188,14 +189,14 @@ export function Sidebar({
                         <motion.span
                           layoutId="sidebar-active"
                           aria-hidden="true"
-                          className="absolute inset-0 rounded-lg bg-brand-soft"
+                          className="absolute inset-0 rounded-full bg-ink"
                           transition={{ type: "spring", stiffness: 420, damping: 36 }}
                         />
                       )}
                       <Icon
                         className={cn(
                           "relative h-[18px] w-[18px] shrink-0 transition-transform duration-200 ease-out group-hover:scale-110",
-                          isActive ? "text-brand" : "text-ink-3 group-hover:text-ink-2"
+                          isActive ? "text-canvas" : "text-ink-3 group-hover:text-ink-2"
                         )}
                       />
                       {isCollapsed ? (
@@ -232,7 +233,7 @@ export function Sidebar({
           type="button"
           onClick={onLogout}
           aria-label="Log out of application"
-          className="group relative flex h-10 w-10 shrink-0 items-center justify-center rounded-lg text-ink-3 transition-colors hover:bg-danger-soft hover:text-danger-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-danger"
+          className="group relative flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-ink-3 transition-colors hover:bg-danger-soft hover:text-danger-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-danger"
         >
           <LogOut className="h-4 w-4" aria-hidden="true" />
           {isCollapsed && <RailTip label="Log out" />}

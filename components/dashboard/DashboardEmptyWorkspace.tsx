@@ -29,8 +29,8 @@ const steps = [
 export function DashboardEmptyWorkspace() {
   return (
     <div className="space-y-5">
-      <section className="enter rounded-3xl bg-deep p-7 text-on-deep shadow-lift sm:p-12">
-        <h2 className="max-w-xl text-3xl font-extrabold leading-tight tracking-[-0.03em] sm:text-4xl">
+      <section className="enter panel-deep p-7 sm:p-12">
+        <h2 className="headline max-w-xl text-3xl sm:text-4xl">
           Welcome to ScopeGuard
         </h2>
         <p className="mt-3 max-w-xl text-base leading-relaxed text-on-deep-2">
@@ -39,6 +39,7 @@ export function DashboardEmptyWorkspace() {
         </p>
         <ButtonLink
           href="/projects/new"
+          variant="accent"
           size="lg"
           className="mt-6"
           id="emptyStateCreateProjectButton"
@@ -50,7 +51,7 @@ export function DashboardEmptyWorkspace() {
 
       <section aria-labelledby="getting-started-heading" className="panel overflow-hidden">
         <div className="flex items-baseline justify-between gap-3 border-b border-divider p-5 sm:px-6">
-          <h2 id="getting-started-heading" className="text-lg font-bold tracking-tight text-ink">
+          <h2 id="getting-started-heading" className="headline text-lg text-ink">
             Getting Started Checklist
           </h2>
           <span className="text-sm text-ink-2">0 of 3 completed</span>

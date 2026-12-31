@@ -41,7 +41,7 @@ export default async function OnboardingPage() {
   return (
     <PublicShell className="max-w-md space-y-6">
       <div className="panel px-6 py-8 shadow-lift sm:px-10">
-        <h1 className="text-2xl font-extrabold tracking-tight text-ink sm:text-3xl">
+        <h1 className="headline text-2xl text-ink sm:text-3xl">
           Welcome to ScopeGuard
         </h1>
         <p className="mt-2 text-sm text-ink-2">

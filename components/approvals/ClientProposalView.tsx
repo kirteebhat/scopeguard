@@ -75,10 +75,10 @@ function LinkNotice({
   return (
     <StateShell>
       <div className="panel enter p-8 text-center sm:p-10">
-        <div className={`mx-auto mb-5 flex h-14 w-14 items-center justify-center rounded-2xl ${tone}`}>
+        <div className={`mx-auto mb-5 flex h-14 w-14 items-center justify-center rounded-full ${tone}`}>
           <Icon className="h-7 w-7" aria-hidden="true" />
         </div>
-        <h1 className="text-2xl font-extrabold tracking-tight text-ink">{title}</h1>
+        <h1 className="headline text-2xl text-ink sm:text-3xl">{title}</h1>
         <p className="mx-auto mt-3 max-w-md text-base text-ink-2">{children}</p>
       </div>
     </StateShell>
@@ -149,7 +149,7 @@ export function ClientProposalView({
         <div className="panel enter overflow-hidden">
           <div className="p-6 text-center sm:p-10">
             <div
-              className={`mx-auto mb-5 flex h-16 w-16 items-center justify-center rounded-2xl ${
+              className={`mx-auto mb-5 flex h-16 w-16 items-center justify-center rounded-full ${
                 isApproved ? "bg-success-soft text-success" : "bg-danger-soft text-danger"
               }`}
             >
@@ -164,7 +164,7 @@ export function ClientProposalView({
               {isApproved ? "Proposal Approved" : "Proposal Declined"}
             </Badge>
 
-            <h1 className="mt-3 text-2xl font-extrabold tracking-tight text-ink sm:text-3xl">
+            <h1 className="headline mt-3 text-2xl text-ink sm:text-3xl">
               Decision Already Recorded
             </h1>
             <p className="mx-auto mt-2 max-w-md text-ink-2">
@@ -317,7 +317,7 @@ export function ClientProposalView({
               </span>
             )}
           </div>
-          <h1 className="mt-4 break-words text-3xl font-extrabold leading-tight tracking-tight text-ink sm:text-4xl">
+          <h1 className="headline mt-4 break-words text-3xl text-ink sm:text-5xl">
             {snapshot.title}
           </h1>
           <p className="mt-3 whitespace-pre-line break-words text-base leading-relaxed text-ink-2 sm:text-lg">
@@ -331,16 +331,16 @@ export function ClientProposalView({
           className="panel enter overflow-hidden"
           style={{ "--i": 1 } as React.CSSProperties}
         >
-          <div className="grid grid-cols-1 divide-y divide-divider md:grid-cols-2 md:divide-x md:divide-y-0">
-            <div className="p-6">
-              <h2 className="text-sm font-semibold text-ink-2">Additional Estimated Cost</h2>
-              <p className="mt-2 break-words font-display text-4xl font-extrabold tracking-tight tabular-nums text-ink sm:text-5xl">
+          <div className="grid grid-cols-1 md:grid-cols-2">
+            <div className="m-0.5 rounded-2xl bg-deep p-6 text-on-deep">
+              <h2 className="text-sm font-medium text-on-deep-2">Additional Estimated Cost</h2>
+              <p className="mt-2 break-words text-4xl font-medium tracking-tight tabular-nums sm:text-5xl">
                 {costFormatted}
               </p>
               {snapshot.pricing_method === "hourly" &&
                 snapshot.estimated_hours &&
                 snapshot.hourly_rate_minor && (
-                  <p className="mt-2 text-sm tabular-nums text-ink-2">
+                  <p className="mt-2 text-sm tabular-nums text-on-deep-2">
                     {snapshot.estimated_hours} hrs ×{" "}
                     {formatMinorToCurrency(snapshot.hourly_rate_minor, snapshot.currency)}/hr
                   </p>
@@ -349,7 +349,7 @@ export function ClientProposalView({
 
             <div className="p-6">
               <h2 className="text-sm font-semibold text-ink-2">Proposed Deadline</h2>
-              <p className="mt-2 font-display text-2xl font-extrabold tracking-tight text-ink sm:text-3xl">
+              <p className="mt-2 text-2xl font-medium tracking-tight text-ink sm:text-3xl">
                 {snapshot.proposed_deadline
                   ? formatContractDate(snapshot.proposed_deadline)
                   : "No date change requested"}
@@ -401,7 +401,7 @@ export function ClientProposalView({
         {/* Supporting detail */}
         {(snapshot.affected_deliverable || snapshot.reason || terms) && (
           <section className="space-y-4">
-            <h2 className="text-lg font-bold text-ink">About this change</h2>
+            <h2 className="headline text-xl text-ink">About this change</h2>
             <dl className="divide-y divide-divider border-y border-divider">
               {snapshot.affected_deliverable && (
                 <div className="gap-6 py-3 sm:flex">
@@ -437,7 +437,7 @@ export function ClientProposalView({
 
         {/* What happens after the client answers */}
         <section className="space-y-4">
-          <h2 className="text-lg font-bold text-ink">What happens next</h2>
+          <h2 className="headline text-xl text-ink">What happens next</h2>
           <ol className="space-y-3">
             {[
               "Approve or decline below, then confirm with your full name.",
@@ -447,7 +447,7 @@ export function ClientProposalView({
               <li key={step} className="flex gap-3 text-ink-2">
                 <span
                   aria-hidden="true"
-                  className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-brand-soft text-xs font-bold text-brand-ink"
+                  className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-ink text-xs font-medium text-canvas"
                 >
                   {position + 1}
                 </span>
@@ -459,18 +459,19 @@ export function ClientProposalView({
 
         {/* Decision */}
         <section className="panel p-5 shadow-lift sm:p-6">
-          <h2 className="text-lg font-bold text-ink">Client Sign-off Decision</h2>
+          <h2 className="headline text-xl text-ink">Client Sign-off Decision</h2>
           <p className="mt-1 text-sm text-ink-2">
             Check the scope, cost, and deadline above before you record your decision.
           </p>
           <div className="mt-4 flex flex-col gap-3 sm:flex-row">
             <Button
+              variant="accent"
               type="button"
               id="openApproveModalButton"
               size="lg"
               leftIcon={<CheckCircle2 className="h-5 w-5" aria-hidden="true" />}
               onClick={() => openDecision(setIsApproveOpen)}
-              className="flex-1 whitespace-normal bg-success hover:bg-success/90 focus-visible:ring-success"
+              className="flex-1 whitespace-normal"
             >
               Approve Scope Modification
             </Button>
@@ -568,11 +569,12 @@ export function ClientProposalView({
             Cancel
           </Button>
           <Button
+            variant="accent"
             type="button"
             id="confirmApproveButton"
             isLoading={isSubmitting}
             onClick={() => handleDecisionSubmit("approved")}
-            className="bg-success hover:bg-success/90 min-w-[130px]"
+            className="min-w-[130px]"
           >
             {isSubmitting ? "Recording…" : "Confirm Approval"}
           </Button>
@@ -690,10 +692,10 @@ function StateShell({
       <a href="#proposal" className="skip-to-content">
         Skip to the proposal
       </a>
-      <header className="border-b border-line bg-surface">
+      <header className="border-b border-line bg-canvas">
         <div className="mx-auto flex max-w-3xl items-center justify-between gap-3 px-4 py-3 sm:px-6">
           <div className="flex min-w-0 items-center gap-3">
-            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-brand text-on-brand">
+            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-ink text-canvas">
               <ShieldCheck className="h-5 w-5" aria-hidden="true" />
             </div>
             <div className="min-w-0 leading-tight">

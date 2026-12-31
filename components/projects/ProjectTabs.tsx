@@ -17,7 +17,7 @@ export function ProjectTabs({ projectId }: { projectId: string }) {
   ];
 
   return (
-    <nav aria-label="Project sections" className="flex gap-1 overflow-x-auto border-b border-line">
+    <nav aria-label="Project sections" className="flex w-fit max-w-full gap-1 overflow-x-auto rounded-full bg-face p-1">
       {tabs.map((tab) => {
         const active = pathname === tab.href;
         return (
@@ -26,19 +26,19 @@ export function ProjectTabs({ projectId }: { projectId: string }) {
             href={tab.href}
             aria-current={active ? "page" : undefined}
             className={cn(
-              "relative flex min-h-11 shrink-0 items-center px-3 text-sm transition-colors focus-visible:-outline-offset-2",
-              active ? "font-semibold text-ink" : "font-medium text-ink-2 hover:text-ink"
+              "relative flex min-h-10 shrink-0 items-center rounded-full px-3 text-sm font-medium transition-colors focus-visible:-outline-offset-2 sm:px-4",
+              active ? "text-canvas" : "text-ink-2 hover:text-ink"
             )}
           >
-            {tab.label}
             {active && (
               <motion.span
                 layoutId="project-tab"
                 aria-hidden="true"
-                className="absolute inset-x-2 bottom-0 h-0.5 rounded-full bg-brand"
+                className="absolute inset-0 rounded-full bg-ink"
                 transition={{ type: "spring", stiffness: 420, damping: 36 }}
               />
             )}
+            <span className="relative whitespace-nowrap">{tab.label}</span>
           </Link>
         );
       })}

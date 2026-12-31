@@ -169,7 +169,7 @@ export function ProjectChangesClientList({
         ].map((figure) => (
           <div key={figure.label} className="p-5">
             <dt className="text-sm font-medium text-ink-2">{figure.label}</dt>
-            <dd className={`mt-1 break-words font-display text-3xl font-extrabold tabular-nums ${figure.tone}`}>
+            <dd className={`mt-1 break-words text-3xl font-medium tabular-nums ${figure.tone}`}>
               {figure.value}
             </dd>
             <dd className="mt-1 text-xs text-ink-3">{figure.note}</dd>

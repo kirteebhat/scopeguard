@@ -156,17 +156,16 @@ export function PublishedLinkDialog({
               />
               <Button
                 type="button"
-                variant={copied ? "primary" : "secondary"}
+                variant={copied ? "accent" : "secondary"}
                 onClick={handleCopy}
                 leftIcon={
                   copied ? (
-                    <Check aria-hidden="true" className="w-3.5 h-3.5 text-success" />
+                    <Check aria-hidden="true" className="w-3.5 h-3.5" />
                   ) : (
                     <Copy aria-hidden="true" className="w-3.5 h-3.5" />
                   )
                 }
                 id="copyApprovalLinkButton"
-                className={copied ? "bg-success/90 hover:bg-success/90" : ""}
               >
                 {copied ? "Copied" : "Copy"}
               </Button>

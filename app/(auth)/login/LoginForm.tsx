@@ -48,10 +48,10 @@ export function LoginForm({ next, initialError, defaultEmail }: LoginFormProps) 
       }}
     >
       <div>
-        <h1 className="text-xl font-bold tracking-tight text-ink">
+        <h1 className="headline text-2xl text-ink">
           Sign in to your account
         </h1>
-        <p className="mt-1 text-xs text-ink-2">
+        <p className="mt-2 text-sm text-ink-3">
           Enter your agency email and password to access your dashboard.
         </p>
       </div>

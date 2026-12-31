@@ -223,16 +223,15 @@ export function SendProposalModal({
                   />
                   <Button
                     type="button"
-                    variant={copied ? "primary" : "secondary"}
+                    variant={copied ? "accent" : "secondary"}
                     onClick={handleCopyLink}
                     leftIcon={
                       copied ? (
-                        <Check aria-hidden="true" className="w-3.5 h-3.5 text-success" />
+                        <Check aria-hidden="true" className="w-3.5 h-3.5" />
                       ) : (
                         <Copy aria-hidden="true" className="w-3.5 h-3.5" />
                       )
                     }
-                    className={copied ? "bg-success/90 hover:bg-success/90" : ""}
                   >
                     {copied ? "Copied" : "Copy"}
                   </Button>
@@ -275,7 +274,7 @@ export function SendProposalModal({
 
             {/* Recipient Details */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              <FormField label="Client Recipient Email" required>
+              <FormField htmlFor="proposalRecipientEmailInput" label="Client Recipient Email" required>
                 <Input
                   type="email"
                   value={recipientEmail}
@@ -287,7 +286,7 @@ export function SendProposalModal({
                 />
               </FormField>
 
-              <FormField label="Client Contact Name" hint="Optional greeting">
+              <FormField htmlFor="proposalRecipientNameInput" label="Client Contact Name" hint="Optional greeting">
                 <Input
                   type="text"
                   value={recipientName}
@@ -317,7 +316,7 @@ export function SendProposalModal({
             </div>
 
             {/* Personal Note */}
-            <FormField
+            <FormField htmlFor="proposalPersonalNoteInput"
               label="Personal Note to Client"
               hint={`${charsRemaining} characters left`}
             >

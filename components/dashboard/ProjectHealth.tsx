@@ -17,7 +17,7 @@ export function ProjectStatusPanel({ counts }: { counts: Record<ProjectStatus, n
 
   return (
     <section aria-labelledby="project-status-heading" className="panel h-full p-5 sm:p-6">
-      <h2 id="project-status-heading" className="text-lg font-bold tracking-tight text-ink">
+      <h2 id="project-status-heading" className="headline text-lg text-ink">
         Project status
       </h2>
       <dl className="mt-4 space-y-3">
@@ -61,7 +61,7 @@ export function DeliverableProgressPanel({
   return (
     <section aria-labelledby="deliverable-progress-heading" className="panel flex h-full flex-col p-5 sm:p-6">
       <div className="flex items-baseline justify-between gap-3">
-        <h2 id="deliverable-progress-heading" className="text-lg font-bold tracking-tight text-ink">
+        <h2 id="deliverable-progress-heading" className="headline text-lg text-ink">
           Deliverable progress
         </h2>
         <Link href={href} className="rounded text-sm font-semibold text-brand-ink hover:underline">
@@ -76,7 +76,7 @@ export function DeliverableProgressPanel({
       ) : (
         <>
           <p className="mt-4 flex items-baseline gap-2">
-            <span className="font-display text-4xl font-extrabold tracking-[-0.03em] text-ink tabular-nums">
+            <span className="text-4xl font-medium tracking-[-0.03em] text-ink tabular-nums">
               {progress.percent}%
             </span>
             <span className="text-sm text-ink-2">

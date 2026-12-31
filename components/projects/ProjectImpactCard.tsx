@@ -52,7 +52,7 @@ export function ProjectImpactCard({ project }: ProjectImpactCardProps) {
   return (
     <section aria-labelledby="scope-impact-heading" className="panel enter overflow-hidden">
       <div className="flex flex-wrap items-center justify-between gap-3 p-5 pb-0 sm:p-7 sm:pb-0">
-        <h2 id="scope-impact-heading" className="text-xl font-bold tracking-tight text-ink">
+        <h2 id="scope-impact-heading" className="headline text-xl text-ink">
           Project Baseline & Scope Impact
         </h2>
         <div className="flex flex-wrap items-center gap-2">
@@ -71,7 +71,7 @@ export function ProjectImpactCard({ project }: ProjectImpactCardProps) {
 
       <div className="p-5 sm:p-7">
         <p className="text-sm text-ink-2">Revised Estimated Total</p>
-        <p className="mt-1 font-display text-4xl font-extrabold leading-none tracking-[-0.035em] tabular-nums text-ink sm:text-6xl">
+        <p className="mt-1 text-4xl font-medium leading-none tracking-[-0.035em] tabular-nums text-ink sm:text-6xl">
           {formatMinorToCurrency(project.revisedBudgetMinor, currency)}
         </p>
         <p className="mt-2 text-xs text-ink-3">Contract baseline + all approved changes</p>
@@ -98,7 +98,7 @@ export function ProjectImpactCard({ project }: ProjectImpactCardProps) {
               </dt>
               <dd
                 className={cn(
-                  "mt-1.5 font-display text-2xl font-bold tracking-[-0.02em] tabular-nums",
+                  "mt-1.5 text-2xl font-medium tracking-[-0.02em] tabular-nums",
                   pillar.muted ? "text-ink-3" : "text-ink"
                 )}
               >

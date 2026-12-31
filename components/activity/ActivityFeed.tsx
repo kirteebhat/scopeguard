@@ -36,7 +36,7 @@ export function ActivityFeed({
   if (!activities || activities.length === 0) {
     return (
       <section className="panel p-6">
-        <h2 className="text-lg font-bold tracking-tight text-ink">{title}</h2>
+        <h2 className="headline text-lg text-ink">{title}</h2>
         <div className="py-8 text-center text-sm text-ink-2">
           <Clock aria-hidden="true" className="mx-auto mb-2 h-6 w-6 text-faint" />
           <p>{emptyMessage}</p>
@@ -49,7 +49,7 @@ export function ActivityFeed({
     <section className="panel overflow-hidden">
       <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-divider p-5 sm:px-6">
         <div>
-          <h2 className="text-lg font-bold tracking-tight text-ink">
+          <h2 className="headline text-lg text-ink">
             {viewAllHref ? title : `${title} (${activities.length})`}
           </h2>
           <p className="mt-0.5 text-sm text-ink-2">

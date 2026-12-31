@@ -178,7 +178,7 @@ export default async function ProjectDetailPage({ params }: ProjectDetailPagePro
           href={`/api/projects/${project.id}/export-csv`}
           download
           id="exportProjectCsvButton"
-          className="inline-flex min-h-10 items-center gap-2 rounded-lg px-3 text-sm font-semibold text-ink-2 transition-colors hover:bg-surface-2 hover:text-ink sm:ml-auto"
+          className="inline-flex min-h-10 items-center gap-2 rounded-full px-4 text-sm font-medium text-ink-2 transition-colors hover:bg-surface-2 hover:text-ink sm:ml-auto"
         >
           <Download className="h-4 w-4" aria-hidden="true" />
           Export CSV
@@ -187,20 +187,20 @@ export default async function ProjectDetailPage({ params }: ProjectDetailPagePro
 
       {/* Contextual Next Action Prompt */}
       {nextAction && (
-        <div className="flex flex-col gap-4 rounded-2xl border border-brand/25 bg-brand-soft/60 p-5 sm:flex-row sm:items-center sm:justify-between">
+        <div className="panel-deep flex flex-col gap-4 p-5 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex items-start gap-3.5">
-            <span aria-hidden="true" className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-brand text-on-brand">
+            <span aria-hidden="true" className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-on-deep text-deep">
               <Compass aria-hidden="true" className="h-5 w-5" />
             </span>
             <div>
-              <p className="text-xs font-semibold text-brand-ink">Recommended next step</p>
-              <h2 className="text-base font-bold text-ink">{nextAction.title}</h2>
-              <p className="mt-0.5 max-w-2xl text-sm text-ink-2">{nextAction.description}</p>
+              <p className="text-xs font-medium text-on-deep-2">Recommended next step</p>
+              <h2 className="headline mt-1 text-base">{nextAction.title}</h2>
+              <p className="mt-1 max-w-2xl text-sm text-on-deep-2">{nextAction.description}</p>
             </div>
           </div>
           <ButtonLink
             href={nextAction.href}
-            variant="outline"
+            variant="accent"
             className="shrink-0"
             rightIcon={<ArrowRight className="h-4 w-4" aria-hidden="true" />}
           >

@@ -25,7 +25,7 @@ export function SettingsNav() {
   ];
 
   return (
-    <nav className="flex space-x-1 border-b border-line pb-px" aria-label="Settings Tabs">
+    <nav className="flex w-fit max-w-full gap-1 overflow-x-auto rounded-full bg-face p-1" aria-label="Settings Tabs">
       {navItems.map((item) => {
         const Icon = item.icon;
         return (
@@ -33,14 +33,12 @@ export function SettingsNav() {
             key={item.href}
             href={item.href}
             className={cn(
-              "flex items-center gap-2 px-4 py-2.5 text-sm font-medium border-b-2 transition-colors",
-              item.isActive
-                ? "border-brand text-brand font-semibold"
-                : "border-transparent text-ink-2 hover:text-ink hover:border-line-strong/70"
+              "flex min-h-10 shrink-0 items-center gap-2 whitespace-nowrap rounded-full px-4 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brand",
+              item.isActive ? "bg-ink text-canvas" : "text-ink-2 hover:text-ink"
             )}
             aria-current={item.isActive ? "page" : undefined}
           >
-            <Icon className="w-4 h-4" />
+            <Icon aria-hidden="true" className="w-4 h-4" />
             <span>{item.name}</span>
           </Link>
         );

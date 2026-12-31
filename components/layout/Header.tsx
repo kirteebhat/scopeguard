@@ -32,16 +32,16 @@ export function Header({
           type="button"
           onClick={onOpenMobileNav}
           aria-label="Open navigation menu"
-          className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg text-ink-2 hover:bg-surface-2 hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"
+          className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-ink-2 hover:bg-surface-2 hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"
         >
           <Menu className="h-5 w-5" aria-hidden="true" />
         </button>
 
         <Link href="/dashboard" className="flex min-w-0 items-center gap-2" aria-label="ScopeGuard dashboard">
-          <span aria-hidden="true" className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-brand text-on-brand">
+          <span aria-hidden="true" className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-ink text-canvas">
             <Shield aria-hidden="true" className="h-4 w-4" />
           </span>
-          <span className="hidden truncate font-display text-base font-extrabold tracking-[-0.02em] text-ink min-[420px]:block" translate="no">
+          <span className="hidden truncate text-base font-bold tracking-tight text-ink min-[420px]:block" translate="no">
             ScopeGuard
           </span>
         </Link>

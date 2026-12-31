@@ -95,7 +95,7 @@ export function LiveImpactPanel({
             </div>
             <div className="flex flex-wrap items-baseline justify-between gap-x-3 border-t border-divider pt-2">
               <dt className="font-bold text-ink">Estimated Revised Total:</dt>
-              <dd className="ml-auto font-display text-2xl font-extrabold tabular-nums text-ink">{formattedNewTotal}</dd>
+              <dd className="ml-auto font-display text-2xl font-semibold tabular-nums text-ink">{formattedNewTotal}</dd>
             </div>
           </dl>
         </div>

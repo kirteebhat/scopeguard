@@ -264,7 +264,7 @@ export function ChangeRequestReadOnlyDetail({
         <div className="panel overflow-hidden">
           {banner && (
             <div role="status" className="flex items-start gap-3.5 p-5 sm:px-6">
-              <span aria-hidden="true" className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-deep text-on-deep">
+              <span aria-hidden="true" className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-deep text-on-deep">
                 <Lock aria-hidden="true" className="h-4 w-4" />
               </span>
               <div>
@@ -276,7 +276,7 @@ export function ChangeRequestReadOnlyDetail({
           {nextAction && (
             <div className="border-t border-divider bg-brand-soft/50 px-5 py-4 sm:px-6">
               <p className="text-xs font-semibold text-brand-ink">{nextAction.badge}</p>
-              <h2 className="text-sm font-bold text-ink">{nextAction.title}</h2>
+              <h2 className="text-sm font-semibold text-ink">{nextAction.title}</h2>
               <p className="mt-0.5 max-w-3xl text-sm text-ink-2">{nextAction.text}</p>
             </div>
           )}
@@ -291,7 +291,7 @@ export function ChangeRequestReadOnlyDetail({
         >
           <div>
             <div className="flex items-center gap-2 flex-wrap">
-              <h2 className="text-base font-bold text-ink">
+              <h2 className="headline text-base text-ink">
                 Proposal Decision Pending (Version {changeRequest.currentVersion || 1})
               </h2>
               <Badge variant="pending">Active Client Token</Badge>
@@ -501,7 +501,7 @@ export function ChangeRequestReadOnlyDetail({
             </CardHeader>
             <CardContent>
               <p className="text-sm text-ink-2">Total Additional Cost:</p>
-              <p className="font-display text-4xl font-extrabold tracking-[-0.03em] tabular-nums text-ink">
+              <p className="text-4xl font-medium tracking-[-0.03em] tabular-nums text-ink">
                 {formattedCost}
               </p>
               <dl className="mt-5 divide-y divide-divider border-t border-divider text-sm">

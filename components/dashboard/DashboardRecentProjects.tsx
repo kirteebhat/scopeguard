@@ -37,7 +37,7 @@ export function DashboardRecentProjects({ projects, progress = {} }: DashboardRe
     <section aria-labelledby="recent-projects-heading" className="panel overflow-hidden">
       <div className="flex flex-wrap items-start justify-between gap-3 border-b border-divider p-5 sm:px-6">
         <div>
-          <h2 id="recent-projects-heading" className="text-lg font-bold tracking-tight text-ink">
+          <h2 id="recent-projects-heading" className="headline text-lg text-ink">
             Recently Updated Projects
           </h2>
           <p className="mt-0.5 text-sm text-ink-2">Agreed value and what has been added since.</p>
@@ -85,7 +85,7 @@ export function DashboardRecentProjects({ projects, progress = {} }: DashboardRe
                     <Link
                       href={`/projects/${p.id}/changes`}
                       className="rounded-md px-2 py-1.5 font-semibold text-brand-ink hover:bg-brand-soft"
-                      aria-label={`Change requests for ${p.name}`}
+                      aria-label={`Changes for ${p.name}`}
                     >
                       Changes
                     </Link>
@@ -119,22 +119,20 @@ export function DashboardRecentProjects({ projects, progress = {} }: DashboardRe
                       <dd className="text-xs font-medium text-warning-ink">+{p.deltaDays}d</dd>
                     )}
                   </div>
-                  <div className="ml-auto flex items-center gap-3">
-                    {p.pendingRequestsCount > 0 && (
-                      <div>
-                        <dt className="sr-only">Pending change requests</dt>
-                        <dd>
-                          <Badge variant="pending">{p.pendingRequestsCount} pending</Badge>
-                        </dd>
-                      </div>
-                    )}
-                    <div>
-                      <dt className="sr-only">Last updated</dt>
-                      <dd className="flex items-center gap-1 text-xs text-ink-3">
-                        <Clock className="h-3.5 w-3.5" aria-hidden="true" />
-                        {formatRelativeTime(p.updatedAt)}
+                  {p.pendingRequestsCount > 0 && (
+                    <div className="ml-auto">
+                      <dt className="sr-only">Pending change requests</dt>
+                      <dd>
+                        <Badge variant="pending">{p.pendingRequestsCount} pending</Badge>
                       </dd>
                     </div>
+                  )}
+                  <div className={p.pendingRequestsCount > 0 ? undefined : "ml-auto"}>
+                    <dt className="sr-only">Last updated</dt>
+                    <dd className="flex items-center gap-1 text-xs text-ink-3">
+                      <Clock className="h-3.5 w-3.5" aria-hidden="true" />
+                      {formatRelativeTime(p.updatedAt)}
+                    </dd>
                   </div>
                 </dl>
               </li>

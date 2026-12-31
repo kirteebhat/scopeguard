@@ -60,7 +60,7 @@ export default async function ChangeDetailPage({ params }: ChangeDetailPageProps
             {/* Draft Next Action Banner */}
             <div className="rounded-2xl border border-warning/30 bg-warning-soft/50 p-5">
               <p className="text-xs font-semibold text-warning-ink">Draft In Progress</p>
-              <h2 className="text-base font-bold text-ink">Preview &amp; Submit for Client Approval</h2>
+              <h2 className="headline text-base text-ink">Preview &amp; Submit for Client Approval</h2>
               <p className="mt-0.5 max-w-3xl text-sm text-ink-2">
                 Refine the scope description, assign an affected deliverable, and set pricing. When ready, click &quot;Submit for Approval&quot; to generate the client sign-off link.
               </p>

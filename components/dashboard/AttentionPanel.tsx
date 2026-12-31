@@ -24,7 +24,7 @@ function describe(item: AttentionItem) {
         title: item.title,
         detail: `${item.days === 0 ? "Sent to the client today" : `With the client for ${days(item.days)}`}, on ${item.projectName}`,
         icon: Clock,
-        chip: "bg-sand/50 text-warning-ink",
+        chip: "bg-warning-soft text-warning-ink",
       };
     case "due_soon":
       return {
@@ -51,8 +51,8 @@ export function AttentionPanel({ items }: { items: AttentionItem[] }) {
 
   return (
     <section aria-labelledby="attention-heading" className="panel flex h-full flex-col overflow-hidden">
-      <div className="flex items-baseline justify-between gap-3 border-b border-sand bg-sand/25 px-5 py-4">
-        <h2 id="attention-heading" className="text-lg font-bold tracking-tight text-ink">
+      <div className="flex items-baseline justify-between gap-3 border-b border-warning/25 bg-warning-soft px-5 py-4">
+        <h2 id="attention-heading" className="headline text-lg text-ink">
           Needs attention
         </h2>
         {items.length > 0 && (

@@ -291,7 +291,7 @@ export function ChangeRequestForm({
       />
 
       {/* Project Baseline Header Card */}
-      <Card className="bg-surface-2/60 border-line/80">
+      <Card>
         <CardContent className="p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
           <div>
             <span className="text-ink-2 font-medium">Project Context</span>
@@ -675,8 +675,8 @@ export function ChangeRequestForm({
                   <div className="pt-2 border-t border-divider">
                     <Button
                       type="button"
-                      variant="primary"
-                      className="w-full bg-success hover:bg-success/90 text-on-brand"
+                      variant="accent"
+                      className="w-full"
                       onClick={handleSubmitForApproval}
                       isLoading={isPublishing}
                       disabled={isPublishing || isPending}

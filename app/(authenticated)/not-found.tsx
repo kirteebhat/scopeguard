@@ -8,10 +8,10 @@ export default function AuthenticatedNotFound() {
     <div className="py-12 flex flex-col items-center justify-center">
       <Card className="w-full max-w-md shadow-sm border-line">
         <CardHeader className="text-center pb-2">
-          <div className="mx-auto w-12 h-12 rounded-xl bg-surface-2 text-ink-2 flex items-center justify-center mb-3">
+          <div className="mx-auto w-12 h-12 rounded-full bg-surface-2 text-ink-2 flex items-center justify-center mb-3">
             <FileQuestion aria-hidden="true" className="w-6 h-6" />
           </div>
-          <h1 className="text-2xl font-extrabold tracking-tight text-ink">
+          <h1 className="headline text-2xl text-ink">
             Resource Not Found
           </h1>
           <CardDescription className="mt-1">

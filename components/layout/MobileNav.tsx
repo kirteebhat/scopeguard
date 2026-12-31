@@ -101,10 +101,10 @@ export function MobileNav({
           >
             <div className="flex h-16 shrink-0 items-center justify-between px-4">
               <div className="flex items-center gap-2.5">
-                <span aria-hidden="true" className="flex h-9 w-9 items-center justify-center rounded-lg bg-brand text-on-brand">
+                <span aria-hidden="true" className="flex h-9 w-9 items-center justify-center rounded-full bg-ink text-canvas">
                   <Shield aria-hidden="true" className="h-5 w-5" />
                 </span>
-                <span className="font-display text-lg font-extrabold tracking-[-0.02em] text-ink" translate="no">
+                <span className="text-lg font-bold tracking-tight text-ink" translate="no">
                   ScopeGuard
                 </span>
               </div>
@@ -113,13 +113,13 @@ export function MobileNav({
                 type="button"
                 onClick={onClose}
                 aria-label="Close menu"
-                className="flex h-11 w-11 items-center justify-center rounded-lg text-ink-2 hover:bg-surface-2 hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"
+                className="flex h-11 w-11 items-center justify-center rounded-full text-ink-2 hover:bg-surface-2 hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"
               >
                 <X className="h-5 w-5" aria-hidden="true" />
               </button>
             </div>
 
-            <div className="mx-3 rounded-xl bg-surface-2/60 px-3 py-2.5">
+            <div className="mx-3 rounded-2xl border-[3px] border-frame bg-face px-3 py-2.5">
               <p className="truncate text-sm font-semibold text-ink">{workspaceName}</p>
               <p className="text-xs capitalize text-ink-2">{userRole} access</p>
             </div>
@@ -127,7 +127,7 @@ export function MobileNav({
             <nav className="flex-1 overflow-y-auto px-3 py-4" aria-label="Mobile Navigation Links">
               {NAV_SECTIONS.map((section) => (
                 <div key={section.label} className="mb-5">
-                  <p className="mb-1.5 px-3 text-xs font-medium text-ink-3">{section.label}</p>
+                  <p className="mb-1.5 px-3 text-xs font-medium uppercase text-ink-3">{section.label}</p>
                   <ul className="space-y-1">
                     {section.items.map((item) => {
                       const isActive = activeHref === item.href;
@@ -139,13 +139,13 @@ export function MobileNav({
                             aria-current={isActive ? "page" : undefined}
                             onClick={isActive ? onClose : undefined}
                             className={cn(
-                              "flex min-h-11 items-center gap-3 rounded-lg px-3 text-sm transition-colors",
+                              "flex min-h-11 items-center gap-3 rounded-full px-4 text-sm transition-colors",
                               isActive
-                                ? "bg-brand-soft font-semibold text-brand-ink"
+                                ? "bg-ink font-medium text-canvas"
                                 : "font-medium text-ink-2 hover:bg-surface-2 hover:text-ink"
                             )}
                           >
-                            <Icon className={cn("h-[18px] w-[18px] shrink-0", isActive ? "text-brand" : "text-ink-3")} />
+                            <Icon className={cn("h-[18px] w-[18px] shrink-0", isActive ? "text-canvas" : "text-ink-3")} />
                             <span>{item.label}</span>
                           </Link>
                         </li>
@@ -166,7 +166,7 @@ export function MobileNav({
                 type="button"
                 onClick={onLogout}
                 aria-label="Log out of application"
-                className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg text-ink-3 transition-colors hover:bg-danger-soft hover:text-danger-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-danger"
+                className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-ink-3 transition-colors hover:bg-danger-soft hover:text-danger-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-danger"
               >
                 <LogOut className="h-4 w-4" aria-hidden="true" />
               </button>

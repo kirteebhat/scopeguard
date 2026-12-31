@@ -76,15 +76,15 @@ export function SignUpForm({ defaultEmail, next }: SignUpFormProps = {}) {
           transition={{ duration: 0.22, ease: "easeOut" }}
           className="text-center space-y-5"
         >
-          <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-brand-soft text-brand border border-brand/25">
+          <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-brand-soft text-brand border border-brand/25">
             <MailCheck aria-hidden="true" className="h-7 w-7" />
           </div>
 
           <div>
-            <h1 className="text-xl font-bold tracking-tight text-ink">
+            <h1 className="headline text-2xl text-ink">
               Check your email
             </h1>
-            <p className="mt-1.5 text-xs text-ink-2">
+            <p className="mt-2 text-sm text-ink-3">
               We sent a verification link to{" "}
               <span className="font-semibold text-ink">{email}</span>. Please click the link to confirm your account.
             </p>
@@ -153,7 +153,7 @@ export function SignUpForm({ defaultEmail, next }: SignUpFormProps = {}) {
           <div className="pt-2">
             <Link
               href="/login"
-              className="inline-flex items-center justify-center w-full px-4 py-2.5 text-xs font-semibold rounded-xl text-ink-2 bg-surface-2 hover:bg-line transition-colors"
+              className="inline-flex items-center justify-center w-full px-4 py-2.5 text-sm font-medium rounded-full text-ink border border-line bg-surface hover:border-line-strong hover:bg-surface-2 transition-colors"
             >
               Back to Sign In
             </Link>
@@ -171,10 +171,10 @@ export function SignUpForm({ defaultEmail, next }: SignUpFormProps = {}) {
           noValidate
         >
           <div>
-            <h1 className="text-xl font-bold tracking-tight text-ink">
+            <h1 className="headline text-2xl text-ink">
               Create your agency workspace
             </h1>
-            <p className="mt-1 text-xs text-ink-2">
+            <p className="mt-2 text-sm text-ink-3">
               Get started with client-approved scope changes and budget protection.
             </p>
           </div>

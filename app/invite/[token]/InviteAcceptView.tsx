@@ -53,7 +53,7 @@ export function InviteAcceptView({
           <div className="w-12 h-12 rounded-full bg-danger-soft text-danger flex items-center justify-center mx-auto mb-3">
             <AlertCircle aria-hidden="true" className="w-6 h-6" />
           </div>
-          <h1 className="text-2xl font-extrabold tracking-tight text-ink">
+          <h1 className="headline text-2xl text-ink">
             Invalid Invitation Link
           </h1>
           <CardDescription>
@@ -88,7 +88,7 @@ export function InviteAcceptView({
           <div className="w-12 h-12 rounded-full bg-warning-soft text-warning-ink flex items-center justify-center mx-auto mb-3">
             <Clock aria-hidden="true" className="w-6 h-6" />
           </div>
-          <h1 className="text-2xl font-extrabold tracking-tight text-ink">
+          <h1 className="headline text-2xl text-ink">
             Invitation Expired
           </h1>
           <CardDescription>
@@ -131,7 +131,7 @@ export function InviteAcceptView({
           <div className="w-12 h-12 rounded-full bg-danger-soft text-danger flex items-center justify-center mx-auto mb-3">
             <AlertCircle aria-hidden="true" className="w-6 h-6" />
           </div>
-          <h1 className="text-2xl font-extrabold tracking-tight text-ink">
+          <h1 className="headline text-2xl text-ink">
             Invitation Revoked
           </h1>
           <CardDescription>
@@ -163,7 +163,7 @@ export function InviteAcceptView({
           <div className="w-12 h-12 rounded-full bg-success-soft text-success flex items-center justify-center mx-auto mb-3">
             <CheckCircle2 aria-hidden="true" className="w-6 h-6" />
           </div>
-          <h1 className="text-2xl font-extrabold tracking-tight text-ink">
+          <h1 className="headline text-2xl text-ink">
             Invitation Already Accepted
           </h1>
           <CardDescription>
@@ -224,7 +224,7 @@ export function InviteAcceptView({
     <Card className="overflow-hidden shadow-lift">
       <CardHeader className="border-b border-divider bg-surface-2/40 pb-5">
         <p className="text-sm font-semibold text-brand-ink">Workspace Invitation</p>
-        <h1 className="text-2xl font-extrabold tracking-tight text-ink sm:text-3xl">
+        <h1 className="headline text-2xl text-ink sm:text-3xl">
           Join {invitation.workspaceName}
         </h1>
         <CardDescription>

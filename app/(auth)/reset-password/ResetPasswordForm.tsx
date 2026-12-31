@@ -14,10 +14,10 @@ export function ResetPasswordForm() {
   return (
     <form action={formAction} className="space-y-4" noValidate>
       <div>
-        <h1 className="text-xl font-bold tracking-tight text-ink">
+        <h1 className="headline text-2xl text-ink">
           Set new password
         </h1>
-        <p className="mt-1 text-xs text-ink-2">
+        <p className="mt-2 text-sm text-ink-3">
           Choose a secure password for your ScopeGuard account.
         </p>
       </div>

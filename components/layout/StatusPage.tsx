@@ -28,13 +28,13 @@ export function StatusPage({
     <PublicShell brandHref={brandHref} className="text-center">
       <div
         className={cn(
-          "mx-auto mb-6 flex h-16 w-16 items-center justify-center rounded-2xl",
+          "mx-auto mb-6 flex h-16 w-16 items-center justify-center rounded-full",
           TONES[tone]
         )}
       >
         <Icon className="h-8 w-8" aria-hidden="true" />
       </div>
-      <h1 className="text-3xl font-extrabold tracking-tight text-ink sm:text-4xl">{title}</h1>
+      <h1 className="headline text-3xl text-ink sm:text-5xl">{title}</h1>
       <div className="mt-4 break-words text-base text-ink-2">{children}</div>
       <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">{actions}</div>
     </PublicShell>

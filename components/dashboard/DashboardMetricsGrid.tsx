@@ -41,8 +41,9 @@ export function DashboardMetricsGrid({
             ? "Sent today"
             : `Oldest sent ${days(longestWaitingDays)} ago`,
       icon: Clock,
-      chip: "bg-sand/50 text-warning-ink",
+      chip: "bg-warning-soft text-warning-ink",
       href: "/change-requests?status=pending_approval",
+      highlight: true,
     },
     {
       label: "Open Deliverables",
@@ -77,6 +78,7 @@ export function DashboardMetricsGrid({
     <ul className="grid grid-cols-2 gap-3 md:grid-cols-6 xl:grid-cols-5 xl:gap-4">
       {figures.map((figure, index) => {
         const Icon = figure.icon;
+        const deep = "highlight" in figure;
         return (
           <li
             key={figure.label}
@@ -89,14 +91,19 @@ export function DashboardMetricsGrid({
           >
             <Link
               href={figure.href}
-              className="panel group flex h-full flex-col p-4 transition-[transform,box-shadow,border-color] duration-200 ease-out hover:-translate-y-0.5 hover:border-line-strong hover:shadow-lift sm:p-5"
+              className={cn(
+                "group flex h-full flex-col p-4 transition-[transform,box-shadow,border-color] duration-200 ease-out hover:-translate-y-0.5 hover:shadow-lift focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand sm:p-5",
+                deep ? "panel-deep" : "panel hover:border-line-strong"
+              )}
             >
               <span className="flex items-start justify-between gap-2">
-                <span className="min-h-10 text-sm font-medium text-ink-2">{figure.label}</span>
+                <span className={cn("min-h-10 text-sm font-medium", deep ? "text-on-deep-2" : "text-ink-2")}>
+                  {figure.label}
+                </span>
                 <span
                   aria-hidden="true"
                   className={cn(
-                    "-mt-1 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg transition-transform duration-200 ease-out group-hover:scale-110",
+                    "-mt-1 flex h-8 w-8 shrink-0 items-center justify-center rounded-full transition-transform duration-200 ease-out group-hover:scale-110",
                     figure.chip
                   )}
                 >
@@ -105,9 +112,12 @@ export function DashboardMetricsGrid({
               </span>
               <CountUp
                 value={figure.value}
-                className="mt-2 block font-display text-4xl font-extrabold leading-none tracking-[-0.03em] text-ink tabular-nums"
+                className={cn(
+                  "mt-2 block text-4xl font-medium leading-none tracking-[-0.03em] tabular-nums",
+                  !deep && "text-ink"
+                )}
               />
-              <span className="mt-2 block text-xs text-ink-2">{figure.detail}</span>
+              <span className={cn("mt-2 block text-xs", deep ? "text-on-deep-2" : "text-ink-2")}>{figure.detail}</span>
             </Link>
           </li>
         );
@@ -124,9 +134,9 @@ export function ApprovedCharges({ metrics }: { metrics: DashboardMetrics }) {
   return (
     <section
       aria-labelledby="approved-charges-heading"
-      className="flex h-full flex-col rounded-2xl bg-deep p-5 text-on-deep shadow-lift sm:p-6"
+      className="panel-deep flex h-full flex-col p-5 sm:p-6"
     >
-      <h2 id="approved-charges-heading" className="text-base font-bold tracking-tight">
+      <h2 id="approved-charges-heading" className="headline text-base">
         Approved Additional Scope Charges
       </h2>
       <p className="mt-1 text-xs text-on-deep-2">From accepted change requests only.</p>
@@ -147,7 +157,7 @@ export function ApprovedCharges({ metrics }: { metrics: DashboardMetrics }) {
             >
               <span
                 className={cn(
-                  "font-display font-extrabold tracking-[-0.02em] tabular-nums",
+                  "font-medium tracking-[-0.02em] tabular-nums",
                   hasMultipleCurrencies ? "text-2xl" : "text-4xl"
                 )}
               >

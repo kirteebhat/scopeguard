@@ -102,7 +102,7 @@ export function ChangeRequestStatusStepper({
   return (
     <nav
       aria-label="Change request progress"
-      className={`w-full bg-surface rounded-2xl border border-line/80 p-4 sm:p-5 shadow-2xs ${className}`}
+      className={`panel w-full p-4 sm:p-5 ${className}`}
     >
       <ol className="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-2 relative">
         {steps.map((step, idx) => {

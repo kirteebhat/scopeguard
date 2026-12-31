@@ -27,7 +27,7 @@ export function ChangeActivityChart({ months }: { months: MonthBucket[] }) {
     <section aria-labelledby="activity-chart-heading" className="panel flex h-full flex-col p-5 sm:p-6">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
-          <h2 id="activity-chart-heading" className="text-lg font-bold tracking-tight text-ink">
+          <h2 id="activity-chart-heading" className="headline text-lg text-ink">
             Change activity
           </h2>
           <p className="mt-0.5 text-sm text-ink-2">Change requests over the last six months.</p>
