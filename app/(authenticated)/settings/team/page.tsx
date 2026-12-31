@@ -54,7 +54,7 @@ export default async function TeamSettingsPage() {
       {/* Team Members List */}
       <Card>
         <CardHeader>
-          <CardTitle className="text-sm font-semibold flex items-center justify-between text-ink">
+          <CardTitle as="h2" className="text-sm font-semibold flex items-center justify-between text-ink">
             <span className="flex items-center gap-2">
               <Users aria-hidden="true" className="w-4 h-4 text-brand" />
               Team Members ({members.length})
@@ -110,6 +110,7 @@ export default async function TeamSettingsPage() {
                       <TableCell>
                         <MemberRoleSelector
                           targetUserId={member.userId}
+                          memberName={member.profile.fullName || member.profile.email}
                           currentRole={member.role}
                           isCurrentUserOwner={isOwner}
                           isTargetOwner={isTargetOwner}
@@ -164,6 +165,7 @@ export default async function TeamSettingsPage() {
                       <div className="mt-1">
                         <MemberRoleSelector
                           targetUserId={member.userId}
+                          memberName={member.profile.fullName || member.profile.email}
                           currentRole={member.role}
                           isCurrentUserOwner={isOwner}
                           isTargetOwner={isTargetOwner}
@@ -204,7 +206,7 @@ export default async function TeamSettingsPage() {
       ) : (
         <Card>
           <CardHeader>
-            <CardTitle className="text-sm font-semibold text-ink">
+            <CardTitle as="h2" className="text-sm font-semibold text-ink">
               Workspace Invitations
             </CardTitle>
             <CardDescription className="text-xs text-ink-2">

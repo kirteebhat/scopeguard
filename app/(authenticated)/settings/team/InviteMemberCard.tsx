@@ -86,7 +86,7 @@ export function InviteMemberCard({
     <>
       <Card>
         <CardHeader>
-          <CardTitle className="text-sm font-semibold flex items-center justify-between text-ink">
+          <CardTitle as="h2" className="text-sm font-semibold flex items-center justify-between text-ink">
             <span className="flex items-center gap-2">
               <UserPlus aria-hidden="true" className="w-4 h-4 text-brand" />
               Invite Team Members

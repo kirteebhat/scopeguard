@@ -286,7 +286,7 @@ export function ProjectsClientList({ initialProjects, canCreate, progress = {} }
                   <span className="relative z-10 flex items-center gap-1">
                     <Link
                       href={`/projects/${project.id}/changes`}
-                      aria-label={`Change requests for ${project.name}`}
+                      aria-label={`Changes for ${project.name}`}
                       className="rounded-md px-2 py-2 font-semibold text-brand-ink hover:bg-brand-soft"
                     >
                       Changes

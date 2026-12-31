@@ -181,7 +181,7 @@ export function NewProjectForm() {
       {/* Project Identity */}
       <Card>
         <CardHeader>
-          <CardTitle className="text-base text-ink">Project Identity</CardTitle>
+          <CardTitle as="h2" className="text-base text-ink">Project Identity</CardTitle>
           <CardDescription className="text-xs">
             Client name and contractual project title as stated in the master services agreement.
           </CardDescription>
@@ -241,7 +241,7 @@ export function NewProjectForm() {
       {/* Financial Baseline */}
       <Card>
         <CardHeader>
-          <CardTitle className="text-base text-ink flex items-center gap-2">
+          <CardTitle as="h2" className="text-base text-ink flex items-center gap-2">
             <DollarSign aria-hidden="true" className="w-4 h-4 text-brand" />
             Financial Baseline
           </CardTitle>
@@ -306,7 +306,7 @@ export function NewProjectForm() {
       {/* Timeline Baseline */}
       <Card>
         <CardHeader>
-          <CardTitle className="text-base text-ink flex items-center gap-2">
+          <CardTitle as="h2" className="text-base text-ink flex items-center gap-2">
             <Calendar aria-hidden="true" className="w-4 h-4 text-brand" />
             Timeline Baseline
           </CardTitle>
@@ -353,7 +353,7 @@ export function NewProjectForm() {
       {/* Initial Deliverables (Optional) */}
       <Card>
         <CardHeader>
-          <CardTitle className="text-base text-ink flex items-center gap-2">
+          <CardTitle as="h2" className="text-base text-ink flex items-center gap-2">
             <Layers aria-hidden="true" className="w-4 h-4 text-brand" />
             Core Deliverables (Optional)
           </CardTitle>

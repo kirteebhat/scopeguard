@@ -30,7 +30,7 @@ export default async function SettingsPage() {
         {/* Workspace Identity */}
         <Card>
           <CardHeader>
-            <CardTitle className="text-sm font-semibold flex items-center gap-2 text-ink">
+            <CardTitle as="h2" className="text-sm font-semibold flex items-center gap-2 text-ink">
               <Building aria-hidden="true" className="w-4 h-4 text-brand" />
               Agency Details
             </CardTitle>
@@ -49,7 +49,7 @@ export default async function SettingsPage() {
         {/* Subscription / Plan - Display metadata only */}
         <Card>
           <CardHeader>
-            <CardTitle className="text-sm font-semibold flex items-center justify-between text-ink">
+            <CardTitle as="h2" className="text-sm font-semibold flex items-center justify-between text-ink">
               <span className="flex items-center gap-2">
                 <CreditCard aria-hidden="true" className="w-4 h-4 text-brand" />
                 Subscription Plan
@@ -99,7 +99,7 @@ export default async function SettingsPage() {
         {/* Security & Access */}
         <Card className="lg:col-span-2">
           <CardHeader>
-            <CardTitle className="text-sm font-semibold flex items-center gap-2 text-ink">
+            <CardTitle as="h2" className="text-sm font-semibold flex items-center gap-2 text-ink">
               <ShieldCheck aria-hidden="true" className="w-4 h-4 text-success" />
               Access Boundaries & Security
             </CardTitle>

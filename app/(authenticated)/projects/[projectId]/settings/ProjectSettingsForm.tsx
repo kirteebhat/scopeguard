@@ -155,7 +155,7 @@ export function ProjectSettingsForm({ project, userRole }: ProjectSettingsFormPr
   return (
     <Card className="mb-6">
       <CardHeader>
-        <CardTitle className="text-base text-ink flex items-center gap-2">
+        <CardTitle as="h2" className="text-base text-ink flex items-center gap-2">
           <Sliders aria-hidden="true" className="w-4 h-4 text-brand" />
           General Settings & Commercial Terms
         </CardTitle>
@@ -186,7 +186,7 @@ export function ProjectSettingsForm({ project, userRole }: ProjectSettingsFormPr
 
           {/* Core Info */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <FormField label="Project Name" error={errors.name?.message} required>
+            <FormField htmlFor="projectNameInput" label="Project Name" error={errors.name?.message} required>
               <Input
                 autoComplete="off"
                 {...register("name")}
@@ -196,7 +196,7 @@ export function ProjectSettingsForm({ project, userRole }: ProjectSettingsFormPr
               />
             </FormField>
 
-            <FormField label="Client Name" error={errors.clientName?.message} required>
+            <FormField htmlFor="clientNameInput" label="Client Name" error={errors.clientName?.message} required>
               <Input
                 autoComplete="off"
                 {...register("clientName")}
@@ -209,7 +209,7 @@ export function ProjectSettingsForm({ project, userRole }: ProjectSettingsFormPr
 
           {/* Client Contact Details */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-1">
-            <FormField
+            <FormField htmlFor="clientContactNameInput"
               label="Primary Client Contact Name"
               error={errors.clientContactName?.message}
               hint="Lead reviewer for proposal approvals (optional)"
@@ -223,7 +223,7 @@ export function ProjectSettingsForm({ project, userRole }: ProjectSettingsFormPr
               />
             </FormField>
 
-            <FormField
+            <FormField htmlFor="clientContactEmailInput"
               label="Primary Client Contact Email"
               error={errors.clientContactEmail?.message}
               hint="Pre-fills proposal delivery recipient"
@@ -240,7 +240,7 @@ export function ProjectSettingsForm({ project, userRole }: ProjectSettingsFormPr
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-            <FormField label="Project Status" error={errors.status?.message} required>
+            <FormField htmlFor="projectStatusSelect" label="Project Status" error={errors.status?.message} required>
               <Select {...register("status")} disabled={isPending} id="projectStatusSelect">
                 <option value="active">Active</option>
                 <option value="on_hold">On Hold</option>
@@ -249,7 +249,7 @@ export function ProjectSettingsForm({ project, userRole }: ProjectSettingsFormPr
               </Select>
             </FormField>
 
-            <FormField
+            <FormField htmlFor="startDateInput"
               label="Start Date"
               error={errors.startDate?.message}
               required
@@ -265,7 +265,7 @@ export function ProjectSettingsForm({ project, userRole }: ProjectSettingsFormPr
               </div>
             </FormField>
 
-            <FormField
+            <FormField htmlFor="originalDeadlineInput"
               label="Original Deadline"
               error={errors.originalDeadline?.message}
               required
@@ -282,7 +282,7 @@ export function ProjectSettingsForm({ project, userRole }: ProjectSettingsFormPr
             </FormField>
           </div>
 
-          <FormField
+          <FormField htmlFor="projectDescriptionInput"
             label="Original Scope Description"
             error={errors.description?.message}
             hint="Summarize agreed scope, milestones, and deliverable boundaries"
@@ -324,7 +324,7 @@ export function ProjectSettingsForm({ project, userRole }: ProjectSettingsFormPr
             )}
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-              <FormField
+              <FormField htmlFor="currencySelect"
                 label="Currency"
                 error={errors.currency?.message}
                 required
@@ -344,7 +344,7 @@ export function ProjectSettingsForm({ project, userRole }: ProjectSettingsFormPr
                 </Select>
               </FormField>
 
-              <FormField
+              <FormField htmlFor="budgetInput"
                 label={`Initial Budget (${currencySymbol})`}
                 error={errors.budget?.message}
                 required
@@ -359,7 +359,7 @@ export function ProjectSettingsForm({ project, userRole }: ProjectSettingsFormPr
                 />
               </FormField>
 
-              <FormField
+              <FormField htmlFor="hourlyRateInput"
                 label={`Hourly Rate (${currencySymbol})`}
                 error={errors.hourlyRate?.message}
                 required

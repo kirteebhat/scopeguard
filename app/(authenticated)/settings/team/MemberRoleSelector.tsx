@@ -11,6 +11,8 @@ import { usePendingAction } from "@/lib/use-pending-action";
 
 interface MemberRoleSelectorProps {
   targetUserId: string;
+  /** Names the role control for screen readers. */
+  memberName: string;
   currentRole: MemberRole;
   isCurrentUserOwner: boolean;
   isTargetOwner: boolean;
@@ -18,6 +20,7 @@ interface MemberRoleSelectorProps {
 
 export function MemberRoleSelector({
   targetUserId,
+  memberName,
   currentRole,
   isCurrentUserOwner,
   isTargetOwner,
@@ -59,6 +62,7 @@ export function MemberRoleSelector({
       <div className="w-32">
         <Select
           name="role"
+          aria-label={`Role for ${memberName}`}
           value={selectedRole}
           onChange={(e) => setSelectedRole(e.target.value)}
           disabled={isPending}

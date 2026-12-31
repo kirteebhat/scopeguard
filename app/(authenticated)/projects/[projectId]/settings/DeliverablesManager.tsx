@@ -123,7 +123,7 @@ export function DeliverablesManager({
   return (
     <Card>
       <CardHeader>
-        <CardTitle className="text-base text-ink flex items-center gap-2">
+        <CardTitle as="h2" className="text-base text-ink flex items-center gap-2">
           <Layers aria-hidden="true" className="w-4 h-4 text-brand" />
           Project Deliverables
         </CardTitle>
