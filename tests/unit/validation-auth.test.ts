@@ -11,7 +11,7 @@ describe("Authentication Zod Validation Schemas", () => {
     it("accepts valid email and password", () => {
       const res = loginSchema.safeParse({
         email: "agency@scopeguard.com",
-        password: "SecretPassword123!",
+        password: "SecretFixture-Passw0rd",
       });
       expect(res.success).toBe(true);
     });
@@ -19,7 +19,7 @@ describe("Authentication Zod Validation Schemas", () => {
     it("accepts optional next path", () => {
       const res = loginSchema.safeParse({
         email: "agency@scopeguard.com",
-        password: "SecretPassword123!",
+        password: "SecretFixture-Passw0rd",
         next: "/projects",
       });
       expect(res.success).toBe(true);
@@ -28,7 +28,7 @@ describe("Authentication Zod Validation Schemas", () => {
     it("rejects invalid email formats", () => {
       const res = loginSchema.safeParse({
         email: "not-an-email",
-        password: "SecretPassword123!",
+        password: "SecretFixture-Passw0rd",
       });
       expect(res.success).toBe(false);
       if (!res.success) {
@@ -170,16 +170,16 @@ describe("Authentication Zod Validation Schemas", () => {
   describe("resetPasswordSchema", () => {
     it("accepts matching strong passwords", () => {
       const res = resetPasswordSchema.safeParse({
-        password: "NewPassword123!",
-        confirmPassword: "NewPassword123!",
+        password: "NewFixture-Passw0rd",
+        confirmPassword: "NewFixture-Passw0rd",
       });
       expect(res.success).toBe(true);
     });
 
     it("rejects mismatched passwords", () => {
       const res = resetPasswordSchema.safeParse({
-        password: "NewPassword123!",
-        confirmPassword: "DifferentPassword123!",
+        password: "NewFixture-Passw0rd",
+        confirmPassword: "DifferentFixture-Passw0rd",
       });
       expect(res.success).toBe(false);
       if (!res.success) {

@@ -1,4 +1,5 @@
 import { test, expect } from "@playwright/test";
+import { TEST_PASSWORD } from "./test-password";
 
 test.describe("Supabase Authentication & Route Protection Flow", () => {
   const uniqueId = Date.now();
@@ -6,7 +7,7 @@ test.describe("Supabase Authentication & Route Protection Flow", () => {
     fullName: "Alex Rivera",
     workspaceName: `Agency Flow ${uniqueId}`,
     email: `e2e_alex_${uniqueId}@gmail.com`,
-    password: "Password123!",
+    password: TEST_PASSWORD,
   };
 
   test("1. Unauthenticated visit to /dashboard redirects to /login?next=/dashboard", async ({

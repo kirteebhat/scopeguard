@@ -1,5 +1,6 @@
 import { test, expect } from "@playwright/test";
 import { createClient } from "@supabase/supabase-js";
+import { TEST_PASSWORD } from "./test-password";
 
 test.describe.serial("Full Multi-Context User Journey E2E (Section 17 Verification)", () => {
   test.setTimeout(180000);
@@ -11,7 +12,7 @@ test.describe.serial("Full Multi-Context User Journey E2E (Section 17 Verificati
     fullName: "Diana Prince",
     workspaceName: `Themyscira Solutions ${timestamp}`,
     email: `e2e_journey_${timestamp}@gmail.com`,
-    password: "Password123!",
+    password: TEST_PASSWORD,
   };
 
   const projectData = {

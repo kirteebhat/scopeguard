@@ -1,4 +1,5 @@
 import { test, expect } from "@playwright/test";
+import { TEST_PASSWORD } from "./test-password";
 
 test.describe("Multi-Tenant Isolation & Workspace Management", () => {
   test("1. Multi-tenant isolation: Second user cannot see first user's workspace or team members", async ({
@@ -11,7 +12,7 @@ test.describe("Multi-Tenant Isolation & Workspace Management", () => {
       fullName: "Alpha Founder",
       workspaceName: `Agency Alpha ${timestampA}`,
       email: `alpha_${timestampA}@example.com`,
-      password: "Password123!",
+      password: TEST_PASSWORD,
     };
 
     const randB = Math.random().toString(36).slice(2, 7);
@@ -20,7 +21,7 @@ test.describe("Multi-Tenant Isolation & Workspace Management", () => {
       fullName: "Beta Founder",
       workspaceName: `Agency Beta ${timestampB}`,
       email: `beta_${timestampB}@example.com`,
-      password: "Password123!",
+      password: TEST_PASSWORD,
     };
 
     // --- STEP A: User A signs up with Workspace A ---
@@ -115,7 +116,7 @@ test.describe("Multi-Tenant Isolation & Workspace Management", () => {
     const timestampC = `${Date.now()}_${randC}`;
     const userC = {
       email: `onboarding_${timestampC}@example.com`,
-      password: "Password123!",
+      password: TEST_PASSWORD,
       workspaceName: `Gamma Studios ${timestampC}`,
     };
 

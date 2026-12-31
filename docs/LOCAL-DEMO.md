@@ -33,6 +33,13 @@ folder (`.next-demo`), so both can run at once.
 Password for all three: `ScopeGuardDemo@2026!` (local only). The accounts are confirmed when created,
 so no verification email is needed.
 
+> [!IMPORTANT]
+> These accounts and this password are for the local demo stack on your own machine, nothing else.
+> - They are not production credentials. The repository is public, so treat the password as known to everyone.
+> - Never reuse it for an account on a hosted Supabase project, or anywhere else.
+> - The local demo must never connect to the production Supabase project.
+> - Load only made-up data. Never copy real customer data into the demo.
+
 ## What gets loaded
 
 Workspace "Northstar Studio" with four projects (USD, INR, EUR, GBP), deliverables, and change requests

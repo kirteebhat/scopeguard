@@ -1,5 +1,6 @@
 import fs from "fs";
 import path from "path";
+import { randomUUID } from "crypto";
 import { chromium } from "@playwright/test";
 import { createClient } from "@supabase/supabase-js";
 
@@ -29,7 +30,7 @@ async function main() {
   const admin = createClient(supabaseUrl, serviceRoleKey);
   const timestamp = Date.now();
   const testEmail = `baseline_ui_${timestamp}@test.com`;
-  const testPassword = "Password123!";
+  const testPassword = `Baseline-${randomUUID()}`;
   const testName = "Morgan Vance";
   const wsName = `Acme Studio ${timestamp}`;
 

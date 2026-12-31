@@ -10,6 +10,7 @@ import { assertLocalStack } from "./guard.mjs";
 
 // Local-only credentials. They are useless anywhere else: this script refuses to run against
 // anything but 127.0.0.1 / localhost.
+// LOCAL DEMO ONLY. This password is public: never use it for an account on a hosted project.
 export const DEMO_PASSWORD = "ScopeGuardDemo@2026!";
 export const DEMO_USERS = [
   { key: "owner", role: "owner", email: "demo@scopeguard.local", fullName: "Priya Raman" },

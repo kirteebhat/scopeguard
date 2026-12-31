@@ -1,6 +1,7 @@
 import { test, expect } from "@playwright/test";
 import { createClient } from "@supabase/supabase-js";
 import { hashApprovalToken } from "../../lib/server/tokens";
+import { TEST_PASSWORD } from "./test-password";
 
 test.describe.serial("Client Approval Portal /approve/[token] E2E", () => {
   test.setTimeout(180000);
@@ -12,7 +13,7 @@ test.describe.serial("Client Approval Portal /approve/[token] E2E", () => {
     fullName: "Arthur Pendelton",
     workspaceName: `Kestrel Creative ${timestamp}`,
     email: `e2e_client_portal_${timestamp}@test.com`,
-    password: "Password123!",
+    password: TEST_PASSWORD,
   };
 
   const projectData = {

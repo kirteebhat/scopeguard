@@ -102,7 +102,7 @@ An administrative audit of project `doxlujhgrbklsgwjyidc` revealed:
   - If **Site URL** is `http://localhost:3000`, and **Redirect URLs** does NOT contain `http://localhost:3001/**`, Supabase will reject redirects to `http://localhost:3001` or redirect users to port 3000.
 
 ### Check 7: Live Reproduction
-1. **Confirmed Account Login:** Successfully reproduced. Test user `baseline_ui_1792335205744@test.com` with `Password123!` logs in cleanly on port 3001.
+1. **Confirmed Account Login:** Successfully reproduced. Test user `baseline_ui_1792335205744@test.com` with its password (removed from this document) logs in cleanly on port 3001.
 2. **Unconfirmed Account Login:** Reproduces error masking. Account `ad991f06-b075-4c5f-b4fd-cdf6d0cfcee2` is rejected with `"Invalid email or password..."` with zero indicator that the email is unconfirmed.
 3. **Password Reset Request:** Calling password reset triggers `429 over_email_send_rate_limit` on Supabase, while the UI displays false success.
 
