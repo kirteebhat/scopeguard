@@ -24,10 +24,10 @@ export function EmptyState({
         className
       )}
     >
-      <div aria-hidden="true" className="flex h-12 w-12 items-center justify-center rounded-xl bg-brand-soft text-brand-ink mb-5">
+      <div aria-hidden="true" className="flex h-12 w-12 items-center justify-center rounded-full bg-brand-soft text-brand-ink mb-5">
         {icon || <FolderOpen aria-hidden="true" className="w-6 h-6" />}
       </div>
-      <h3 className="text-lg font-bold tracking-tight text-ink">{title}</h3>
+      <h3 className="headline text-lg text-ink">{title}</h3>
       <p className="mt-2 max-w-sm text-sm text-ink-2 leading-relaxed">
         {description}
       </p>

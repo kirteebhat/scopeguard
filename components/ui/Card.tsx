@@ -38,12 +38,16 @@ export function CardHeader({
 }
 
 export function CardTitle({
+  as: Heading = "h3",
   className,
   ...props
-}: React.HTMLAttributes<HTMLHeadingElement>) {
+}: React.HTMLAttributes<HTMLHeadingElement> & {
+  /** Use "h2" where the card sits directly under the page title. */
+  as?: "h2" | "h3";
+}) {
   return (
-    <h3
-      className={cn("text-base font-bold leading-snug tracking-tight text-ink", className)}
+    <Heading
+      className={cn("headline text-base text-ink", className)}
       {...props}
     />
   );
@@ -74,7 +78,7 @@ export function CardFooter({
 }: React.HTMLAttributes<HTMLDivElement>) {
   return (
     <div
-      className={cn("flex flex-wrap items-center justify-between gap-3 p-5 sm:px-6 pt-4 border-t border-divider bg-surface-2/40 rounded-b-[17px]", className)}
+      className={cn("flex flex-wrap items-center justify-between gap-3 p-5 sm:px-6 pt-4 border-t border-divider", className)}
       {...props}
     />
   );

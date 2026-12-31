@@ -26,10 +26,10 @@ export function ErrorState({
         className
       )}
     >
-      <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-danger-soft text-danger mb-4">
+      <div className="flex h-12 w-12 items-center justify-center rounded-full bg-danger-soft text-danger mb-4">
         <AlertTriangle aria-hidden="true" className="w-6 h-6" />
       </div>
-      <h3 className="text-lg font-bold tracking-tight text-danger-ink">{title}</h3>
+      <h3 className="headline text-lg text-danger-ink">{title}</h3>
       <p className="mt-1.5 max-w-md text-sm text-danger-ink leading-relaxed">
         {message}
       </p>

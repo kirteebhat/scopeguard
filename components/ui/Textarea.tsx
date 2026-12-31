@@ -14,7 +14,7 @@ export const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(
         rows={rows}
         disabled={disabled}
         className={cn(
-          "w-full rounded-lg border bg-surface px-3.5 py-2.5 leading-relaxed text-sm text-ink transition-[border-color,box-shadow,background-color] duration-150",
+          "w-full rounded-xl border bg-surface px-3.5 py-2.5 leading-relaxed text-sm text-ink transition-[border-color,box-shadow,background-color] duration-150",
           "focus:outline-none focus-visible:outline-none focus:ring-4",
           hasError
             ? "border-danger focus:border-danger focus:ring-danger/20"

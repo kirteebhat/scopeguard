@@ -4,13 +4,27 @@ import { Shield } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 /** ScopeGuard mark and wordmark. Pass href={null} where the visitor must not navigate away. */
-export function Brand({ href = "/", className }: { href?: string | null; className?: string }) {
+export function Brand({
+  href = "/",
+  className,
+  onDeep = false,
+}: {
+  href?: string | null;
+  className?: string;
+  /** Inverted mark for use on a black panel. */
+  onDeep?: boolean;
+}) {
   const content = (
     <>
-      <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-brand text-on-brand">
-        <Shield className="h-6 w-6" aria-hidden="true" />
+      <span
+        className={cn(
+          "flex h-9 w-9 items-center justify-center rounded-full",
+          onDeep ? "bg-on-deep text-deep" : "bg-ink text-canvas"
+        )}
+      >
+        <Shield className="h-[18px] w-[18px]" aria-hidden="true" />
       </span>
-      <span className="font-display text-2xl font-extrabold tracking-tight" translate="no">
+      <span className="text-xl font-bold tracking-tight" translate="no">
         ScopeGuard
       </span>
     </>

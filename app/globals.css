@@ -3,74 +3,77 @@
 @tailwind utilities;
 
 /*
- * Design tokens, neutral first. The palette is derived from the reference colours:
- * #F0F0F0 and #111111 carry the layout, blue-grey (#B7C9D6) is the accent family,
- * sand (#DBCDAE, #C6BA98) marks work that is waiting, olive (#51574E) is secondary
- * text and #BD494E is reserved for problems. Each theme is tuned on its own.
- * Values are RGB channels so Tailwind opacity modifiers work.
+ * Design tokens. White page, near-black type, and grey cards inside a slightly darker frame.
+ * Green marks action and agreement, orange marks work that is waiting, black panels carry
+ * emphasis. Each theme is tuned on its own. Values are RGB channels so Tailwind opacity
+ * modifiers work.
  */
 @layer base {
   :root {
     color-scheme: light;
 
-    --canvas: 240 240 240;
+    --canvas: 255 255 255;
     --surface: 255 255 255;
-    --surface-2: 234 234 232;
+    --surface-2: 239 240 243;
+    --face: 239 240 243; /* card face */
+    --well: 255 255 255; /* what surface-2 becomes inside a card */
+    --frame: 226 227 230;
     --elevated: 255 255 255;
     --sidebar: 255 255 255;
 
-    --ink: 17 17 17;
-    --ink-2: 81 87 78;
-    --ink-3: 102 103 100;
-    --faint: 141 141 140; /* decorative only: below text contrast */
+    --ink: 10 10 11;
+    --ink-2: 61 64 70;
+    --ink-3: 94 97 104;
+    --faint: 138 141 148; /* decorative only: below text contrast */
 
-    --line: 227 227 225;
-    --line-strong: 141 141 140; /* input and control edges: 3:1 on white */
-    --divider: 236 236 234;
+    --line: 226 227 230;
+    --line-strong: 138 141 148; /* input and control edges: 3:1 on white */
+    --divider: 229 230 233;
 
-    --brand: 53 88 111;
-    --brand-hover: 40 70 90;
-    --brand-soft: 226 235 241;
-    --brand-ink: 42 72 92;
+    --brand: 27 121 83;
+    --brand-hover: 20 96 66;
+    --brand-soft: 226 243 234;
+    --brand-ink: 17 90 62;
     --on-brand: 255 255 255;
 
-    --accent: 63 114 100;
-    --accent-soft: 227 238 234;
-    --accent-ink: 48 89 78;
+    --accent: 172 68 14;
+    --accent-soft: 253 236 224;
+    --accent-ink: 140 55 10;
 
-    --success: 54 118 80;
-    --success-soft: 228 240 231;
-    --success-ink: 41 93 62;
+    --success: 27 121 83;
+    --success-soft: 226 243 234;
+    --success-ink: 17 90 62;
 
-    --warning: 150 118 40;
-    --warning-soft: 244 238 222;
-    --warning-ink: 105 82 28;
+    --warning: 172 68 14;
+    --warning-soft: 253 236 224;
+    --warning-ink: 140 55 10;
 
-    --danger: 189 73 78;
-    --danger-solid: 173 61 67;
-    --danger-soft: 247 230 230;
-    --danger-ink: 147 49 55;
+    --danger: 185 44 52;
+    --danger-solid: 170 36 44;
+    --danger-soft: 251 231 232;
+    --danger-ink: 146 30 38;
     --on-danger: 255 255 255;
 
-    --sky: 183 201 214;
-    --sand: 219 205 174;
+    --sun: 226 98 42; /* decorative orange */
+    --mint: 43 172 122; /* decorative green */
 
-    --chart-baseline: 53 88 111;
-    --chart-approved: 31 154 138;
-    --chart-pending: 150 118 40;
-    --chart-raised: 47 111 175;
-    --chart-declined: 196 72 78;
+    --chart-baseline: 61 64 70;
+    --chart-approved: 30 158 108;
+    --chart-pending: 226 98 42;
+    --chart-raised: 226 98 42;
+    --chart-declined: 122 79 168;
 
-    --deep: 17 17 17;
-    --on-deep: 240 240 240;
-    --on-deep-2: 183 201 214;
+    --deep: 10 10 11;
+    --deep-2: 39 39 41; /* inner panel on black */
+    --on-deep: 255 255 255;
+    --on-deep-2: 190 193 199;
 
-    --overlay: 17 17 17;
-    --overlay-alpha: 0.4;
-    --shadow-color: 17 17 17;
-    --shadow-card: 0 1px 2px rgb(var(--shadow-color) / 0.04);
-    --shadow-lift: 0 10px 24px -14px rgb(var(--shadow-color) / 0.2), 0 2px 6px -2px rgb(var(--shadow-color) / 0.06);
-    --shadow-pop: 0 24px 56px -20px rgb(var(--shadow-color) / 0.3), 0 6px 16px -8px rgb(var(--shadow-color) / 0.14);
+    --overlay: 10 10 11;
+    --overlay-alpha: 0.45;
+    --shadow-color: 10 10 11;
+    --shadow-card: 0 1px 2px rgb(var(--shadow-color) / 0.03);
+    --shadow-lift: 0 16px 32px -18px rgb(var(--shadow-color) / 0.22), 0 3px 8px -3px rgb(var(--shadow-color) / 0.08);
+    --shadow-pop: 0 28px 60px -22px rgb(var(--shadow-color) / 0.32), 0 8px 18px -10px rgb(var(--shadow-color) / 0.14);
 
     --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   }
@@ -78,64 +81,68 @@
   :root[data-theme="dark"] {
     color-scheme: dark;
 
-    --canvas: 17 17 17;
-    --surface: 27 27 26;
-    --surface-2: 37 37 35;
-    --elevated: 43 43 41;
-    --sidebar: 22 22 21;
+    --canvas: 12 12 13;
+    --surface: 22 23 25;
+    --surface-2: 30 31 34;
+    --face: 30 31 34;
+    --well: 22 23 25;
+    --frame: 44 45 50;
+    --elevated: 36 37 41;
+    --sidebar: 12 12 13;
 
-    --ink: 240 240 240;
-    --ink-2: 186 188 182;
-    --ink-3: 150 152 146;
-    --faint: 111 112 108;
+    --ink: 244 244 245;
+    --ink-2: 194 196 202;
+    --ink-3: 152 155 163;
+    --faint: 108 110 118;
 
-    --line: 49 49 47;
-    --line-strong: 108 109 105;
-    --divider: 40 40 38;
+    --line: 44 45 50;
+    --line-strong: 112 115 124;
+    --divider: 40 41 45;
 
-    --brand: 183 201 214;
-    --brand-hover: 206 219 229;
-    --brand-soft: 38 49 58;
-    --brand-ink: 201 216 228;
-    --on-brand: 17 17 17;
+    --brand: 72 201 150;
+    --brand-hover: 104 214 170;
+    --brand-soft: 20 48 37;
+    --brand-ink: 140 226 191;
+    --on-brand: 5 30 20;
 
-    --accent: 143 181 167;
-    --accent-soft: 30 46 41;
-    --accent-ink: 168 204 190;
+    --accent: 255 150 96;
+    --accent-soft: 56 32 20;
+    --accent-ink: 255 181 141;
 
-    --success: 127 191 146;
-    --success-soft: 29 47 35;
-    --success-ink: 156 211 172;
+    --success: 72 201 150;
+    --success-soft: 20 48 37;
+    --success-ink: 140 226 191;
 
-    --warning: 219 205 174;
-    --warning-soft: 52 46 31;
-    --warning-ink: 229 217 188;
+    --warning: 255 150 96;
+    --warning-soft: 56 32 20;
+    --warning-ink: 255 181 141;
 
-    --danger: 229 135 139;
-    --danger-solid: 229 135 139;
-    --danger-soft: 59 33 34;
-    --danger-ink: 241 164 167;
-    --on-danger: 17 17 17;
+    --danger: 240 124 128;
+    --danger-solid: 240 124 128;
+    --danger-soft: 60 28 30;
+    --danger-ink: 250 164 167;
+    --on-danger: 24 8 9;
 
-    --sky: 183 201 214;
-    --sand: 198 186 152;
+    --sun: 232 128 72;
+    --mint: 47 174 126;
 
-    --chart-baseline: 112 140 160;
-    --chart-approved: 31 163 142;
-    --chart-pending: 198 186 152;
-    --chart-raised: 74 132 204;
-    --chart-declined: 212 88 94;
+    --chart-baseline: 150 154 164;
+    --chart-approved: 47 174 126;
+    --chart-pending: 224 116 60;
+    --chart-raised: 224 116 60;
+    --chart-declined: 138 114 208;
 
-    --deep: 37 37 35;
-    --on-deep: 240 240 240;
-    --on-deep-2: 183 201 214;
+    --deep: 0 0 0;
+    --deep-2: 30 31 34;
+    --on-deep: 255 255 255;
+    --on-deep-2: 180 183 190;
 
     --overlay: 0 0 0;
-    --overlay-alpha: 0.7;
+    --overlay-alpha: 0.72;
     --shadow-color: 0 0 0;
     --shadow-card: 0 1px 2px rgb(var(--shadow-color) / 0.4);
-    --shadow-lift: 0 14px 30px -14px rgb(var(--shadow-color) / 0.7);
-    --shadow-pop: 0 30px 64px -20px rgb(var(--shadow-color) / 0.82), 0 0 0 1px rgb(255 255 255 / 0.04);
+    --shadow-lift: 0 16px 32px -16px rgb(var(--shadow-color) / 0.75);
+    --shadow-pop: 0 30px 64px -20px rgb(var(--shadow-color) / 0.82), 0 0 0 1px rgb(255 255 255 / 0.05);
   }
 
   html {
@@ -152,7 +159,6 @@
   h1,
   h2,
   h3 {
-    font-family: var(--font-display), var(--font-sans), system-ui, sans-serif;
     text-wrap: balance;
   }
 
@@ -189,12 +195,36 @@
 }
 
 @layer components {
-  /* Card surface shared by Card and by hand-built panels. */
+  /*
+   * Card surface shared by Card and by hand-built panels: a grey face in a darker frame.
+   * Inside it, surface-2 turns into a light well so nested blocks still stand apart.
+   */
   .panel {
-    border: 1px solid rgb(var(--line));
-    border-radius: 16px;
-    background-color: rgb(var(--surface));
-    box-shadow: var(--shadow-card);
+    --surface-2: var(--well);
+    border: 3px solid rgb(var(--frame));
+    border-radius: 20px;
+    background-color: rgb(var(--face));
+  }
+
+  /* Black emphasis card. Its frame stays visible on a dark page too. */
+  .panel-deep {
+    border: 3px solid rgb(var(--deep));
+    border-radius: 20px;
+    background-color: rgb(var(--deep));
+    color: rgb(var(--on-deep));
+  }
+
+  [data-theme="dark"] .panel-deep {
+    border-color: rgb(var(--frame));
+  }
+
+  /* Page and section headlines. */
+  .headline {
+    font-weight: 500;
+    line-height: 1.04;
+    letter-spacing: -0.015em;
+    text-transform: uppercase;
+    text-wrap: balance;
   }
 
   /*
@@ -286,6 +316,100 @@
 
   .pb-safe {
     padding-bottom: max(1rem, env(safe-area-inset-bottom));
+  }
+}
+
+/*
+ * Scroll reveal (see components/marketing/Reveal.tsx). Only elements still below the screen
+ * are ever hidden, and only once JavaScript runs, so content is never lost without it.
+ */
+[data-reveal] {
+  transition: opacity 600ms var(--ease-out), transform 600ms var(--ease-out);
+}
+
+[data-reveal="hidden"] {
+  opacity: 0;
+  transform: translateY(22px);
+}
+
+[data-reveal] .reveal-late {
+  transition: opacity 500ms var(--ease-out) 220ms;
+}
+
+[data-reveal="hidden"] .reveal-late {
+  opacity: 0;
+}
+
+.marquee {
+  mask-image: linear-gradient(90deg, transparent, black 12%, black 88%, transparent);
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee 38s linear infinite;
+}
+
+.marquee:hover .marquee-track,
+.marquee:focus-within .marquee-track {
+  animation-play-state: paused;
+}
+
+.float {
+  animation: float 6s ease-in-out infinite alternate;
+  animation-delay: calc(var(--i, 0) * -0.9s);
+}
+
+/* Out and back once, under five seconds, for pages that have no pause control. */
+.float-once {
+  animation-duration: 2.4s;
+  animation-delay: 0s;
+  animation-iteration-count: 2;
+}
+
+/* The visitor's pause switch stops every looping animation on the page. */
+:root:has(.motion-pause:checked) :is(.marquee-track, .float) {
+  animation-play-state: paused;
+}
+
+/* Graph paper with plus marks, fading out towards the edges. */
+.grid-paper {
+  background-image: linear-gradient(rgb(var(--line) / 0.7) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(var(--line) / 0.7) 1px, transparent 1px);
+  background-size: 34px 34px;
+  mask-image: radial-gradient(closest-side, black 45%, transparent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee {
+    mask-image: none;
+  }
+
+  .marquee-track {
+    animation: none;
+    flex-wrap: wrap;
+    justify-content: center;
+    width: auto;
+  }
+
+  .marquee-copy {
+    display: none;
+  }
+
+  .float {
+    animation: none;
+  }
+}
+
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes float {
+  to {
+    transform: translateY(-9px);
   }
 }
 

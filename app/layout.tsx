@@ -1,11 +1,11 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, Manrope } from "next/font/google";
+import { Inter } from "next/font/google";
 import { MotionProvider } from "@/components/theme/MotionProvider";
 import { THEME_INIT_SCRIPT } from "@/lib/theme";
 import "./globals.css";
 
 const sans = Inter({ subsets: ["latin"], display: "swap", variable: "--font-sans" });
-const display = Manrope({ subsets: ["latin"], display: "swap", variable: "--font-display" });
+
 
 export const metadata: Metadata = {
   title: "ScopeGuard - Eliminate Scope Creep",
@@ -15,8 +15,8 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#F0F0F0" },
-    { media: "(prefers-color-scheme: dark)", color: "#111111" },
+    { media: "(prefers-color-scheme: light)", color: "#FFFFFF" },
+    { media: "(prefers-color-scheme: dark)", color: "#0C0C0D" },
   ],
 };
 
@@ -27,7 +27,7 @@ export default function RootLayout({
 }>) {
   return (
     // data-theme is set by the inline script before React loads.
-    <html lang="en" className={`${sans.variable} ${display.variable}`} suppressHydrationWarning>
+    <html lang="en" className={sans.variable} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
       </head>

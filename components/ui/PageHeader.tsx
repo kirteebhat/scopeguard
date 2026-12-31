@@ -40,13 +40,13 @@ export function PageHeader({
           </Link>
         )}
         <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
-          <h1 className="text-3xl font-extrabold leading-tight tracking-[-0.03em] text-ink break-words sm:text-4xl">
+          <h1 className="headline text-2xl text-ink break-words sm:text-[2rem]">
             {title}
           </h1>
           {badge}
         </div>
         {description && (
-          <p className="max-w-2xl text-base leading-relaxed text-ink-2">
+          <p className="max-w-2xl text-sm leading-relaxed text-ink-3">
             {description}
           </p>
         )}

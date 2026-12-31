@@ -155,7 +155,7 @@ export function Dialog({
             </button>
 
             {title && (
-              <h2 className="pr-12 text-xl font-bold leading-7 tracking-tight text-ink">
+              <h2 className="headline pr-12 text-xl text-ink">
                 {title}
               </h2>
             )}
