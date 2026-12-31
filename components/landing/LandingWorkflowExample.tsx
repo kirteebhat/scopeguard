@@ -5,6 +5,7 @@ import { motion, AnimatePresence } from "motion/react";
 import {
   CheckCircle2,
   Lock,
+  ShieldCheck,
   ArrowRight,
   RotateCcw,
   Smartphone,
@@ -14,6 +15,7 @@ import {
 import { Card, CardContent } from "@/components/ui/Card";
 import { Button } from "@/components/ui/Button";
 import { Badge } from "@/components/ui/Badge";
+import { SLIDE } from "@/lib/motion";
 
 export type WorkflowStep = "draft" | "pending" | "client";
 
@@ -58,11 +60,11 @@ export function LandingWorkflowExample({ defaultTab = "agency" }: LandingWorkflo
   ];
 
   return (
-    <section id="workflow-example" className="scroll-mt-20 bg-canvas py-16 sm:py-24">
+    <section id="workflow-example" className="scroll-mt-16 border-t border-line bg-paper py-20 sm:py-28">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
         <div className="max-w-3xl mx-auto text-center space-y-4 mb-10 sm:mb-14">
-          <h2 className="headline text-3xl text-ink sm:text-[2.5rem]">
+          <h2 className="headline text-3xl text-ink sm:text-5xl">
             See the Approval Workflow in Action
           </h2>
 
@@ -81,7 +83,7 @@ export function LandingWorkflowExample({ defaultTab = "agency" }: LandingWorkflo
           <div
             role="tablist"
             aria-label="Change request lifecycle steps"
-            className="grid w-full grid-cols-3 gap-1 rounded-[2rem] bg-face p-1.5 sm:inline-flex sm:w-auto"
+            className="grid w-full grid-cols-3 gap-1 rounded-xl border border-line bg-surface p-1.5 sm:inline-flex sm:w-auto"
           >
             {steps.map((step) => {
               const isActive = activeStep === step.id;
@@ -93,13 +95,14 @@ export function LandingWorkflowExample({ defaultTab = "agency" }: LandingWorkflo
                   aria-selected={isActive}
                   type="button"
                   onClick={() => setActiveStep(step.id)}
-                  className={`flex min-h-11 items-center justify-center gap-2 rounded-full px-2 py-2.5 text-center text-xs font-medium transition-colors duration-150 sm:px-5 sm:text-sm ${
-                    isActive
-                      ? "bg-ink text-canvas"
-                      : "text-ink-2 hover:text-ink hover:bg-surface-2/60"
+                  className={`relative flex min-h-11 items-center justify-center gap-2 rounded-lg px-2 py-2.5 text-center text-xs font-medium transition-colors duration-150 active:scale-[0.98] sm:px-5 sm:text-sm ${
+                    isActive ? "text-canvas" : "text-ink-2 hover:text-ink hover:bg-surface-2/60"
                   }`}
                 >
-                  <span className="flex flex-col items-center gap-1.5 sm:flex-row">
+                  {isActive && (
+                    <motion.span layoutId="workflow-tab" transition={SLIDE} aria-hidden="true" className="absolute inset-0 rounded-lg bg-ink" />
+                  )}
+                  <span className="relative z-10 flex flex-col items-center gap-1.5 sm:flex-row">
                     {step.icon}
                     <span>{step.number}. {step.title}</span>
                   </span>
@@ -213,7 +216,8 @@ export function LandingWorkflowExample({ defaultTab = "agency" }: LandingWorkflo
                         “Subcontractor cost is ₹30,000. Margin is ₹20,000. Requires Stripe India KYC approval before sandbox release.”
                       </p>
                       <span className="text-xs text-warning-ink italic block pt-1">
-                        🛡️ Security Rule 1.1: Stripped before generating version snapshots. Never sent to client browser.
+                        <ShieldCheck aria-hidden="true" className="mr-1.5 inline h-3.5 w-3.5" />
+                        Security Rule 1.1: Stripped before generating version snapshots. Never sent to client browser.
                       </span>
                     </div>
 
@@ -324,7 +328,8 @@ export function LandingWorkflowExample({ defaultTab = "agency" }: LandingWorkflo
                         “Subcontractor cost is ₹30,000. Margin is ₹20,000. Requires Stripe India KYC approval before sandbox release.”
                       </p>
                       <span className="text-xs text-warning-ink italic block pt-1">
-                        🛡️ Security Rule 1.1: Stripped before generating version snapshots. Never sent to client browser.
+                        <ShieldCheck aria-hidden="true" className="mr-1.5 inline h-3.5 w-3.5" />
+                        Security Rule 1.1: Stripped before generating version snapshots. Never sent to client browser.
                       </span>
                     </div>
 
@@ -428,7 +433,9 @@ export function LandingWorkflowExample({ defaultTab = "agency" }: LandingWorkflo
                             </label>
                             <input
                               id="client-name-input"
+                              name="approverName"
                               type="text"
+                              autoComplete="off"
                               value={clientName}
                               onChange={(e) => setClientName(e.target.value)}
                               className="w-full px-3.5 py-2 text-sm rounded-lg border border-line-strong/70 bg-surface focus:outline-none focus:ring-2 focus:ring-brand"
@@ -459,7 +466,8 @@ export function LandingWorkflowExample({ defaultTab = "agency" }: LandingWorkflo
                           </div>
 
                           <p className="text-xs text-ink-2 italic">
-                            🔒 Secure token authentication. Approving creates an immutable audit record and atomically updates project totals.
+                            <Lock aria-hidden="true" className="mr-1.5 inline h-3.5 w-3.5" />
+                            Secure token authentication. Approving creates an immutable audit record and atomically updates project totals.
                           </p>
                         </div>
                       ) : clientDecision === "approved" ? (

@@ -1,8 +1,6 @@
 import React from "react";
-import { CheckCircle2, FileText, History, IndianRupee, Link2, Send } from "lucide-react";
 import { Brand } from "@/components/layout/Brand";
 import { ThemeSwitcher } from "@/components/theme/ThemeSwitcher";
-import { OrbitField, type OrbitIcon } from "@/components/marketing/OrbitField";
 
 const STEPS = [
   "Record the agreed budget, deadline, and deliverables.",
@@ -10,42 +8,36 @@ const STEPS = [
   "Project totals update only when the client approves.",
 ];
 
-const ORBIT: OrbitIcon[] = [
-  { icon: FileText, x: 10, y: 14 },
-  { icon: Send, x: 50, y: 6, tone: "mint" },
-  { icon: Link2, x: 90, y: 16 },
-  { icon: IndianRupee, x: 92, y: 82, tone: "sun" },
-  { icon: CheckCircle2, x: 50, y: 94, tone: "mint" },
-  { icon: History, x: 8, y: 84 },
-];
-
 export default function AuthLayout({ children }: { children: React.ReactNode }) {
   return (
     <div className="min-h-screen bg-canvas lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)]">
       <aside aria-label="About ScopeGuard" className="hidden p-3 lg:flex lg:flex-col">
-        <div className="panel-deep flex flex-1 flex-col justify-between gap-8 overflow-hidden p-10 xl:p-14">
-          <Brand onDeep className="self-start text-on-deep" />
+        <div className="on-stage stage flex flex-1 flex-col justify-between gap-10 rounded-2xl p-10 xl:p-14">
+          <Brand onDeep className="self-start text-ink" />
 
           <div>
-            <p className="headline max-w-md text-4xl xl:text-5xl">Agree the change before you build it</p>
+            <p className="headline max-w-md text-4xl text-ink xl:text-5xl">
+              Agree the Change Before You Build It
+            </p>
 
-            <OrbitField icons={ORBIT} loop={false} className="mt-8 max-w-lg py-12">
-              <ol className="relative mx-auto max-w-xs space-y-1.5">
-                {STEPS.map((step, index) => (
-                  <li
-                    key={step}
-                    className="enter flex gap-3 rounded-2xl bg-deep-2 p-4 text-sm text-on-deep-2"
-                    style={{ "--i": index * 3 } as React.CSSProperties}
-                  >
-                    <span className="tabular-nums text-on-deep">{index + 1}</span>
-                    {step}
-                  </li>
-                ))}
-              </ol>
-            </OrbitField>
+            <ol className="relative mt-10 max-w-md">
+              <span aria-hidden="true" className="grow-y absolute bottom-3 left-[11px] top-3 w-0.5 origin-top bg-line" />
+              {STEPS.map((step, index) => (
+                <li
+                  key={step}
+                  className="rise relative flex gap-4 py-3 text-sm leading-relaxed text-ink-2"
+                  style={{ "--d": `${150 + index * 140}ms` } as React.CSSProperties}
+                >
+                  <span className="relative flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-brand text-xs font-semibold tabular-nums text-on-brand">
+                    {index + 1}
+                  </span>
+                  {step}
+                </li>
+              ))}
+            </ol>
           </div>
 
-          <p className="text-sm text-on-deep-2">Client-approved change orders & budget protection</p>
+          <p className="text-sm text-ink-3">Client-approved change orders & budget protection</p>
         </div>
       </aside>
 
@@ -57,7 +49,7 @@ export default function AuthLayout({ children }: { children: React.ReactNode }) 
 
         <main className="flex flex-1 items-center justify-center py-8">
           <div className="w-full max-w-md">
-            <div className="panel px-5 py-8 sm:px-10">{children}</div>
+            <div className="panel rise px-5 py-8 sm:px-10">{children}</div>
           </div>
         </main>
       </div>

@@ -1,10 +1,13 @@
 "use client";
 
 import React, { useState } from "react";
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { Plus } from "lucide-react";
+import { DURATION, EASE_OUT } from "@/lib/motion";
 
 export function LandingFAQ() {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
+  const reducedMotion = useReducedMotion();
 
   const faqs = [
     {
@@ -34,38 +37,60 @@ export function LandingFAQ() {
   ];
 
   return (
-    <section id="faq" className="scroll-mt-20 bg-canvas py-16 sm:py-24">
-      <div className="mx-auto grid max-w-6xl gap-8 px-4 sm:px-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]">
-        <div>
-          <h2 className="headline text-3xl text-ink">Common Questions & Answers</h2>
-          <p className="mt-4 text-sm text-ink-3">
-            Everything you need to know about ScopeGuard approval workflows, security boundaries, and accounting rules.
-          </p>
+    <section id="faq" aria-labelledby="faq-heading" className="scroll-mt-16 bg-canvas py-20 sm:py-28">
+      <div className="mx-auto grid max-w-7xl gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:gap-12 lg:px-8">
+        <div className="lg:col-span-4">
+          <div className="lg:sticky lg:top-28">
+            <h2 id="faq-heading" className="headline text-3xl text-ink sm:text-[2.75rem]">
+              Common Questions & Answers
+            </h2>
+            <p className="mt-4 text-base leading-relaxed text-ink-2">
+              Everything you need to know about ScopeGuard approval workflows, security boundaries, and accounting rules.
+            </p>
+          </div>
         </div>
 
         {/* Accordion List */}
-        <div className="space-y-1.5">
+        <div className="border-b border-line lg:col-span-8">
           {faqs.map((faq, idx) => {
             const isOpen = openIndex === idx;
 
             return (
-              <div key={faq.q} className="rounded-2xl bg-face px-5 py-4 sm:px-6">
+              <div key={faq.q} className="border-t border-line">
                 <h3>
                   <button
                     type="button"
                     onClick={() => setOpenIndex(isOpen ? null : idx)}
-                    className="flex min-h-9 w-full items-center justify-between gap-4 rounded-lg text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-brand"
+                    className="group flex min-h-16 w-full items-center justify-between gap-6 py-4 text-left transition-colors hover:bg-surface-2/50 active:bg-surface-2"
                     aria-expanded={isOpen}
                   >
-                    <span className="text-sm font-medium text-ink sm:text-base">{faq.q}</span>
-                    <Plus
+                    <span className="font-display text-base font-semibold text-ink transition-transform duration-300 ease-out group-hover:translate-x-1 sm:text-lg">
+                      {faq.q}
+                    </span>
+                    <span
                       aria-hidden="true"
-                      className={`h-5 w-5 shrink-0 text-ink-3 transition-transform duration-200 ease-out ${isOpen ? "rotate-45" : ""}`}
-                    />
+                      className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-md border transition-colors duration-300 ${
+                        isOpen ? "border-brand bg-brand text-on-brand" : "border-line text-ink-2"
+                      }`}
+                    >
+                      <Plus className={`h-4 w-4 transition-transform duration-300 ease-out ${isOpen ? "rotate-45" : ""}`} />
+                    </span>
                   </button>
                 </h3>
 
-                {isOpen && <p className="enter mt-3 pr-8 text-sm leading-relaxed text-ink-2">{faq.a}</p>}
+                <AnimatePresence initial={false}>
+                  {isOpen && (
+                    <motion.div
+                      initial={{ height: 0, opacity: 0 }}
+                      animate={{ height: "auto", opacity: 1 }}
+                      exit={{ height: 0, opacity: 0 }}
+                      transition={{ duration: reducedMotion ? 0 : DURATION.ui, ease: EASE_OUT }}
+                      className="overflow-hidden"
+                    >
+                      <p className="max-w-2xl pb-6 pr-4 text-sm leading-relaxed text-ink-2 sm:text-base">{faq.a}</p>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
               </div>
             );
           })}

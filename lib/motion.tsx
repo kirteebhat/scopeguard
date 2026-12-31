@@ -5,6 +5,24 @@ import { motion, useReducedMotion, type Variants, type HTMLMotionProps } from "m
 import { cn } from "@/lib/utils";
 
 /**
+ * Timings and curves. CSS uses the same values through the custom properties in app/globals.css.
+ */
+export const EASE_OUT: [number, number, number, number] = [0.22, 1, 0.36, 1];
+export const EASE_IN_OUT: [number, number, number, number] = [0.65, 0, 0.35, 1];
+
+export const DURATION = { micro: 0.18, ui: 0.28, reveal: 0.7 } as const;
+
+/** Shared indicators (tabs, navigation) slide without overshoot. */
+export const SLIDE = { type: "spring", stiffness: 420, damping: 40 } as const;
+
+/** One panel replacing another. */
+export const SWAP = {
+  initial: { opacity: 0, y: 16 },
+  animate: { opacity: 1, y: 0, transition: { duration: DURATION.ui, ease: EASE_OUT } },
+  exit: { opacity: 0, y: -10, transition: { duration: DURATION.micro, ease: EASE_IN_OUT } },
+};
+
+/**
  * Standard B2B Motion Physics and Easing Tokens
  */
 export const springPhysics = {

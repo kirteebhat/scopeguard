@@ -4,13 +4,13 @@ import { Shield } from "lucide-react";
 
 export function LandingFooter() {
   return (
-    <footer className="overflow-hidden border-t border-on-deep/10 bg-deep pt-12 text-on-deep-2 sm:pt-16">
+    <footer className="border-t border-on-deep/10 bg-stage pb-10 pt-14 text-on-deep-2 sm:pt-16">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
         <div className="grid grid-cols-1 md:grid-cols-4 gap-8 lg:gap-12">
           {/* Brand Column */}
           <div className="md:col-span-1 space-y-3">
             <Link href="/" className="flex items-center gap-2.5 text-on-deep">
-              <div className="flex h-8 w-8 items-center justify-center rounded-full bg-on-deep text-deep">
+              <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-on-deep text-deep">
                 <Shield aria-hidden="true" className="w-4 h-4" />
               </div>
               <span className="text-base font-bold tracking-tight text-on-deep" translate="no">
@@ -27,29 +27,29 @@ export function LandingFooter() {
             <h3 className="text-xs font-bold text-on-deep">
               Product
             </h3>
-            <ul className="space-y-2 text-xs">
+            <ul className="text-xs">
               <li>
-                <a href="#how-it-works" className="hover:text-on-deep transition-colors">
+                <a href="#how-it-works" className="inline-flex min-h-8 items-center transition-colors hover:text-on-deep">
                   How It Works
                 </a>
               </li>
               <li>
-                <a href="#workflow-example" className="hover:text-on-deep transition-colors">
+                <a href="#workflow-example" className="inline-flex min-h-8 items-center transition-colors hover:text-on-deep">
                   Approval Example
                 </a>
               </li>
               <li>
-                <a href="#benefits" className="hover:text-on-deep transition-colors">
+                <a href="#benefits" className="inline-flex min-h-8 items-center transition-colors hover:text-on-deep">
                   Core Benefits
                 </a>
               </li>
               <li>
-                <a href="#pricing" className="hover:text-on-deep transition-colors">
+                <a href="#pricing" className="inline-flex min-h-8 items-center transition-colors hover:text-on-deep">
                   Pricing Plans
                 </a>
               </li>
               <li>
-                <a href="#faq" className="hover:text-on-deep transition-colors">
+                <a href="#faq" className="inline-flex min-h-8 items-center transition-colors hover:text-on-deep">
                   FAQ
                 </a>
               </li>
@@ -61,24 +61,24 @@ export function LandingFooter() {
             <h3 className="text-xs font-bold text-on-deep">
               Platform
             </h3>
-            <ul className="space-y-2 text-xs">
+            <ul className="text-xs">
               <li>
-                <Link href="/signup" className="hover:text-on-deep transition-colors">
+                <Link href="/signup" className="inline-flex min-h-8 items-center transition-colors hover:text-on-deep">
                   Create Workspace
                 </Link>
               </li>
               <li>
-                <Link href="/login" className="hover:text-on-deep transition-colors">
+                <Link href="/login" className="inline-flex min-h-8 items-center transition-colors hover:text-on-deep">
                   Sign In to Dashboard
                 </Link>
               </li>
               <li>
-                <Link href="/dashboard" className="hover:text-on-deep transition-colors">
+                <Link href="/dashboard" className="inline-flex min-h-8 items-center transition-colors hover:text-on-deep">
                   Agency Dashboard
                 </Link>
               </li>
               <li>
-                <Link href="/projects" className="hover:text-on-deep transition-colors">
+                <Link href="/projects" className="inline-flex min-h-8 items-center transition-colors hover:text-on-deep">
                   Projects Overview
                 </Link>
               </li>
@@ -110,13 +110,6 @@ export function LandingFooter() {
           </p>
         </div>
       </div>
-      <p
-        aria-hidden="true"
-        translate="no"
-        className="pointer-events-none mt-8 select-none whitespace-nowrap text-center text-[17.5vw] font-medium leading-[0.72] tracking-[-0.05em] text-on-deep/15"
-      >
-        ScopeGuard
-      </p>
     </footer>
   );
 }

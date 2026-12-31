@@ -3,7 +3,7 @@
 import React, { useEffect, useRef, useState } from "react";
 
 /**
- * Fades a block up as it is scrolled into view; children marked "reveal-late" follow a beat later.
+ * Fades a block up as it is scrolled into view.
  *
  * The server renders it visible. Only blocks still below the screen when React starts are hidden,
  * so nothing is lost without JavaScript and nothing already on screen flickers.

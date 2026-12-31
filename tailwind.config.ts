@@ -45,6 +45,11 @@ const config: Config = {
           raised: token("chart-raised"),
           declined: token("chart-declined"),
         },
+        stage: { DEFAULT: token("stage"), 2: token("stage-2") },
+        "on-stage": { DEFAULT: token("on-stage"), 2: token("on-stage-2") },
+        signed: token("signed"),
+        unsigned: token("unsigned"),
+        paper: token("paper"),
         sun: token("sun"),
         mint: token("mint"),
         frame: token("frame"),
@@ -76,7 +81,7 @@ const config: Config = {
       },
       fontFamily: {
         sans: ["var(--font-sans)", "system-ui", "-apple-system", '"Segoe UI"', "sans-serif"],
-        display: ["var(--font-sans)", "system-ui", "sans-serif"],
+        display: ["var(--font-display)", "var(--font-sans)", "system-ui", "sans-serif"],
       },
       fontSize: {
         xs: ["0.8125rem", { lineHeight: "1.2rem" }],

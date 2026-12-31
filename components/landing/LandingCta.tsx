@@ -1,38 +1,40 @@
-import React from "react";
-import { CalendarClock, CheckCircle2, FileText, History, IndianRupee, Link2, Mail, Send } from "lucide-react";
-import { ButtonLink } from "@/components/ui/ButtonLink";
-import { OrbitField, type OrbitIcon } from "@/components/marketing/OrbitField";
+"use client";
+
+import React, { useRef } from "react";
+import { CtaLink, QuietLink } from "@/components/marketing/CtaLink";
 import { Reveal } from "@/components/marketing/Reveal";
+import { usePointerVars } from "@/lib/use-pointer-vars";
 
-const ORBIT: OrbitIcon[] = [
-  { icon: FileText, x: 33, y: 9 },
-  { icon: Send, x: 67, y: 9, tone: "mint" },
-  { icon: Link2, x: 88, y: 32 },
-  { icon: IndianRupee, x: 92, y: 64, tone: "sun" },
-  { icon: CheckCircle2, x: 70, y: 92, tone: "mint" },
-  { icon: CalendarClock, x: 30, y: 92 },
-  { icon: History, x: 8, y: 64, tone: "sun" },
-  { icon: Mail, x: 12, y: 32 },
-];
-
+/** Where the story ends: the whole line signed. */
 export function LandingCta() {
+  const ref = useRef<HTMLElement>(null);
+  usePointerVars(ref);
+
   return (
-    <section aria-labelledby="cta-heading" className="overflow-hidden bg-canvas py-16 sm:py-24">
-      <div className="mx-auto max-w-3xl px-4 sm:px-6">
-        <Reveal className="text-center">
-          <h2 id="cta-heading" className="headline mx-auto max-w-xl text-3xl text-ink sm:text-[2.5rem]">
-            Get the next change signed before you build it
-          </h2>
-          <OrbitField icons={ORBIT} className="mx-auto mt-6 flex min-h-[20rem] max-w-xl items-center justify-center">
-            <div className="reveal-late max-w-[15rem]">
-              <p className="text-sm text-ink-3">
+    <section ref={ref} aria-labelledby="cta-heading" className="on-stage stage py-24 sm:py-32">
+      <div aria-hidden="true" className="beam -z-10" />
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <Reveal className="signed-off">
+          {/* The same three parts as the hero's line, every one of them now solid. */}
+          <div aria-hidden="true" className="flex h-3 gap-0.5">
+            <span className="signed-off-part block rounded-l-sm bg-chart-baseline" style={{ flex: 10 }} />
+            <span className="signed-off-part block bg-chart-approved" style={{ flex: 1, transitionDelay: "300ms" }} />
+            <span className="signed-off-part block rounded-r-sm bg-chart-approved" style={{ flex: 2, transitionDelay: "600ms" }} />
+          </div>
+          <div className="mt-10 grid gap-8 lg:grid-cols-12 lg:items-end lg:gap-12">
+            <h2 id="cta-heading" className="headline text-4xl text-ink sm:text-6xl lg:col-span-7">
+              Get the Next Change Signed Before You Build It
+            </h2>
+            <div className="lg:col-span-5">
+              <p className="text-base leading-relaxed text-ink-2 sm:text-lg">
                 Set up a project, write the change, and send your client one link.
               </p>
-              <ButtonLink href="/signup" variant="primary" size="lg" className="mt-5">
-                Create your workspace
-              </ButtonLink>
+              <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+                <CtaLink href="/signup">Create Your Workspace</CtaLink>
+                <QuietLink href="#workflow-example">Try the Approval Demo</QuietLink>
+              </div>
             </div>
-          </OrbitField>
+          </div>
         </Reveal>
       </div>
     </section>

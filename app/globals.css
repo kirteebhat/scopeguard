@@ -3,10 +3,9 @@
 @tailwind utilities;
 
 /*
- * Design tokens. White page, near-black type, and grey cards inside a slightly darker frame.
- * Green marks action and agreement, orange marks work that is waiting, black panels carry
- * emphasis. Each theme is tuned on its own. Values are RGB channels so Tailwind opacity
- * modifiers work.
+ * Design tokens. The landing page moves from a dark "stage" (work nobody has agreed to yet) to
+ * light "paper" (work on record). Mint means signed, apricot means waiting for a signature.
+ * Each theme is tuned on its own. Values are RGB channels so Tailwind opacity modifiers work.
  */
 @layer base {
   :root {
@@ -75,7 +74,23 @@
     --shadow-lift: 0 16px 32px -18px rgb(var(--shadow-color) / 0.22), 0 3px 8px -3px rgb(var(--shadow-color) / 0.08);
     --shadow-pop: 0 28px 60px -22px rgb(var(--shadow-color) / 0.32), 0 8px 18px -10px rgb(var(--shadow-color) / 0.14);
 
+    /* Stage: the same in both themes apart from depth. */
+    --stage: 6 21 19;
+    --stage-2: 13 41 36;
+    --on-stage: 237 247 243;
+    --on-stage-2: 178 201 193;
+    --signed: 72 214 158;
+    --unsigned: 244 150 94;
+
+    --paper: 244 247 246;
+
+    /* Motion: one set of timings and curves for the whole product. */
     --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+    --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+    --dur-press: 120ms;
+    --dur-micro: 180ms;
+    --dur-ui: 280ms;
+    --dur-reveal: 700ms;
   }
 
   :root[data-theme="dark"] {
@@ -137,6 +152,10 @@
     --on-deep: 255 255 255;
     --on-deep-2: 180 183 190;
 
+    --stage: 4 15 14;
+    --stage-2: 10 32 28;
+    --paper: 16 18 19;
+
     --overlay: 0 0 0;
     --overlay-alpha: 0.72;
     --shadow-color: 0 0 0;
@@ -164,6 +183,19 @@
 
   ::selection {
     background-color: rgb(var(--brand) / 0.22);
+  }
+
+  /* No double-tap zoom delay on controls. */
+  a,
+  button,
+  label,
+  summary {
+    touch-action: manipulation;
+  }
+
+  /* Controls focused on the landing page stop below its fixed header. */
+  .landing :is(a, button, input) {
+    scroll-margin-top: 5rem;
   }
 
   *:focus-visible {
@@ -195,21 +227,18 @@
 }
 
 @layer components {
-  /*
-   * Card surface shared by Card and by hand-built panels: a grey face in a darker frame.
-   * Inside it, surface-2 turns into a light well so nested blocks still stand apart.
-   */
+  /* Card surface shared by Card and by hand-built panels. surface-2 becomes a light well inside. */
   .panel {
     --surface-2: var(--well);
-    border: 3px solid rgb(var(--frame));
-    border-radius: 20px;
+    border: 1px solid rgb(var(--frame));
+    border-radius: 16px;
     background-color: rgb(var(--face));
   }
 
-  /* Black emphasis card. Its frame stays visible on a dark page too. */
+  /* Dark emphasis card. Its edge stays visible on a dark page too. */
   .panel-deep {
-    border: 3px solid rgb(var(--deep));
-    border-radius: 20px;
+    border: 1px solid rgb(var(--deep));
+    border-radius: 16px;
     background-color: rgb(var(--deep));
     color: rgb(var(--on-deep));
   }
@@ -220,10 +249,10 @@
 
   /* Page and section headlines. */
   .headline {
-    font-weight: 500;
-    line-height: 1.04;
-    letter-spacing: -0.015em;
-    text-transform: uppercase;
+    font-family: var(--font-display), var(--font-sans), system-ui, sans-serif;
+    font-weight: 620;
+    line-height: 1.1;
+    letter-spacing: -0.022em;
     text-wrap: balance;
   }
 
@@ -244,10 +273,6 @@
 }
 
 @layer utilities {
-  .font-display {
-    font-family: var(--font-display), var(--font-sans), system-ui, sans-serif;
-  }
-
   /* Skip to content link */
   .skip-to-content {
     position: absolute;
@@ -320,9 +345,366 @@
 }
 
 /*
+ * Stage, paper and the motion language built on them.
+ */
+@layer components {
+  /* Inside a stage every token resolves for a dark background, so shared components just work. */
+  .on-stage {
+    color-scheme: dark;
+    --canvas: var(--stage);
+    --surface: 14 37 33;
+    --surface-2: 22 50 44;
+    --well: 14 37 33;
+    --face: 14 37 33;
+    --frame: 40 68 61;
+    --elevated: 17 43 38;
+    --ink: 237 247 243;
+    --ink-2: 196 216 209;
+    --ink-3: 150 178 168;
+    --line: 40 68 61;
+    --line-strong: 106 139 129;
+    --divider: 33 57 51;
+    --brand: var(--signed);
+    --brand-hover: 122 232 184;
+    --brand-soft: 18 58 45;
+    --brand-ink: 148 232 196;
+    --on-brand: 4 28 19;
+    --accent: var(--unsigned);
+    --accent-soft: 62 37 24;
+    --accent-ink: 255 188 148;
+    --success: var(--signed);
+    --success-soft: 18 58 45;
+    --success-ink: 148 232 196;
+    --warning: var(--unsigned);
+    --warning-soft: 62 37 24;
+    --warning-ink: 255 188 148;
+    --chart-baseline: 128 156 146;
+    --chart-approved: var(--signed);
+    --chart-pending: var(--unsigned);
+    --shadow-color: 0 0 0;
+    color: rgb(var(--ink));
+  }
+
+  .stage {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    background-color: rgb(var(--stage));
+    background-image:
+      radial-gradient(52rem 34rem at 94% -6%, rgb(var(--unsigned) / 0.19), transparent 64%),
+      radial-gradient(46rem 40rem at -8% 88%, rgb(var(--signed) / 0.17), transparent 66%),
+      radial-gradient(70rem 40rem at 64% 60%, rgb(var(--stage-2)), transparent 72%),
+      linear-gradient(168deg, rgb(var(--stage)) 12%, rgb(var(--stage-2)) 58%, rgb(var(--stage)) 100%);
+  }
+
+  /* Fine grain, so the long gradients do not band. */
+  .stage::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    opacity: 0.09;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .7 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  .paper {
+    background-color: rgb(var(--paper));
+    background-image:
+      radial-gradient(44rem 28rem at 100% 0%, rgb(var(--mint) / 0.1), transparent 70%),
+      radial-gradient(40rem 30rem at 0% 100%, rgb(var(--sun) / 0.07), transparent 70%);
+  }
+
+  /* A page of paper lying on the stage: light in both themes. */
+  .slip {
+    background-color: rgb(247 250 248);
+    color: rgb(12 24 20);
+  }
+
+  /* A sheet of paper coming up over the stage. */
+  .sheet {
+    position: relative;
+    z-index: 1;
+    margin-top: -1.75rem;
+    border-radius: 1.75rem 1.75rem 0 0;
+  }
+
+  /* Load sequence: CSS only, so it needs no JavaScript and shifts no layout. */
+  .line-mask {
+    display: block;
+    overflow: hidden;
+    padding-bottom: 0.12em;
+    margin-bottom: -0.12em;
+  }
+
+  .line-rise {
+    display: block;
+    animation: line-rise 760ms var(--ease-out) backwards;
+    animation-delay: var(--d, 0ms);
+  }
+
+  .rise {
+    animation: rise var(--dur-reveal) var(--ease-out) backwards;
+    animation-delay: var(--d, 0ms);
+  }
+
+  /* One slow pass of light across the hero, then it rests. */
+  .sweep {
+    animation: sweep 4.6s var(--ease-in-out) backwards;
+  }
+
+  /* Pointer depth: the variables come from usePointerVars and stay at 0 on touch screens. */
+  .depth {
+    transform: translate3d(
+      calc(var(--px, 0) * var(--depth, 8px)),
+      calc(var(--py, 0) * var(--depth, 8px)),
+      0
+    );
+  }
+
+  /* Primary call to action: a block with its arrow in a separate compartment. */
+  .cta {
+    --cta-bg: var(--brand);
+    --cta-fg: var(--on-brand);
+    --cta-wipe: var(--brand-hover);
+    position: relative;
+    isolation: isolate;
+    display: inline-flex;
+    min-height: 3.25rem;
+    align-items: stretch;
+    overflow: hidden;
+    border-radius: 8px;
+    background-color: rgb(var(--cta-bg));
+    color: rgb(var(--cta-fg));
+    font-weight: 600;
+    touch-action: manipulation;
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.22),
+      0 14px 28px -20px rgb(var(--cta-bg));
+    transition:
+      transform var(--dur-press) var(--ease-out),
+      box-shadow var(--dur-ui) var(--ease-out);
+  }
+
+  .cta::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background-color: rgb(var(--cta-wipe));
+    transform: scaleX(0);
+    transform-origin: left center;
+    transition: transform var(--dur-ui) var(--ease-out);
+  }
+
+  .cta-label {
+    display: flex;
+    flex: 1;
+    align-items: center;
+    justify-content: center;
+    padding: 0.625rem 1.25rem;
+  }
+
+  .cta-arrow {
+    display: grid;
+    width: 3.25rem;
+    flex-shrink: 0;
+    place-items: center;
+    overflow: hidden;
+    border-left: 1px solid rgb(var(--cta-fg) / 0.24);
+  }
+
+  .cta-arrow > svg {
+    grid-area: 1 / 1;
+    transition: transform var(--dur-ui) var(--ease-out);
+  }
+
+  .cta-arrow > svg + svg {
+    transform: translateX(-280%);
+  }
+
+  .cta:focus-visible::before,
+  .cta:active::before {
+    transform: scaleX(1);
+  }
+
+  .cta:focus-visible .cta-arrow > svg:first-child {
+    transform: translateX(280%);
+  }
+
+  .cta:focus-visible .cta-arrow > svg + svg {
+    transform: none;
+  }
+
+  .cta:active {
+    transform: translateY(2px);
+    box-shadow: inset 0 3px 10px rgb(0 0 0 / 0.28);
+  }
+
+  /* Secondary: corner marks that close into a full frame, like marking the boundary of a job. */
+  .cta-quiet {
+    --mark: rgb(var(--ink) / 0.6);
+    --corner: 12px;
+    display: inline-flex;
+    min-height: 3.25rem;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    padding: 0.625rem 1.25rem;
+    color: rgb(var(--ink));
+    font-weight: 600;
+    touch-action: manipulation;
+    background-image:
+      linear-gradient(var(--mark), var(--mark)), linear-gradient(var(--mark), var(--mark)),
+      linear-gradient(var(--mark), var(--mark)), linear-gradient(var(--mark), var(--mark)),
+      linear-gradient(var(--mark), var(--mark)), linear-gradient(var(--mark), var(--mark)),
+      linear-gradient(var(--mark), var(--mark)), linear-gradient(var(--mark), var(--mark));
+    background-repeat: no-repeat;
+    background-position: 0 0, 0 0, 100% 0, 100% 0, 0 100%, 0 100%, 100% 100%, 100% 100%;
+    background-size:
+      var(--corner) 1.5px, 1.5px var(--corner), var(--corner) 1.5px, 1.5px var(--corner),
+      var(--corner) 1.5px, 1.5px var(--corner), var(--corner) 1.5px, 1.5px var(--corner);
+    transition:
+      background-size var(--dur-ui) var(--ease-out),
+      background-color var(--dur-ui) var(--ease-out),
+      transform var(--dur-press) var(--ease-out);
+  }
+
+  .cta-quiet > svg {
+    transition: transform var(--dur-ui) var(--ease-out);
+  }
+
+  .cta-quiet:focus-visible {
+    background-size:
+      51% 1.5px, 1.5px 51%, 51% 1.5px, 1.5px 51%, 51% 1.5px, 1.5px 51%, 51% 1.5px, 1.5px 51%;
+  }
+
+  .cta-quiet:active {
+    transform: translateY(2px);
+    background-color: rgb(var(--ink) / 0.1);
+  }
+
+  @media (max-width: 359px) {
+    .cta-label {
+      padding-inline: 0.75rem;
+      font-size: 0.9375rem;
+    }
+
+    .cta-arrow {
+      width: 2.75rem;
+    }
+
+    .cta-quiet {
+      padding-inline: 0.75rem;
+      font-size: 0.9375rem;
+    }
+  }
+
+  /* The labels stay on one line wherever there is room for the buttons side by side. */
+  @media (min-width: 640px) {
+    .cta,
+    .cta-quiet {
+      white-space: nowrap;
+    }
+  }
+
+  @media (hover: hover) {
+    .cta:hover::before {
+      transform: scaleX(1);
+    }
+
+    .cta:hover .cta-arrow > svg:first-child {
+      transform: translateX(280%);
+    }
+
+    .cta:hover .cta-arrow > svg + svg {
+      transform: none;
+    }
+
+    .cta-quiet:hover {
+      background-color: rgb(var(--ink) / 0.06);
+      background-size:
+        51% 1.5px, 1.5px 51%, 51% 1.5px, 1.5px 51%, 51% 1.5px, 1.5px 51%, 51% 1.5px, 1.5px 51%;
+    }
+
+    .cta-quiet:hover > svg {
+      transform: translateY(3px);
+    }
+  }
+
+  /* Flashlight: a soft beam, and a layer that shows only where it falls. */
+  .beam {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background-image: radial-gradient(
+      26rem circle at var(--mx, 50%) var(--my, 45%),
+      rgb(var(--signed) / 0.17),
+      rgb(var(--unsigned) / 0.07) 40%,
+      transparent 70%
+    );
+  }
+
+  .beam-grid {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background-image:
+      linear-gradient(rgb(var(--signed) / 0.2) 1px, transparent 1px),
+      linear-gradient(90deg, rgb(var(--signed) / 0.2) 1px, transparent 1px);
+    background-size: 44px 44px;
+    mask-image: radial-gradient(19rem circle at var(--mx, 50%) var(--my, 45%), black, transparent 75%);
+  }
+
+  .beam-reveal {
+    mask-image: radial-gradient(22rem circle at var(--mx, 50%) var(--my, 45%), black 52%, transparent 84%);
+  }
+
+  [data-lit="all"] .beam-reveal {
+    mask-image: none;
+  }
+
+  [data-lit="all"] .beam-grid {
+    opacity: 0.45;
+    mask-image: none;
+  }
+
+  /* No pointer to aim with, or motion turned down: everything is simply lit. */
+  @media (hover: none), (prefers-reduced-motion: reduce) {
+    .beam-reveal {
+      mask-image: none;
+    }
+  }
+
+  /* Underline that draws from the left. */
+  .link-draw {
+    background-image: linear-gradient(currentColor, currentColor);
+    background-repeat: no-repeat;
+    background-position: 0 100%;
+    background-size: 0% 1px;
+    transition: background-size var(--dur-ui) var(--ease-out);
+  }
+
+  .link-draw:hover,
+  .link-draw:focus-visible {
+    background-size: 100% 1px;
+  }
+}
+
+/*
  * Scroll reveal (see components/marketing/Reveal.tsx). Only elements still below the screen
  * are ever hidden, and only once JavaScript runs, so content is never lost without it.
  */
+/* The closing line draws itself as it is revealed. */
+.signed-off-part {
+  transform-origin: left center;
+  transition: transform 700ms var(--ease-out);
+}
+
+[data-reveal="hidden"] .signed-off-part {
+  transform: scaleX(0);
+}
+
 [data-reveal] {
   transition: opacity 600ms var(--ease-out), transform 600ms var(--ease-out);
 }
@@ -332,84 +714,23 @@
   transform: translateY(22px);
 }
 
-[data-reveal] .reveal-late {
-  transition: opacity 500ms var(--ease-out) 220ms;
-}
-
-[data-reveal="hidden"] .reveal-late {
-  opacity: 0;
-}
-
-.marquee {
-  mask-image: linear-gradient(90deg, transparent, black 12%, black 88%, transparent);
-}
-
-.marquee-track {
-  display: flex;
-  width: max-content;
-  animation: marquee 38s linear infinite;
-}
-
-.marquee:hover .marquee-track,
-.marquee:focus-within .marquee-track {
-  animation-play-state: paused;
-}
-
-.float {
-  animation: float 6s ease-in-out infinite alternate;
-  animation-delay: calc(var(--i, 0) * -0.9s);
-}
-
-/* Out and back once, under five seconds, for pages that have no pause control. */
-.float-once {
-  animation-duration: 2.4s;
-  animation-delay: 0s;
-  animation-iteration-count: 2;
-}
-
-/* The visitor's pause switch stops every looping animation on the page. */
-:root:has(.motion-pause:checked) :is(.marquee-track, .float) {
-  animation-play-state: paused;
-}
-
-/* Graph paper with plus marks, fading out towards the edges. */
-.grid-paper {
-  background-image: linear-gradient(rgb(var(--line) / 0.7) 1px, transparent 1px),
-    linear-gradient(90deg, rgb(var(--line) / 0.7) 1px, transparent 1px);
-  background-size: 34px 34px;
-  mask-image: radial-gradient(closest-side, black 45%, transparent);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .marquee {
-    mask-image: none;
-  }
-
-  .marquee-track {
-    animation: none;
-    flex-wrap: wrap;
-    justify-content: center;
-    width: auto;
-  }
-
-  .marquee-copy {
-    display: none;
-  }
-
-  .float {
-    animation: none;
+@keyframes line-rise {
+  from {
+    transform: translateY(112%);
   }
 }
 
-@keyframes marquee {
-  to {
-    transform: translateX(-50%);
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
   }
 }
 
-@keyframes float {
-  to {
-    transform: translateY(-9px);
+@keyframes sweep {
+  from {
+    opacity: 0;
+    transform: translate3d(-22%, -12%, 0);
   }
 }
 
