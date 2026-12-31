@@ -59,7 +59,7 @@ export function Switch({
             : { type: "spring", stiffness: 500, damping: 30 }
         }
         className={cn(
-          "pointer-events-none inline-block h-5 w-5 transform rounded-full bg-on-deep shadow-md ring-0",
+          "pointer-events-none inline-block h-5 w-5 transform rounded-full bg-slip shadow-md ring-0",
           checked ? "translate-x-5" : "translate-x-0"
         )}
       />

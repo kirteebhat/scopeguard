@@ -8,7 +8,6 @@ import {
   Clock,
   AlertCircle,
   FileText,
-  ShieldCheck,
   Building2,
   Info,
 } from "lucide-react";
@@ -23,6 +22,7 @@ import { Button } from "@/components/ui/Button";
 import { Input } from "@/components/ui/Input";
 import { Label } from "@/components/ui/Label";
 import { Textarea } from "@/components/ui/Textarea";
+import { LogoMark } from "@/components/layout/Brand";
 
 /** Contract dates are stored as YYYY-MM-DD; format them without shifting across time zones. */
 function formatContractDate(value: string) {
@@ -695,9 +695,7 @@ function StateShell({
       <header className="border-b border-line bg-canvas">
         <div className="mx-auto flex max-w-3xl items-center justify-between gap-3 px-4 py-3 sm:px-6">
           <div className="flex min-w-0 items-center gap-3">
-            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-ink text-canvas">
-              <ShieldCheck className="h-5 w-5" aria-hidden="true" />
-            </div>
+            <LogoMark />
             <div className="min-w-0 leading-tight">
               <p className="truncate text-sm font-bold text-ink">Client Approval Portal</p>
               <p className="text-xs text-ink-3" translate="no">

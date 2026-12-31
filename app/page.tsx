@@ -35,10 +35,10 @@ export const metadata: Metadata = {
   },
 };
 
-/** The page opens on the dark stage, so the browser chrome matches it. */
+/** The page opens on the stage, so the browser chrome matches it. */
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#061513" },
+    { media: "(prefers-color-scheme: light)", color: "#ECF5F1" },
     { media: "(prefers-color-scheme: dark)", color: "#040F0E" },
   ],
 };

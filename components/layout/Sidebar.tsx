@@ -6,7 +6,6 @@ import { usePathname } from "next/navigation";
 import { motion } from "motion/react";
 import { cn } from "@/lib/utils";
 import {
-  Shield,
   LayoutDashboard,
   FolderKanban,
   ListChecks,
@@ -20,6 +19,7 @@ import {
   PanelLeftOpen,
 } from "lucide-react";
 import { Avatar } from "./Avatar";
+import { LogoMark } from "./Brand";
 
 export interface NavItem {
   label: string;
@@ -84,12 +84,6 @@ export function Sidebar({
   const activeHref = getActiveHref(pathname);
   const [isCollapsed, setIsCollapsed] = useState(false);
 
-  const brandMark = (
-    <span aria-hidden="true" className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-ink text-canvas">
-      <Shield aria-hidden="true" className="h-5 w-5" />
-    </span>
-  );
-
   return (
     <aside
       className={cn(
@@ -98,19 +92,20 @@ export function Sidebar({
         className
       )}
     >
-      {/* Brand */}
-      <div className={cn("flex h-14 shrink-0 items-center", isCollapsed ? "justify-center" : "justify-between px-4")}>
-        {!isCollapsed && (
-          <Link
-            href="/dashboard"
-            className="flex min-w-0 items-center gap-2.5 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"
-          >
-            {brandMark}
+      {/* Brand: the mark stays when the rail is collapsed, with the expand button under it. */}
+      <div className={cn("flex shrink-0 items-center", isCollapsed ? "flex-col gap-1 pb-1 pt-2.5" : "h-14 justify-between px-4")}>
+        <Link
+          href="/dashboard"
+          aria-label={isCollapsed ? "ScopeGuard, dashboard" : undefined}
+          className="flex min-w-0 items-center gap-2.5 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"
+        >
+          <LogoMark />
+          {!isCollapsed && (
             <span className="truncate text-lg font-bold tracking-tight text-ink" translate="no">
               ScopeGuard
             </span>
-          </Link>
-        )}
+          )}
+        </Link>
         <button
           type="button"
           onClick={() => setIsCollapsed(!isCollapsed)}
@@ -165,7 +160,7 @@ export function Sidebar({
             {isCollapsed ? (
               <div className="mx-auto mb-2 h-px w-6 bg-line" aria-hidden="true" />
             ) : (
-              <p className="mb-1.5 px-3 text-xs font-medium uppercase text-ink-3">{section.label}</p>
+              <p className="mb-1.5 px-3 text-xs font-medium text-ink-3">{section.label}</p>
             )}
             <ul className="space-y-0.5">
               {section.items.map((item) => {

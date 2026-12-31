@@ -13,7 +13,7 @@ export default function AuthLayout({ children }: { children: React.ReactNode }) 
     <div className="min-h-screen bg-canvas lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)]">
       <aside aria-label="About ScopeGuard" className="hidden p-3 lg:flex lg:flex-col">
         <div className="on-stage stage flex flex-1 flex-col justify-between gap-10 rounded-2xl p-10 xl:p-14">
-          <Brand onDeep className="self-start text-ink" />
+          <Brand className="self-start text-ink" />
 
           <div>
             <p className="headline max-w-md text-4xl text-ink xl:text-5xl">

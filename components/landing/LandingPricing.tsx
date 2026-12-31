@@ -113,7 +113,7 @@ export function LandingPricing() {
               delay={index * 70}
               className={cn(
                 "flex flex-col justify-between gap-6 border-line p-6 max-md:border-t max-md:first:border-t-0 md:max-lg:[&:nth-child(even)]:border-l md:max-lg:[&:nth-child(n+3)]:border-t lg:border-l lg:first:border-l-0",
-                tier.popular ? "on-stage stage" : "transition-colors duration-300 hover:bg-surface-2/50"
+                tier.popular ? "on-stage stage ring-2 ring-inset ring-brand/60" : "transition-colors duration-300 hover:bg-surface-2/50"
               )}
             >
               <div className="space-y-5">

@@ -5,9 +5,10 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { motion, AnimatePresence } from "motion/react";
 import { cn } from "@/lib/utils";
-import { Shield, X, LogOut } from "lucide-react";
+import { X, LogOut } from "lucide-react";
 import { NAV_SECTIONS, getActiveHref } from "./Sidebar";
 import { Avatar } from "./Avatar";
+import { LogoMark } from "./Brand";
 
 export interface MobileNavProps {
   isOpen: boolean;
@@ -101,9 +102,7 @@ export function MobileNav({
           >
             <div className="flex h-16 shrink-0 items-center justify-between px-4">
               <div className="flex items-center gap-2.5">
-                <span aria-hidden="true" className="flex h-9 w-9 items-center justify-center rounded-full bg-ink text-canvas">
-                  <Shield aria-hidden="true" className="h-5 w-5" />
-                </span>
+                <LogoMark />
                 <span className="text-lg font-bold tracking-tight text-ink" translate="no">
                   ScopeGuard
                 </span>
@@ -127,7 +126,7 @@ export function MobileNav({
             <nav className="flex-1 overflow-y-auto px-3 py-4" aria-label="Mobile Navigation Links">
               {NAV_SECTIONS.map((section) => (
                 <div key={section.label} className="mb-5">
-                  <p className="mb-1.5 px-3 text-xs font-medium uppercase text-ink-3">{section.label}</p>
+                  <p className="mb-1.5 px-3 text-xs font-medium text-ink-3">{section.label}</p>
                   <ul className="space-y-1">
                     {section.items.map((item) => {
                       const isActive = activeHref === item.href;

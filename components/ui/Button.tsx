@@ -22,7 +22,7 @@ const baseStyles =
 
 const variantStyles: Record<ButtonVariant, string> = {
   // Black pill; turns white on a dark page. "accent" is the green call to action.
-  primary: "bg-ink text-canvas hover:bg-ink/85 hover:shadow-lift disabled:hover:shadow-none",
+  primary: "bg-brand text-on-brand hover:bg-brand-hover hover:shadow-lift disabled:hover:shadow-none",
   accent: "bg-brand text-on-brand hover:bg-brand-hover hover:shadow-lift disabled:hover:shadow-none",
   secondary: "bg-surface-2 text-ink hover:bg-line",
   outline: "border border-line bg-surface text-ink hover:border-line-strong hover:bg-surface-2",

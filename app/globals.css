@@ -3,31 +3,32 @@
 @tailwind utilities;
 
 /*
- * Design tokens. The landing page moves from a dark "stage" (work nobody has agreed to yet) to
- * light "paper" (work on record). Mint means signed, apricot means waiting for a signature.
- * Each theme is tuned on its own. Values are RGB channels so Tailwind opacity modifiers work.
+ * Design tokens. The landing page moves from a tinted "stage" (work nobody has agreed to yet) to
+ * plain "paper" (work on record). Green means signed, apricot means waiting for a signature.
+ * Every token has its own light and dark value; components never pick a theme themselves.
+ * Values are RGB channels so Tailwind opacity modifiers work.
  */
 @layer base {
   :root {
     color-scheme: light;
 
-    --canvas: 255 255 255;
+    --canvas: 244 248 246;
     --surface: 255 255 255;
-    --surface-2: 239 240 243;
-    --face: 239 240 243; /* card face */
-    --well: 255 255 255; /* what surface-2 becomes inside a card */
-    --frame: 226 227 230;
+    --surface-2: 236 243 240;
+    --face: 255 255 255; /* card face */
+    --well: 244 248 246; /* what surface-2 becomes inside a card */
+    --frame: 219 230 225;
     --elevated: 255 255 255;
     --sidebar: 255 255 255;
 
-    --ink: 10 10 11;
-    --ink-2: 61 64 70;
-    --ink-3: 94 97 104;
-    --faint: 138 141 148; /* decorative only: below text contrast */
+    --ink: 10 18 15;
+    --ink-2: 55 70 64;
+    --ink-3: 88 103 97;
+    --faint: 134 148 142; /* decorative only: below text contrast */
 
-    --line: 226 227 230;
-    --line-strong: 138 141 148; /* input and control edges: 3:1 on white */
-    --divider: 229 230 233;
+    --line: 219 230 225;
+    --line-strong: 128 144 137; /* input and control edges: 3:1 on white */
+    --divider: 228 236 233;
 
     --brand: 27 121 83;
     --brand-hover: 20 96 66;
@@ -62,10 +63,12 @@
     --chart-raised: 226 98 42;
     --chart-declined: 122 79 168;
 
-    --deep: 10 10 11;
-    --deep-2: 39 39 41; /* inner panel on black */
-    --on-deep: 255 255 255;
-    --on-deep-2: 190 193 199;
+    /* Emphasis surface: tinted in light, lifted off the page in dark. */
+    --deep: 231 243 238;
+    --deep-2: 255 255 255;
+    --deep-line: 196 222 212;
+    --on-deep: 10 10 11;
+    --on-deep-2: 61 64 70;
 
     --overlay: 10 10 11;
     --overlay-alpha: 0.45;
@@ -74,15 +77,22 @@
     --shadow-lift: 0 16px 32px -18px rgb(var(--shadow-color) / 0.22), 0 3px 8px -3px rgb(var(--shadow-color) / 0.08);
     --shadow-pop: 0 28px 60px -22px rgb(var(--shadow-color) / 0.32), 0 8px 18px -10px rgb(var(--shadow-color) / 0.14);
 
-    /* Stage: the same in both themes apart from depth. */
-    --stage: 6 21 19;
-    --stage-2: 13 41 36;
-    --on-stage: 237 247 243;
-    --on-stage-2: 178 201 193;
-    --signed: 72 214 158;
-    --unsigned: 244 150 94;
-
-    --paper: 244 247 246;
+    /* Stage, paper, footer and the client's sheet of paper. */
+    --stage: 236 245 241;
+    --stage-2: 219 237 230;
+    --signed: 16 128 88;
+    --unsigned: 184 84 26;
+    --glow-warm: 0.11;
+    --glow-cool: 0.13;
+    --beam-core: 255 255 255;
+    --beam-alpha: 0.92;
+    --grid-alpha: 0.14;
+    --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 .2 0 0 0 0 .15 0 0 0 .5 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+    --paper: 253 254 254;
+    --footer: 233 242 238;
+    --slip: 255 255 255;
+    --slip-ink: 12 24 20;
+    --slip-line: 205 220 214;
 
     /* Motion: one set of timings and curves for the whole product. */
     --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
@@ -96,23 +106,23 @@
   :root[data-theme="dark"] {
     color-scheme: dark;
 
-    --canvas: 12 12 13;
-    --surface: 22 23 25;
-    --surface-2: 30 31 34;
-    --face: 30 31 34;
-    --well: 22 23 25;
-    --frame: 44 45 50;
-    --elevated: 36 37 41;
-    --sidebar: 12 12 13;
+    --canvas: 8 16 14;
+    --surface: 15 26 23;
+    --surface-2: 23 37 33;
+    --face: 15 26 23;
+    --well: 10 20 17;
+    --frame: 35 53 47;
+    --elevated: 24 40 35;
+    --sidebar: 8 16 14;
 
-    --ink: 244 244 245;
-    --ink-2: 194 196 202;
-    --ink-3: 152 155 163;
-    --faint: 108 110 118;
+    --ink: 238 245 242;
+    --ink-2: 188 203 197;
+    --ink-3: 143 161 154;
+    --faint: 100 116 110;
 
-    --line: 44 45 50;
-    --line-strong: 112 115 124;
-    --divider: 40 41 45;
+    --line: 35 53 47;
+    --line-strong: 104 126 118;
+    --divider: 30 46 41;
 
     --brand: 72 201 150;
     --brand-hover: 104 214 170;
@@ -147,14 +157,24 @@
     --chart-raised: 224 116 60;
     --chart-declined: 138 114 208;
 
-    --deep: 0 0 0;
-    --deep-2: 30 31 34;
+    --deep: 27 46 40; /* emphasised panel: lifted off the canvas, not a black hole */
+    --deep-2: 36 58 51;
+    --deep-line: 52 80 70;
     --on-deep: 255 255 255;
-    --on-deep-2: 180 183 190;
+    --on-deep-2: 194 209 203;
 
     --stage: 4 15 14;
     --stage-2: 10 32 28;
+    --signed: 72 214 158;
+    --unsigned: 244 150 94;
+    --glow-warm: 0.19;
+    --glow-cool: 0.17;
+    --beam-core: 72 214 158;
+    --beam-alpha: 0.17;
+    --grid-alpha: 0.2;
+    --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .7 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
     --paper: 16 18 19;
+    --footer: 4 15 14;
 
     --overlay: 0 0 0;
     --overlay-alpha: 0.72;
@@ -233,18 +253,15 @@
     border: 1px solid rgb(var(--frame));
     border-radius: 16px;
     background-color: rgb(var(--face));
+    box-shadow: var(--shadow-card);
   }
 
-  /* Dark emphasis card. Its edge stays visible on a dark page too. */
+  /* Emphasis card. */
   .panel-deep {
-    border: 1px solid rgb(var(--deep));
+    border: 1px solid rgb(var(--deep-line));
     border-radius: 16px;
     background-color: rgb(var(--deep));
     color: rgb(var(--on-deep));
-  }
-
-  [data-theme="dark"] .panel-deep {
-    border-color: rgb(var(--frame));
   }
 
   /* Page and section headlines. */
@@ -348,10 +365,18 @@
  * Stage, paper and the motion language built on them.
  */
 @layer components {
-  /* Inside a stage every token resolves for a dark background, so shared components just work. */
+  /* Inside a stage the page colour is the stage colour; in dark the surfaces deepen with it. */
   .on-stage {
-    color-scheme: dark;
     --canvas: var(--stage);
+    color: rgb(var(--ink));
+  }
+
+  :root:not([data-theme="dark"]) .on-stage {
+    --line: 204 223 216;
+    --divider: 212 229 222;
+  }
+
+  [data-theme="dark"] .on-stage {
     --surface: 14 37 33;
     --surface-2: 22 50 44;
     --well: 14 37 33;
@@ -382,7 +407,6 @@
     --chart-approved: var(--signed);
     --chart-pending: var(--unsigned);
     --shadow-color: 0 0 0;
-    color: rgb(var(--ink));
   }
 
   .stage {
@@ -391,8 +415,8 @@
     overflow: hidden;
     background-color: rgb(var(--stage));
     background-image:
-      radial-gradient(52rem 34rem at 94% -6%, rgb(var(--unsigned) / 0.19), transparent 64%),
-      radial-gradient(46rem 40rem at -8% 88%, rgb(var(--signed) / 0.17), transparent 66%),
+      radial-gradient(52rem 34rem at 94% -6%, rgb(var(--unsigned) / var(--glow-warm)), transparent 64%),
+      radial-gradient(46rem 40rem at -8% 88%, rgb(var(--signed) / var(--glow-cool)), transparent 66%),
       radial-gradient(70rem 40rem at 64% 60%, rgb(var(--stage-2)), transparent 72%),
       linear-gradient(168deg, rgb(var(--stage)) 12%, rgb(var(--stage-2)) 58%, rgb(var(--stage)) 100%);
   }
@@ -405,7 +429,7 @@
     z-index: -1;
     pointer-events: none;
     opacity: 0.09;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .7 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+    background-image: var(--grain);
   }
 
   .paper {
@@ -415,10 +439,11 @@
       radial-gradient(40rem 30rem at 0% 100%, rgb(var(--sun) / 0.07), transparent 70%);
   }
 
-  /* A page of paper lying on the stage: light in both themes. */
+  /* The client's sheet of paper: stays paper-white in both themes. */
   .slip {
-    background-color: rgb(247 250 248);
-    color: rgb(12 24 20);
+    border: 1px solid rgb(var(--slip-line));
+    background-color: rgb(var(--slip));
+    color: rgb(var(--slip-ink));
   }
 
   /* A sheet of paper coming up over the stage. */
@@ -639,7 +664,7 @@
     pointer-events: none;
     background-image: radial-gradient(
       26rem circle at var(--mx, 50%) var(--my, 45%),
-      rgb(var(--signed) / 0.17),
+      rgb(var(--beam-core) / var(--beam-alpha)),
       rgb(var(--unsigned) / 0.07) 40%,
       transparent 70%
     );
@@ -650,8 +675,8 @@
     inset: 0;
     pointer-events: none;
     background-image:
-      linear-gradient(rgb(var(--signed) / 0.2) 1px, transparent 1px),
-      linear-gradient(90deg, rgb(var(--signed) / 0.2) 1px, transparent 1px);
+      linear-gradient(rgb(var(--signed) / var(--grid-alpha)) 1px, transparent 1px),
+      linear-gradient(90deg, rgb(var(--signed) / var(--grid-alpha)) 1px, transparent 1px);
     background-size: 44px 44px;
     mask-image: radial-gradient(19rem circle at var(--mx, 50%) var(--my, 45%), black, transparent 75%);
   }

@@ -1,11 +1,12 @@
 "use client";
 
 import React from "react";
-import { Menu, Shield } from "lucide-react";
+import { Menu } from "lucide-react";
 import Link from "next/link";
 import { ThemeSwitcher } from "@/components/theme/ThemeSwitcher";
 import { Breadcrumbs } from "./Breadcrumbs";
 import { UserMenu } from "./UserMenu";
+import { LogoMark } from "./Brand";
 
 export interface HeaderProps {
   onOpenMobileNav: () => void;
@@ -38,9 +39,7 @@ export function Header({
         </button>
 
         <Link href="/dashboard" className="flex min-w-0 items-center gap-2" aria-label="ScopeGuard dashboard">
-          <span aria-hidden="true" className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-ink text-canvas">
-            <Shield aria-hidden="true" className="h-4 w-4" />
-          </span>
+          <LogoMark size="sm" />
           <span className="hidden truncate text-base font-bold tracking-tight text-ink min-[420px]:block" translate="no">
             ScopeGuard
           </span>

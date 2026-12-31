@@ -3,11 +3,12 @@
 import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { AnimatePresence, motion } from "motion/react";
-import { Menu, Shield, X } from "lucide-react";
+import { Menu, X } from "lucide-react";
 import { ButtonLink } from "@/components/ui/ButtonLink";
 import { ThemeSwitcher } from "@/components/theme/ThemeSwitcher";
 import { cn } from "@/lib/utils";
 import { DURATION, EASE_OUT, SLIDE } from "@/lib/motion";
+import { LogoMark } from "@/components/layout/Brand";
 
 const LINKS = [
   { href: "#how-it-works", label: "How It Works" },
@@ -119,9 +120,7 @@ export function LandingHeader({ isAuthenticated }: LandingHeaderProps) {
     >
       <div className="mx-auto flex h-16 max-w-7xl items-center gap-4 px-4 sm:px-6 lg:px-8">
         <Link href="/" className="flex items-center gap-2.5 rounded-md xl:flex-1">
-          <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-ink text-stage">
-            <Shield aria-hidden="true" className="h-4 w-4" />
-          </span>
+          <LogoMark size="sm" />
           <span className="font-display text-lg font-bold tracking-tight text-ink sm:text-xl" translate="no">
             ScopeGuard
           </span>
