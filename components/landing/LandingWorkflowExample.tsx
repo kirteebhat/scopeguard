@@ -31,7 +31,6 @@ export function LandingWorkflowExample({ defaultTab = "agency" }: LandingWorkflo
   const handleReset = () => {
     setClientDecision("idle");
     setClientName("Rachel Green (VP Product)");
-    setActiveStep("draft");
   };
 
   const steps = [
