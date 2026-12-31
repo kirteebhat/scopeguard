@@ -1,5 +1,6 @@
 import { test, expect } from "@playwright/test";
 import { createClient } from "@supabase/supabase-js";
+import { TEST_PASSWORD } from "./test-password";
 
 test.describe.serial("Projects Lifecycle, Deliverables & Role Boundary", () => {
   test.setTimeout(90000);
@@ -11,13 +12,13 @@ test.describe.serial("Projects Lifecycle, Deliverables & Role Boundary", () => {
     fullName: "Alex Rivera",
     workspaceName: `Digital Dynamics ${timestamp}`,
     email: `e2e_owner_${timestamp}@gmail.com`,
-    password: "Password123!",
+    password: TEST_PASSWORD,
   };
 
   const memberUser = {
     fullName: "Sam Jordan",
     email: `e2e_member_${timestamp}@gmail.com`,
-    password: "Password123!",
+    password: TEST_PASSWORD,
   };
 
   const projectData = {

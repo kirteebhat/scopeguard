@@ -20,6 +20,13 @@ for (const line of envContent.split('\n')) {
 const supabaseUrl = env.NEXT_PUBLIC_SUPABASE_URL;
 const serviceKey = env.SUPABASE_SERVICE_ROLE_KEY;
 
+// Passwords are never stored in the repository.
+const demoPassword = process.env.DEMO_USER_PASSWORD || env.DEMO_USER_PASSWORD;
+if (!demoPassword) {
+  console.error('Set DEMO_USER_PASSWORD in .env.local (a long, unique value) before running this script.');
+  process.exit(1);
+}
+
 const admin = createClient(supabaseUrl, serviceKey, {
   auth: { autoRefreshToken: false, persistSession: false },
 });
@@ -87,13 +94,13 @@ async function ensureUser(email, password, fullName, workspaceName) {
 
   console.log(`✓ Account ready!`);
   console.log(`  Email:    ${email}`);
-  console.log(`  Password: ${password}`);
+  console.log('  Password: (the DEMO_USER_PASSWORD you set)');
 }
 
 async function run() {
   try {
-    await ensureUser('demo@scopeguard.com', 'Password123!', 'Demo Founder', 'Acme Agency');
-    await ensureUser('founder@acme.agency', 'Password123!', 'Acme Founder', 'Acme Agency');
+    await ensureUser('demo@scopeguard.com', demoPassword, 'Demo Founder', 'Acme Agency');
+    await ensureUser('founder@acme.agency', demoPassword, 'Acme Founder', 'Acme Agency');
     console.log('\nAll demo accounts are confirmed and ready for login.');
   } catch (err) {
     console.error('Failed to ensure user accounts:', err);

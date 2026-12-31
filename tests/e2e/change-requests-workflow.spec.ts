@@ -1,5 +1,6 @@
 import { test, expect } from "@playwright/test";
 import { createClient } from "@supabase/supabase-js";
+import { TEST_PASSWORD } from "./test-password";
 
 test.describe.serial("Change Requests Publishing, Link Generation, Revision & Withdrawal E2E", () => {
   test.setTimeout(90000);
@@ -11,7 +12,7 @@ test.describe.serial("Change Requests Publishing, Link Generation, Revision & Wi
     fullName: "Elena Rostova",
     workspaceName: `Vanguard Design Co ${timestamp}`,
     email: `e2e_pub_owner_${timestamp}@gmail.com`,
-    password: "Password123!",
+    password: TEST_PASSWORD,
   };
 
   const projectData = {

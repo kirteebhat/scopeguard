@@ -10,10 +10,10 @@ Pre-confirmed development accounts with active workspaces are available for imme
 
 | Email | Password | Role | Default Workspace |
 |---|---|---|---|
-| `demo@scopeguard.com` | `Password123!` | Owner | ScopeGuard Demo Workspace |
-| `founder@acme.agency` | `Password123!` | Owner | Acme Agency Workspace |
+| `demo@scopeguard.com` | your `DEMO_USER_PASSWORD` | Owner | ScopeGuard Demo Workspace |
+| `founder@acme.agency` | your `DEMO_USER_PASSWORD` | Owner | Acme Agency Workspace |
 
-To re-seed or verify these accounts at any time, run:
+The repository holds no password for these accounts. Set `DEMO_USER_PASSWORD` in `.env.local` to a long, unique value and never commit it. To create the accounts, or to give them that password, run:
 ```bash
 node scripts/ensure-demo-user.mjs
 ```
@@ -86,13 +86,18 @@ NEXT_PUBLIC_SUPABASE_ANON_KEY=sb_publishable_foENyzFDp1nzwph1Mt7yUQ_a1yZx47j
 NEXT_PUBLIC_APP_URL=http://localhost:3001
 
 # Server-only development key (Bypasses RLS - keep secure)
-SUPABASE_SERVICE_ROLE_KEY=sb_secret_LljGE8sy1LHWlU_0TI0lGQ_4e_uoDJ5
+SUPABASE_SERVICE_ROLE_KEY=your_server_only_supabase_secret_key
+
+# Only for scripts/ensure-demo-user.mjs
+DEMO_USER_PASSWORD=choose_a_long_unique_password
 ```
 
 > [!CAUTION]
 > In accordance with AGENTS.md rules:
 > - `SUPABASE_SERVICE_ROLE_KEY` must **never** be prefixed with `NEXT_PUBLIC_` or imported into client components.
 > - Client components only access `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_ANON_KEY`.
+> - The secret key bypasses Row-Level Security. Configure it only in trusted server-side environments: `.env.local` on a developer machine and the server-side environment variables of your host. Never put it in client code, documentation, commits, issues or chat.
+> - If a secret key is ever committed or shared, revoke it in Supabase (**Project Settings** &rarr; **API Keys**) and create a new one. Deleting it from a file is not enough, because Git history keeps it.
 
 ---
 
