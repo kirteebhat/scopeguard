@@ -483,6 +483,7 @@ export async function createChangeRequestDraft(
       title: input.title,
       pricingMethod: input.pricingMethod,
       costMinor,
+      currency: project.currency,
     },
   });
 

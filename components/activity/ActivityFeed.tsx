@@ -227,11 +227,11 @@ function getActionConfig(log: ActivityLogItem): {
           <>
             created draft change request{" "}
             <strong>{String(meta.title || "Change Request")}</strong>
-            {meta.costMinor !== undefined ? (
+            {meta.costMinor !== undefined && meta.currency ? (
               <>
                 {" "}with estimated cost{" "}
                 <span className="font-semibold text-ink">
-                  {formatMinorToCurrency(Number(meta.costMinor), String(meta.currency || "USD"))}
+                  {formatMinorToCurrency(Number(meta.costMinor), String(meta.currency))}
                 </span>
               </>
             ) : null}
