@@ -32,7 +32,7 @@ export function buttonLinkClasses(
   className?: string
 ) {
   return cn(
-    "inline-flex items-center justify-center rounded-full font-medium whitespace-nowrap transition-[background-color,border-color,color,box-shadow,transform] duration-200 ease-out active:scale-[0.98] select-none touch-manipulation",
+    "inline-flex items-center justify-center rounded-md font-medium whitespace-nowrap transition-[background-color,border-color,color,box-shadow,transform] duration-200 ease-out active:scale-[0.98] select-none touch-manipulation",
     variantStyles[variant],
     sizeStyles[size],
     className

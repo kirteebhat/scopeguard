@@ -32,7 +32,7 @@ export function Header({
           type="button"
           onClick={onOpenMobileNav}
           aria-label="Open navigation menu"
-          className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-ink-2 hover:bg-surface-2 hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"
+          className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg text-ink-2 hover:bg-surface-2 hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"
         >
           <Menu className="h-5 w-5" aria-hidden="true" />
         </button>

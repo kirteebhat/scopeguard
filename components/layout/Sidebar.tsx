@@ -116,7 +116,7 @@ export function Sidebar({
           onClick={() => setIsCollapsed(!isCollapsed)}
           aria-label={isCollapsed ? "Expand sidebar" : "Collapse sidebar"}
           aria-expanded={!isCollapsed}
-          className="group relative flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-ink-3 transition-colors hover:bg-surface-2 hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"
+          className="group relative flex h-10 w-10 shrink-0 items-center justify-center rounded-lg text-ink-3 transition-colors hover:bg-surface-2 hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"
         >
           {isCollapsed ? (
             <PanelLeftOpen className="h-4 w-4" aria-hidden="true" />
@@ -178,7 +178,7 @@ export function Sidebar({
                       aria-current={isActive ? "page" : undefined}
                       aria-label={isCollapsed ? item.label : undefined}
                       className={cn(
-                        "group relative flex min-h-10 items-center rounded-full text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand",
+                        "group relative flex min-h-10 items-center rounded-lg text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand",
                         isCollapsed ? "justify-center" : "gap-3 px-3",
                         isActive
                           ? "font-medium text-canvas"
@@ -189,7 +189,7 @@ export function Sidebar({
                         <motion.span
                           layoutId="sidebar-active"
                           aria-hidden="true"
-                          className="absolute inset-0 rounded-full bg-ink"
+                          className="absolute inset-0 rounded-lg bg-ink"
                           transition={{ type: "spring", stiffness: 420, damping: 36 }}
                         />
                       )}
@@ -233,7 +233,7 @@ export function Sidebar({
           type="button"
           onClick={onLogout}
           aria-label="Log out of application"
-          className="group relative flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-ink-3 transition-colors hover:bg-danger-soft hover:text-danger-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-danger"
+          className="group relative flex h-10 w-10 shrink-0 items-center justify-center rounded-lg text-ink-3 transition-colors hover:bg-danger-soft hover:text-danger-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-danger"
         >
           <LogOut className="h-4 w-4" aria-hidden="true" />
           {isCollapsed && <RailTip label="Log out" />}

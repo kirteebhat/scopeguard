@@ -18,7 +18,7 @@ export function Brand({
     <>
       <span
         className={cn(
-          "flex h-9 w-9 items-center justify-center rounded-full",
+          "flex h-9 w-9 items-center justify-center rounded-lg",
           onDeep ? "bg-on-deep text-deep" : "bg-ink text-canvas"
         )}
       >

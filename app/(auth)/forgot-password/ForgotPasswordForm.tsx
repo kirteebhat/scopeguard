@@ -30,7 +30,7 @@ export function ForgotPasswordForm() {
         <div className="pt-2">
           <Link
             href="/login"
-            className="inline-flex items-center justify-center w-full px-4 py-2.5 text-sm font-medium rounded-full text-ink border border-line bg-surface hover:border-line-strong hover:bg-surface-2 transition-colors"
+            className="inline-flex items-center justify-center w-full px-4 py-2.5 text-sm font-medium rounded-md text-ink border border-line bg-surface hover:border-line-strong hover:bg-surface-2 transition-colors"
           >
             Back to Sign In
           </Link>

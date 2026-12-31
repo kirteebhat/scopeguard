@@ -46,7 +46,7 @@ export function TabsList({
     <div
       role="tablist"
       className={cn(
-        "inline-flex max-w-full items-center gap-1 overflow-x-auto p-1 bg-surface-2 rounded-full text-ink-2 text-sm font-medium",
+        "inline-flex max-w-full items-center gap-1 overflow-x-auto p-1 bg-surface-2 rounded-xl text-ink-2 text-sm font-medium",
         className
       )}
     >
@@ -85,7 +85,7 @@ export function TabTrigger({
       disabled={disabled}
       onClick={() => context.setActiveTab(value)}
       className={cn(
-        "relative min-h-9 whitespace-nowrap px-4 py-1.5 rounded-full font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand select-none z-10",
+        "relative min-h-9 whitespace-nowrap px-4 py-1.5 rounded-md font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand select-none z-10",
         isActive
           ? "text-canvas"
           : "text-ink-2 hover:text-ink",
@@ -101,7 +101,7 @@ export function TabTrigger({
               ? { duration: 0 }
               : { type: "spring", stiffness: 400, damping: 30 }
           }
-          className="absolute inset-0 bg-ink rounded-full z-[-1]"
+          className="absolute inset-0 bg-ink rounded-md z-[-1]"
         />
       )}
       <span className="relative z-10">{children}</span>

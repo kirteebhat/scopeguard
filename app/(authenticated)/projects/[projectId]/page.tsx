@@ -178,7 +178,7 @@ export default async function ProjectDetailPage({ params }: ProjectDetailPagePro
           href={`/api/projects/${project.id}/export-csv`}
           download
           id="exportProjectCsvButton"
-          className="inline-flex min-h-10 items-center gap-2 rounded-full px-4 text-sm font-medium text-ink-2 transition-colors hover:bg-surface-2 hover:text-ink sm:ml-auto"
+          className="inline-flex min-h-10 items-center gap-2 rounded-md px-4 text-sm font-medium text-ink-2 transition-colors hover:bg-surface-2 hover:text-ink sm:ml-auto"
         >
           <Download className="h-4 w-4" aria-hidden="true" />
           Export CSV

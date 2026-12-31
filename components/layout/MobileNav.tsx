@@ -113,7 +113,7 @@ export function MobileNav({
                 type="button"
                 onClick={onClose}
                 aria-label="Close menu"
-                className="flex h-11 w-11 items-center justify-center rounded-full text-ink-2 hover:bg-surface-2 hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"
+                className="flex h-11 w-11 items-center justify-center rounded-lg text-ink-2 hover:bg-surface-2 hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"
               >
                 <X className="h-5 w-5" aria-hidden="true" />
               </button>
@@ -139,7 +139,7 @@ export function MobileNav({
                             aria-current={isActive ? "page" : undefined}
                             onClick={isActive ? onClose : undefined}
                             className={cn(
-                              "flex min-h-11 items-center gap-3 rounded-full px-4 text-sm transition-colors",
+                              "flex min-h-11 items-center gap-3 rounded-lg px-4 text-sm transition-colors",
                               isActive
                                 ? "bg-ink font-medium text-canvas"
                                 : "font-medium text-ink-2 hover:bg-surface-2 hover:text-ink"
@@ -166,7 +166,7 @@ export function MobileNav({
                 type="button"
                 onClick={onLogout}
                 aria-label="Log out of application"
-                className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-ink-3 transition-colors hover:bg-danger-soft hover:text-danger-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-danger"
+                className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg text-ink-3 transition-colors hover:bg-danger-soft hover:text-danger-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-danger"
               >
                 <LogOut className="h-4 w-4" aria-hidden="true" />
               </button>

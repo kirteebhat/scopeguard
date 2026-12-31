@@ -18,7 +18,7 @@ export interface ButtonProps
 export const buttonLabelClasses = "inline-flex items-center gap-[inherit]";
 
 const baseStyles =
-  "inline-flex items-center justify-center font-medium rounded-full whitespace-nowrap transition-[background-color,border-color,color,box-shadow,transform] duration-200 ease-out active:scale-[0.98] disabled:active:scale-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 focus-visible:ring-offset-canvas disabled:cursor-not-allowed disabled:opacity-55 select-none touch-manipulation";
+  "inline-flex items-center justify-center font-medium rounded-md whitespace-nowrap transition-[background-color,border-color,color,box-shadow,transform] duration-200 ease-out active:scale-[0.98] disabled:active:scale-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 focus-visible:ring-offset-canvas disabled:cursor-not-allowed disabled:opacity-55 select-none touch-manipulation";
 
 const variantStyles: Record<ButtonVariant, string> = {
   // Black pill; turns white on a dark page. "accent" is the green call to action.
