@@ -36,6 +36,7 @@ import type { ActivityLogItem } from "@/lib/data/activity";
 import { SendProposalModal } from "./SendProposalModal";
 import { ProposalEmailHistory } from "./ProposalEmailHistory";
 import { endSentence } from "@/lib/utils";
+import { useFollowUps } from "@/lib/use-pending-action";
 
 interface ChangeRequestReadOnlyDetailProps {
   changeRequest: ChangeRequestDetail;
@@ -49,6 +50,12 @@ export function ChangeRequestReadOnlyDetail({
   activities,
 }: ChangeRequestReadOnlyDetailProps) {
   const router = useRouter();
+  const followUp = useFollowUps();
+  /** A refresh that also reaches the screen in production (see lib/use-pending-action). */
+  const refreshPage = () => {
+    router.refresh();
+    followUp();
+  };
   const [isPreviewOpen, setIsPreviewOpen] = useState(false);
   const [isSendModalOpen, setIsSendModalOpen] = useState(false);
   const [isRegenerating, setIsRegenerating] = useState(false);
@@ -183,7 +190,7 @@ export function ChangeRequestReadOnlyDetail({
         return;
       }
       setShowReviseConfirm(false);
-      router.refresh();
+      refreshPage();
     } catch (err: unknown) {
       const errorMsg =
         err instanceof Error ? err.message : "Failed to revise proposal";
@@ -204,7 +211,7 @@ export function ChangeRequestReadOnlyDetail({
         return;
       }
       setShowWithdrawConfirm(false);
-      router.refresh();
+      refreshPage();
     } catch (err: unknown) {
       const errorMsg =
         err instanceof Error ? err.message : "Failed to withdraw proposal";
@@ -680,7 +687,7 @@ export function ChangeRequestReadOnlyDetail({
         defaultRecipientName={project.clientContactName}
         mode="regenerate_link"
         onSuccess={() => {
-          router.refresh();
+          refreshPage();
         }}
       />
     </div>

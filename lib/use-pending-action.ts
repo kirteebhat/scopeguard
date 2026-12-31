@@ -6,6 +6,20 @@ import { useCallback, useState } from "react";
 const FOLLOW_UP_MS = [100, 600, 2000];
 
 /**
+ * Returns a function that schedules a few harmless state updates, so React applies a refreshed
+ * page it has received but not yet shown.
+ */
+export function useFollowUps(): () => void {
+  const [, setFollowUp] = useState(0);
+
+  return useCallback(() => {
+    for (const delay of FOLLOW_UP_MS) {
+      setTimeout(() => setFollowUp((count) => count + 1), delay);
+    }
+  }, []);
+}
+
+/**
  * Same shape as `useTransition`, for calls to server actions.
  *
  * In production builds, `useTransition`'s `isPending` can stay true for good after an action that
@@ -15,7 +29,7 @@ const FOLLOW_UP_MS = [100, 600, 2000];
  */
 export function usePendingAction(): [boolean, (action: () => Promise<void>) => void] {
   const [isPending, setIsPending] = useState(false);
-  const [, setFollowUp] = useState(0);
+  const followUp = useFollowUps();
   const [, rethrow] = useState<never>();
 
   const run = useCallback((action: () => Promise<void>) => {
@@ -29,11 +43,9 @@ export function usePendingAction(): [boolean, (action: () => Promise<void>) => v
       })
       .finally(() => {
         setIsPending(false);
-        for (const delay of FOLLOW_UP_MS) {
-          setTimeout(() => setFollowUp((count) => count + 1), delay);
-        }
+        followUp();
       });
-  }, []);
+  }, [followUp]);
 
   return [isPending, run];
 }
