@@ -178,3 +178,41 @@ export function buildAttentionItems(
     ...(drafts > 0 ? [{ kind: "drafts" as const, id: "drafts" as const, count: drafts }] : []),
   ];
 }
+
+export interface ScopeInput {
+  currency: string;
+  /** Agreed contract value. */
+  budgetMinor: number;
+  /** Added by approved change requests. */
+  approvedExtraMinor: number;
+  /** Estimates currently waiting for a client decision. */
+  pendingMinor: number;
+}
+
+export interface CurrencyScope {
+  currency: string;
+  projects: number;
+  baselineMinor: number;
+  approvedMinor: number;
+  pendingMinor: number;
+}
+
+/** Agreed, approved and waiting amounts per currency, largest contract value first. Never summed across currencies. */
+export function summarizeScopeByCurrency(projects: readonly ScopeInput[]): CurrencyScope[] {
+  const totals = new Map<string, CurrencyScope>();
+  for (const project of projects) {
+    const total = totals.get(project.currency) ?? {
+      currency: project.currency,
+      projects: 0,
+      baselineMinor: 0,
+      approvedMinor: 0,
+      pendingMinor: 0,
+    };
+    total.projects += 1;
+    total.baselineMinor += project.budgetMinor;
+    total.approvedMinor += project.approvedExtraMinor;
+    total.pendingMinor += project.pendingMinor;
+    totals.set(project.currency, total);
+  }
+  return [...totals.values()].sort((a, b) => b.baselineMinor - a.baselineMinor);
+}

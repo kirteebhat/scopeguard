@@ -4,6 +4,7 @@ import {
   buildAttentionItems,
   deadlineStanding,
   summarizeDeliverables,
+  summarizeScopeByCurrency,
   wholeDaysSince,
   type AttentionProject,
   type AttentionRequest,
@@ -117,5 +118,31 @@ describe("buildAttentionItems", () => {
       NOW
     );
     expect(items).toEqual([]);
+  });
+});
+
+describe("summarizeScopeByCurrency", () => {
+  it("adds up each currency on its own and never across currencies", () => {
+    const project = (currency: string, budgetMinor: number, approvedExtraMinor = 0, pendingMinor = 0) => ({
+      currency,
+      budgetMinor,
+      approvedExtraMinor,
+      pendingMinor,
+    });
+
+    expect(
+      summarizeScopeByCurrency([
+        project("USD", 100_000, 5_000),
+        project("INR", 900_000, 0, 20_000),
+        project("USD", 200_000, 0, 7_000),
+      ])
+    ).toEqual([
+      { currency: "INR", projects: 1, baselineMinor: 900_000, approvedMinor: 0, pendingMinor: 20_000 },
+      { currency: "USD", projects: 2, baselineMinor: 300_000, approvedMinor: 5_000, pendingMinor: 7_000 },
+    ]);
+  });
+
+  it("returns nothing for a workspace without projects", () => {
+    expect(summarizeScopeByCurrency([])).toEqual([]);
   });
 });

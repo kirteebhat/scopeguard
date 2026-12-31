@@ -1,47 +1,7 @@
 import React from "react";
 import Link from "next/link";
 import type { DeliverableProgress } from "@/lib/domain/overview";
-import type { ProjectStatus } from "@/lib/data/projects";
 import { cn } from "@/lib/utils";
-
-const STATUSES: Array<{ key: ProjectStatus; label: string }> = [
-  { key: "active", label: "Active" },
-  { key: "on_hold", label: "On hold" },
-  { key: "completed", label: "Completed" },
-  { key: "archived", label: "Archived" },
-];
-
-/** How projects are spread across statuses. One measure, so one colour. */
-export function ProjectStatusPanel({ counts }: { counts: Record<ProjectStatus, number> }) {
-  const total = STATUSES.reduce((sum, status) => sum + counts[status.key], 0);
-
-  return (
-    <section aria-labelledby="project-status-heading" className="panel h-full p-5 sm:p-6">
-      <h2 id="project-status-heading" className="headline text-lg text-ink">
-        Project status
-      </h2>
-      <dl className="mt-4 space-y-3">
-        {STATUSES.map((status, index) => (
-          <div key={status.key} className="grid grid-cols-[6rem_1fr_2rem] items-center gap-3 text-sm">
-            <dt className="text-ink-2">{status.label}</dt>
-            <dd aria-hidden="true" className="h-2 rounded-full bg-surface-2">
-              <span
-                className="grow-x intro block h-full rounded-full bg-chart-baseline"
-                style={
-                  {
-                    width: `${total === 0 ? 0 : (counts[status.key] / total) * 100}%`,
-                    "--i": index,
-                  } as React.CSSProperties
-                }
-              />
-            </dd>
-            <dd className="text-right font-semibold tabular-nums text-ink">{counts[status.key]}</dd>
-          </div>
-        ))}
-      </dl>
-    </section>
-  );
-}
 
 const SEGMENTS = [
   { key: "completed", label: "Completed", color: "bg-chart-approved" },

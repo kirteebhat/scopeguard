@@ -1,27 +1,27 @@
 import React from "react";
 import { Metadata } from "next";
-import { PageHeader } from "@/components/ui/PageHeader";
-import { ButtonLink } from "@/components/ui/ButtonLink";
-import {
-  DashboardMetricsGrid,
-  ApprovedCharges,
-  DashboardRecentProjects,
-  DashboardEmptyWorkspace,
-} from "@/components/dashboard";
 import { ActivityFeed } from "@/components/activity/ActivityFeed";
-import { AttentionPanel } from "@/components/dashboard/AttentionPanel";
+import { DashboardEmptyWorkspace } from "@/components/dashboard";
+import { ActivityTimeline } from "@/components/dashboard/ActivityTimeline";
+import { AttentionCenter } from "@/components/dashboard/AttentionCenter";
 import { ChangeActivityChart } from "@/components/dashboard/ChangeActivityChart";
-import { DeliverableProgressPanel, ProjectStatusPanel } from "@/components/dashboard/ProjectHealth";
+import { ChangePipeline } from "@/components/dashboard/ChangePipeline";
+import { MetricLedger } from "@/components/dashboard/MetricLedger";
+import { ProjectControl } from "@/components/dashboard/ProjectControl";
+import { LatestRequests, OpenDeliverables } from "@/components/dashboard/WorkInMotion";
+import { WorkspaceOverview } from "@/components/dashboard/WorkspaceOverview";
+import { Reveal } from "@/components/marketing/Reveal";
 import { IntroOnce } from "@/components/motion/IntroOnce";
+import { getAuthenticatedContext } from "@/lib/data/auth-context";
 import { getDashboardData } from "@/lib/data/dashboard";
 import { getDashboardOverview } from "@/lib/data/overview";
-import { getAuthenticatedContext } from "@/lib/data/auth-context";
-import { Plus, FileEdit } from "lucide-react";
 
 export const metadata: Metadata = {
   title: "Dashboard - ScopeGuard",
   description: "ScopeGuard agency dashboard, live metrics, and scope change management.",
 };
+
+const plural = (count: number, one: string, many: string) => `${count} ${count === 1 ? one : many}`;
 
 export default async function DashboardPage() {
   const [data, overview, { workspace }] = await Promise.all([
@@ -30,7 +30,8 @@ export default async function DashboardPage() {
     getAuthenticatedContext(),
   ]);
 
-  const asOf = new Date(overview.asOf).toLocaleDateString("en-GB", {
+  const canManage = overview.role === "owner" || overview.role === "manager";
+  const dateLabel = new Date(overview.asOf).toLocaleDateString("en-GB", {
     day: "numeric",
     month: "long",
     year: "numeric",
@@ -40,35 +41,39 @@ export default async function DashboardPage() {
     (longest, item) => (item.kind === "approval" ? Math.max(longest ?? 0, item.days) : longest),
     null
   );
+  const overdue = overview.attention.filter((item) => item.kind === "overdue").length;
+  const pending = data.metrics.pendingApprovalsCount;
+  const summary = data.hasProjects
+    ? [
+        `${plural(data.metrics.activeProjectsCount, "project is", "projects are")} active.`,
+        pending === 0
+          ? "Nothing is waiting on a client."
+          : `${plural(pending, "proposal is", "proposals are")} with a client${
+              longestWaitingDays ? `, the oldest for ${plural(longestWaitingDays, "day", "days")}` : ""
+            }.`,
+        overview.deliverables.open > 0
+          ? `${plural(overview.deliverables.open, "deliverable is", "deliverables are")} still open.`
+          : "",
+        overdue > 0 ? `${plural(overdue, "project is", "projects are")} past the deadline.` : "",
+      ].filter(Boolean)
+    : ["Create your first project to start tracking agreed scope and the changes clients approve."];
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-5 lg:space-y-6">
       <IntroOnce />
-      <PageHeader
-        title="Dashboard"
-        description={`${overview.firstName ? `Welcome back, ${overview.firstName}. ` : ""}${workspace.name}, as of ${asOf}.`}
-        actions={
-          <div className="flex flex-wrap items-center gap-2.5">
-            {data.hasProjects && (
-              <ButtonLink
-                href="/changes/new"
-                variant="outline"
-                leftIcon={<FileEdit className="w-4 h-4" aria-hidden="true" />}
-              >
-                New Change Request
-              </ButtonLink>
-            )}
-
-            <ButtonLink href="/projects/new" leftIcon={<Plus className="w-4 h-4" aria-hidden="true" />}>
-              New Project
-            </ButtonLink>
-          </div>
-        }
+      <WorkspaceOverview
+        workspaceName={workspace.name}
+        firstName={overview.firstName}
+        dateLabel={dateLabel}
+        summary={summary}
+        hasProjects={data.hasProjects}
+        canCreateProject={canManage}
+        scope={overview.scope}
+        charges={data.metrics.approvedChargesByCurrency}
       />
 
       {!data.hasProjects ? (
-        /* Brand New Workspace Empty State */
-        <div className="space-y-6">
+        <>
           <DashboardEmptyWorkspace />
           {data.recentActivity.length > 0 && (
             <ActivityFeed
@@ -77,55 +82,48 @@ export default async function DashboardPage() {
               emptyMessage="No activity recorded yet in this workspace."
             />
           )}
-        </div>
+        </>
       ) : (
-        <div className="space-y-4">
-          <DashboardMetricsGrid
+        <>
+          <MetricLedger
             metrics={data.metrics}
             deliverables={overview.deliverables}
-            thisMonth={overview.months[overview.months.length - 1]}
+            months={overview.months}
             longestWaitingDays={longestWaitingDays}
           />
 
-          <div className="grid grid-cols-1 gap-4 xl:grid-cols-3">
-            <div className="enter intro min-w-0 xl:col-span-2" style={{ "--i": 4 } as React.CSSProperties}>
+          {/* Source order is the phone order; wide screens put the chart under the attention list. */}
+          <div className="grid items-start gap-5 lg:gap-6 xl:grid-cols-12 xl:grid-rows-[auto_1fr]">
+            <div className="min-w-0 xl:col-span-7">
+              <AttentionCenter items={overview.attention} records={overview.records} canSend={canManage} />
+            </div>
+            <div className="min-w-0 space-y-5 lg:space-y-6 xl:col-span-5 xl:col-start-8 xl:row-span-2 xl:row-start-1">
+              <ChangePipeline requests={overview.records.changeRequests} />
+              <OpenDeliverables deliverables={overview.records.deliverables} progress={overview.deliverables} />
+            </div>
+            <div className="min-w-0 xl:col-span-7 xl:col-start-1">
               <ChangeActivityChart months={overview.months} />
             </div>
-            <div className="enter intro min-w-0" style={{ "--i": 5 } as React.CSSProperties}>
-              <AttentionPanel items={overview.attention} />
-            </div>
           </div>
 
-          <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
-            <div className="min-w-0">
-              <ProjectStatusPanel counts={overview.projectStatus} />
-            </div>
-            <div className="min-w-0">
-              <DeliverableProgressPanel progress={overview.deliverables} />
-            </div>
-            <div className="min-w-0 md:col-span-2 xl:col-span-1">
-              <ApprovedCharges metrics={data.metrics} />
-            </div>
-          </div>
+          <Reveal>
+            <ProjectControl
+              projects={overview.records.projects}
+              progress={overview.deliverablesByProject}
+              deliverables={overview.records.deliverables}
+              requests={overview.records.changeRequests}
+            />
+          </Reveal>
 
-          <div className="grid grid-cols-1 items-start gap-4 xl:grid-cols-3">
-            <div className="min-w-0 xl:col-span-2">
-              <DashboardRecentProjects
-                projects={data.recentProjects}
-                progress={overview.deliverablesByProject}
-              />
+          <Reveal className="grid items-start gap-5 lg:gap-6 xl:grid-cols-12">
+            <div className="min-w-0 xl:col-span-7">
+              <LatestRequests requests={overview.records.changeRequests} />
             </div>
-            <div className="min-w-0">
-              <ActivityFeed
-                activities={data.recentActivity.slice(0, 6)}
-                title="Recent Activity"
-                emptyMessage="No recent activity in this workspace."
-                viewAllHref="/activity"
-                linkResources
-              />
+            <div className="min-w-0 xl:col-span-5">
+              <ActivityTimeline activities={data.recentActivity} />
             </div>
-          </div>
-        </div>
+          </Reveal>
+        </>
       )}
     </div>
   );

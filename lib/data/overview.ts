@@ -6,13 +6,15 @@
  */
 
 import { cache } from "react";
-import { getAuthenticatedContext } from "./auth-context";
+import { getAuthenticatedContext, type MemberRole } from "./auth-context";
 import { calculateProjectRollup, type ApprovedVersionSnapshot } from "@/lib/domain/impact";
 import {
   bucketByMonth,
   buildAttentionItems,
   summarizeDeliverables,
+  summarizeScopeByCurrency,
   type AttentionItem,
+  type CurrencyScope,
   type ChangeEvent,
   type DeliverableProgress,
   type DeliverableState,
@@ -29,6 +31,13 @@ export interface WorkspaceProjectRef {
   currency: string;
   /** Includes deadline extensions from approved versions only. */
   revisedDeadline: string;
+  originalDeadline: string;
+  budgetMinor: number;
+  /** Sum of approved version snapshots. */
+  approvedExtraMinor: number;
+  /** Estimates currently waiting for a client decision. */
+  pendingMinor: number;
+  updatedAt: string;
 }
 
 export interface WorkspaceDeliverable {
@@ -84,6 +93,7 @@ interface ProjectRow {
   currency: string;
   budget_minor: number;
   original_deadline: string;
+  updated_at: string;
 }
 
 interface DeliverableRow {
@@ -136,7 +146,7 @@ export const getWorkspaceRecords = cache(async (): Promise<WorkspaceRecords> => 
 
   const projectsResult = await supabase
     .from("projects")
-    .select("id, name, client_name, status, currency, budget_minor, original_deadline")
+    .select("id, name, client_name, status, currency, budget_minor, original_deadline, updated_at")
     .eq("workspace_id", workspace.id)
     .order("name");
   if (projectsResult.error) {
@@ -187,6 +197,10 @@ export const getWorkspaceRecords = cache(async (): Promise<WorkspaceRecords> => 
     }
   }
 
+  const sentPrice = (row: ChangeRequestRow) =>
+    [...(row.change_request_versions ?? [])].sort((a, b) => b.version_number - a.version_number)[0]?.cost_minor ??
+    row.cost_minor;
+
   const projects: WorkspaceProjectRef[] = projectRows.map((project) => {
     const approved: ApprovedVersionSnapshot[] = requestRows
       .filter((row) => row.project_id === project.id)
@@ -220,6 +234,13 @@ export const getWorkspaceRecords = cache(async (): Promise<WorkspaceRecords> => 
       status: project.status,
       currency: project.currency,
       revisedDeadline: rollup.revisedDeadline,
+      originalDeadline: project.original_deadline,
+      budgetMinor: project.budget_minor,
+      approvedExtraMinor: rollup.approvedExtraMinor,
+      pendingMinor: requestRows
+        .filter((row) => row.project_id === project.id && row.status === "pending_approval")
+        .reduce((sum, row) => sum + sentPrice(row), 0),
+      updatedAt: project.updated_at,
     };
   });
 
@@ -284,10 +305,14 @@ export interface DashboardOverview {
   projectStatus: Record<ProjectStatus, number>;
   months: MonthBucket[];
   attention: AttentionItem[];
+  scope: CurrencyScope[];
+  records: WorkspaceRecords;
+  /** The signed-in member's role, to show only the actions they can take. */
+  role: MemberRole;
 }
 
 export async function getDashboardOverview(): Promise<DashboardOverview> {
-  const { supabase, user } = await getAuthenticatedContext();
+  const { supabase, user, role } = await getAuthenticatedContext();
   const [records, profile] = await Promise.all([
     getWorkspaceRecords(),
     supabase.from("profiles").select("full_name").eq("id", user.id).maybeSingle(),
@@ -327,5 +352,8 @@ export async function getDashboardOverview(): Promise<DashboardOverview> {
     projectStatus,
     months: bucketByMonth(events, now),
     attention: buildAttentionItems(records.projects, records.changeRequests, now),
+    scope: summarizeScopeByCurrency(records.projects),
+    records,
+    role,
   };
 }
