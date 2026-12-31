@@ -59,11 +59,11 @@ export function LandingWorkflowExample({ defaultTab = "agency" }: LandingWorkflo
   ];
 
   return (
-    <section id="workflow-example" className="scroll-mt-24 border-b border-line bg-canvas py-20 sm:py-28">
+    <section id="workflow-example" className="scroll-mt-20 bg-canvas py-16 sm:py-24">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
         <div className="max-w-3xl mx-auto text-center space-y-4 mb-10 sm:mb-14">
-          <h2 className="text-3xl sm:text-5xl font-extrabold text-ink tracking-tight">
+          <h2 className="headline text-3xl text-ink sm:text-[2.5rem]">
             See the Approval Workflow in Action
           </h2>
 
@@ -82,7 +82,7 @@ export function LandingWorkflowExample({ defaultTab = "agency" }: LandingWorkflo
           <div
             role="tablist"
             aria-label="Change request lifecycle steps"
-            className="grid w-full grid-cols-3 gap-1 rounded-2xl border border-line bg-surface p-1.5 sm:inline-flex sm:w-auto"
+            className="grid w-full grid-cols-3 gap-1 rounded-[2rem] bg-face p-1.5 sm:inline-flex sm:w-auto"
           >
             {steps.map((step) => {
               const isActive = activeStep === step.id;
@@ -94,9 +94,9 @@ export function LandingWorkflowExample({ defaultTab = "agency" }: LandingWorkflo
                   aria-selected={isActive}
                   type="button"
                   onClick={() => setActiveStep(step.id)}
-                  className={`flex min-h-11 items-center justify-center gap-2 rounded-xl px-2 py-2.5 text-center text-xs font-semibold transition-colors duration-150 sm:px-5 sm:text-sm ${
+                  className={`flex min-h-11 items-center justify-center gap-2 rounded-full px-2 py-2.5 text-center text-xs font-medium transition-colors duration-150 sm:px-5 sm:text-sm ${
                     isActive
-                      ? "bg-brand text-on-brand shadow-xs"
+                      ? "bg-ink text-canvas"
                       : "text-ink-2 hover:text-ink hover:bg-surface-2/60"
                   }`}
                 >
@@ -123,7 +123,7 @@ export function LandingWorkflowExample({ defaultTab = "agency" }: LandingWorkflo
                 transition={{ duration: 0.2, ease: "easeOut" }}
                 className="space-y-5"
               >
-                <Card className="rounded-2xl border-line shadow-sm overflow-hidden bg-surface">
+                <Card className="overflow-hidden">
                   <div className="p-4 sm:p-6 bg-deep text-on-deep flex flex-wrap items-center justify-between gap-3">
                     <div>
                       <span className="text-xs text-on-deep-2 font-semibold block">
@@ -229,7 +229,7 @@ export function LandingWorkflowExample({ defaultTab = "agency" }: LandingWorkflo
                         onClick={() => setActiveStep("pending")}
                         rightIcon={<ArrowRight aria-hidden="true" className="w-3.5 h-3.5" />}
                       >
-                        Publish &amp; Generate Link →
+                        Publish &amp; Generate Link
                       </Button>
                     </div>
                   </CardContent>
@@ -245,7 +245,7 @@ export function LandingWorkflowExample({ defaultTab = "agency" }: LandingWorkflo
                 transition={{ duration: 0.2, ease: "easeOut" }}
                 className="space-y-5"
               >
-                <Card className="rounded-2xl border-line shadow-sm overflow-hidden bg-surface">
+                <Card className="overflow-hidden">
                   <div className="p-4 sm:p-6 bg-deep text-on-deep flex flex-wrap items-center justify-between gap-3">
                     <div>
                       <span className="text-xs text-on-deep-2 font-semibold block">
@@ -275,7 +275,7 @@ export function LandingWorkflowExample({ defaultTab = "agency" }: LandingWorkflo
 
                       <div className="text-right">
                         <span className="text-xs text-ink-2 font-medium block">Proposed Charge</span>
-                        <span className="text-2xl font-extrabold text-ink font-mono">
+                        <span className="text-2xl font-semibold text-ink font-mono">
                           ₹50,000.00
                         </span>
                       </div>
@@ -343,7 +343,7 @@ export function LandingWorkflowExample({ defaultTab = "agency" }: LandingWorkflo
                         onClick={() => setActiveStep("client")}
                         rightIcon={<ArrowRight aria-hidden="true" className="w-3.5 h-3.5" />}
                       >
-                        Open Client Portal →
+                        Open Client Portal
                       </Button>
                     </div>
                   </CardContent>
@@ -359,14 +359,14 @@ export function LandingWorkflowExample({ defaultTab = "agency" }: LandingWorkflo
                 transition={{ duration: 0.2, ease: "easeOut" }}
                 className="space-y-5"
               >
-                <Card className="rounded-2xl border-line shadow-md overflow-hidden bg-surface">
+                <Card className="overflow-hidden">
                   {/* Clean, Non-Branded Client Header */}
                   <div className="p-5 sm:p-6 bg-deep text-on-deep">
                     <div className="flex items-center justify-between text-xs text-on-deep-2 pb-2 border-b border-on-deep/10">
                       <span className="font-medium">Apex Engineering Studio</span>
                       <span className="text-xs text-on-deep-2">Proposal Version 1</span>
                     </div>
-                    <h3 className="text-lg sm:text-xl font-extrabold text-on-deep mt-3">
+                    <h3 className="text-lg sm:text-xl font-semibold text-on-deep mt-3">
                       Scope Change Proposal: Cloud Logistics Platform
                     </h3>
                     <p className="text-xs text-on-deep-2 mt-1">
@@ -391,7 +391,7 @@ export function LandingWorkflowExample({ defaultTab = "agency" }: LandingWorkflo
                         <span className="text-xs font-medium text-ink-2 block">
                           Estimated Additional Cost
                         </span>
-                        <div className="text-2xl font-extrabold text-ink font-mono mt-1">
+                        <div className="text-2xl font-semibold text-ink font-mono mt-1">
                           ₹50,000.00
                         </div>
                         <span className="text-xs text-ink-2 block mt-1">
@@ -403,7 +403,7 @@ export function LandingWorkflowExample({ defaultTab = "agency" }: LandingWorkflo
                         <span className="text-xs font-medium text-ink-2 block">
                           Revised Delivery Date
                         </span>
-                        <div className="text-2xl font-extrabold text-ink mt-1">
+                        <div className="text-2xl font-semibold text-ink mt-1">
                           30 Nov 2026
                         </div>
                         <span className="text-xs text-warning-ink block mt-1 font-semibold">
@@ -439,12 +439,12 @@ export function LandingWorkflowExample({ defaultTab = "agency" }: LandingWorkflo
 
                           <div className="flex flex-wrap items-center gap-3 pt-1">
                             <Button
-                              variant="primary"
+                              variant="accent"
                               size="md"
                               disabled={!clientName.trim()}
                               onClick={() => setClientDecision("approved")}
                               leftIcon={<CheckCircle2 aria-hidden="true" className="w-4 h-4" />}
-                              className="bg-success hover:bg-success/90 focus-visible:ring-success"
+                              className="whitespace-normal"
                             >
                               Approve Proposal (₹50,000.00)
                             </Button>

@@ -4,11 +4,13 @@ import { createClient } from "@/lib/supabase/server";
 import {
   LandingHeader,
   LandingHero,
+  LandingAbout,
   LandingHowItWorks,
   LandingWorkflowExample,
   LandingBenefits,
   LandingPricing,
   LandingFAQ,
+  LandingCta,
   LandingFooter,
 } from "@/components/landing";
 
@@ -40,7 +42,7 @@ export default async function HomePage() {
   } = await supabase.auth.getUser();
 
   return (
-    <div className="min-h-screen flex flex-col bg-surface-2/60 text-ink selection:bg-brand-soft selection:text-brand-ink">
+    <div className="min-h-screen flex flex-col bg-canvas text-ink selection:bg-brand-soft selection:text-brand-ink">
       <a href="#main-content" className="skip-to-content">
         Skip to main content
       </a>
@@ -48,11 +50,13 @@ export default async function HomePage() {
 
       <main id="main-content" className="grow">
         <LandingHero />
+        <LandingAbout />
         <LandingHowItWorks />
         <LandingWorkflowExample />
         <LandingBenefits />
         <LandingPricing />
         <LandingFAQ />
+        <LandingCta />
       </main>
 
       <LandingFooter />

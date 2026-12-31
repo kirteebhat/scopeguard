@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
-import { ChevronDown } from "lucide-react";
+import { Plus } from "lucide-react";
 
 export function LandingFAQ() {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
@@ -34,49 +34,38 @@ export function LandingFAQ() {
   ];
 
   return (
-    <section id="faq" className="scroll-mt-24 border-b border-line bg-surface py-20 sm:py-28">
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Header */}
-        <div className="text-center space-y-4 mb-12 sm:mb-16">
-          <h2 className="text-3xl sm:text-5xl font-extrabold text-ink tracking-tight">
-            Common Questions & Answers
-          </h2>
-
-          <p className="text-base text-ink-2">
+    <section id="faq" className="scroll-mt-20 bg-canvas py-16 sm:py-24">
+      <div className="mx-auto grid max-w-6xl gap-8 px-4 sm:px-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]">
+        <div>
+          <h2 className="headline text-3xl text-ink">Common Questions & Answers</h2>
+          <p className="mt-4 text-sm text-ink-3">
             Everything you need to know about ScopeGuard approval workflows, security boundaries, and accounting rules.
           </p>
         </div>
 
         {/* Accordion List */}
-        <div className="divide-y divide-line border-y border-line">
+        <div className="space-y-1.5">
           {faqs.map((faq, idx) => {
             const isOpen = openIndex === idx;
 
             return (
-              <div key={idx} className="py-5 sm:py-6">
-                <button
-                  type="button"
-                  onClick={() => setOpenIndex(isOpen ? null : idx)}
-                  className="w-full flex items-center justify-between text-left gap-4 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand rounded-lg p-1 group"
-                  aria-expanded={isOpen}
-                >
-                  <span className="text-base sm:text-lg font-bold text-ink group-hover:text-brand transition-colors">
-                    {faq.q}
-                  </span>
-                  <div
-                    className={`w-7 h-7 rounded-full bg-surface-2 flex items-center justify-center shrink-0 transition-transform duration-200 ${
-                      isOpen ? "rotate-180 bg-brand-soft text-brand" : "text-ink-2"
-                    }`}
+              <div key={faq.q} className="rounded-2xl bg-face px-5 py-4 sm:px-6">
+                <h3>
+                  <button
+                    type="button"
+                    onClick={() => setOpenIndex(isOpen ? null : idx)}
+                    className="flex min-h-9 w-full items-center justify-between gap-4 rounded-lg text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-brand"
+                    aria-expanded={isOpen}
                   >
-                    <ChevronDown aria-hidden="true" className="w-4 h-4" />
-                  </div>
-                </button>
+                    <span className="text-sm font-medium text-ink sm:text-base">{faq.q}</span>
+                    <Plus
+                      aria-hidden="true"
+                      className={`h-5 w-5 shrink-0 text-ink-3 transition-transform duration-200 ease-out ${isOpen ? "rotate-45" : ""}`}
+                    />
+                  </button>
+                </h3>
 
-                {isOpen && (
-                  <div className="mt-3.5 pr-8 text-sm text-ink-2 leading-relaxed enter">
-                    {faq.a}
-                  </div>
-                )}
+                {isOpen && <p className="enter mt-3 pr-8 text-sm leading-relaxed text-ink-2">{faq.a}</p>}
               </div>
             );
           })}
@@ -85,4 +74,3 @@ export function LandingFAQ() {
     </section>
   );
 }
-

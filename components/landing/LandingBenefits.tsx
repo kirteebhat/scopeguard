@@ -9,41 +9,42 @@ import {
   FileCheck,
   Cpu,
 } from "lucide-react";
+import { Reveal } from "@/components/marketing/Reveal";
 
 export function LandingBenefits() {
   const benefits = [
     {
-      icon: <Zap aria-hidden="true" className="w-5 h-5 text-brand" />,
+      Icon: Zap,
       title: "Zero Client Friction",
       description:
         "Clients review and authorize change proposals on any mobile browser without creating an account, remembering a password, or downloading an app.",
     },
     {
-      icon: <FileCheck aria-hidden="true" className="w-5 h-5 text-brand" />,
+      Icon: FileCheck,
       title: "Immutable Audit Snapshots",
       description:
         "Approved proposals are permanently frozen into immutable database snapshots. Scope specifications, costs, and deadlines cannot be altered retroactively.",
     },
     {
-      icon: <Cpu aria-hidden="true" className="w-5 h-5 text-brand" />,
+      Icon: Cpu,
       title: "Integer-Precision Financial Math",
       description:
         "Monetary values are stored exclusively as integer minor units (paise/cents) with deterministic half-up rounding, eliminating floating-point rounding errors.",
     },
     {
-      icon: <Coins aria-hidden="true" className="w-5 h-5 text-brand" />,
+      Icon: Coins,
       title: "Multi-Currency Segregation",
       description:
         "In accordance with sound accounting principles, amounts in USD, EUR, INR, and GBP are aggregated and displayed strictly grouped by currency, never summed across exchange rates.",
     },
     {
-      icon: <Lock aria-hidden="true" className="w-5 h-5 text-brand" />,
+      Icon: Lock,
       title: "Strict Boundary Isolation",
       description:
         "Private agency notes, margin calculations, and internal discussions are completely isolated and stripped before generating client-facing proposal payloads.",
     },
     {
-      icon: <ShieldCheck aria-hidden="true" className="w-5 h-5 text-brand" />,
+      Icon: ShieldCheck,
       title: "Atomic Concurrency Locking",
       description:
         "Database-level atomic row locking prevents race conditions and accidental duplicate decisions if a client double-clicks or opens multiple browser tabs.",
@@ -51,29 +52,38 @@ export function LandingBenefits() {
   ];
 
   return (
-    <section id="benefits" className="scroll-mt-24 border-b border-line bg-surface py-20 sm:py-28">
-      <div className="mx-auto grid max-w-7xl gap-12 px-4 sm:px-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.6fr)] lg:px-8">
-        <div className="lg:sticky lg:top-28 lg:self-start">
-          <h2 className="text-3xl font-extrabold tracking-tight text-ink sm:text-5xl">
-            Built for Real Agency Workflows
-          </h2>
-          <p className="mt-4 text-base text-ink-2 sm:text-lg">
+    <section id="benefits" className="scroll-mt-20 bg-canvas py-16 sm:py-24">
+      <div className="mx-auto max-w-5xl px-4 sm:px-6">
+        <Reveal className="max-w-2xl">
+          <h2 className="headline text-2xl text-ink sm:text-[2rem]">Built for Real Agency Workflows</h2>
+          <p className="reveal-late mt-4 text-sm text-ink-3">
             Engineered with strict security boundaries, financial precision, and zero fluff to keep your client relationships transparent and professional.
           </p>
-        </div>
+        </Reveal>
 
-        <ul className="divide-y divide-line border-y border-line">
-          {benefits.map((benefit) => (
-            <li key={benefit.title} className="flex gap-4 py-6 sm:gap-6">
-              <span
+        <ul className="mt-10 space-y-6">
+          {benefits.map(({ Icon, title, description }, index) => (
+            <li
+              key={title}
+              // Each card sticks a little lower than the one before, so the pile stays visible.
+              className="panel grid bg-surface [@media(min-width:768px)_and_(min-height:640px)]:sticky md:grid-cols-2"
+              style={{ top: `${5 + index * 0.6}rem`, backgroundColor: "rgb(var(--canvas))" }}
+            >
+              <div
                 aria-hidden="true"
-                className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-brand-soft"
+                className={`m-0.5 flex min-h-[11rem] items-center justify-center rounded-2xl md:min-h-[14rem] ${
+                  index % 2 === 0 ? "bg-deep text-on-deep" : "bg-face text-ink"
+                }`}
               >
-                {benefit.icon}
-              </span>
-              <div className="min-w-0">
-                <h3 className="text-lg font-bold text-ink">{benefit.title}</h3>
-                <p className="mt-1.5 text-sm leading-relaxed text-ink-2">{benefit.description}</p>
+                <span
+                  className={`flex h-24 w-24 items-center justify-center rounded-full border ${index % 2 === 0 ? "border-on-deep/20" : "border-line-strong/50"}`}
+                >
+                  <Icon className={`h-10 w-10 ${index % 2 === 0 ? "text-mint" : "text-sun"}`} strokeWidth={1.5} />
+                </span>
+              </div>
+              <div className="flex flex-col justify-center p-6 sm:p-8">
+                <h3 className="text-xl leading-snug text-accent">{title}</h3>
+                <p className="mt-3 text-sm leading-relaxed text-ink-2">{description}</p>
               </div>
             </li>
           ))}

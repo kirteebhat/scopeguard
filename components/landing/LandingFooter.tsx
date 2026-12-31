@@ -4,13 +4,13 @@ import { Shield } from "lucide-react";
 
 export function LandingFooter() {
   return (
-    <footer className="bg-deep text-on-deep-2 py-12 sm:py-16 border-t border-on-deep/10">
+    <footer className="overflow-hidden border-t border-on-deep/10 bg-deep pt-12 text-on-deep-2 sm:pt-16">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
         <div className="grid grid-cols-1 md:grid-cols-4 gap-8 lg:gap-12">
           {/* Brand Column */}
           <div className="md:col-span-1 space-y-3">
             <Link href="/" className="flex items-center gap-2.5 text-on-deep">
-              <div className="w-8 h-8 rounded-lg bg-brand flex items-center justify-center text-on-brand">
+              <div className="flex h-8 w-8 items-center justify-center rounded-full bg-on-deep text-deep">
                 <Shield aria-hidden="true" className="w-4 h-4" />
               </div>
               <span className="text-base font-bold tracking-tight text-on-deep" translate="no">
@@ -24,9 +24,9 @@ export function LandingFooter() {
 
           {/* Product Links */}
           <div className="space-y-3">
-            <h4 className="text-xs font-bold text-faint">
+            <h3 className="text-xs font-bold text-on-deep">
               Product
-            </h4>
+            </h3>
             <ul className="space-y-2 text-xs">
               <li>
                 <a href="#how-it-works" className="hover:text-on-deep transition-colors">
@@ -58,9 +58,9 @@ export function LandingFooter() {
 
           {/* Account & App Links */}
           <div className="space-y-3">
-            <h4 className="text-xs font-bold text-faint">
+            <h3 className="text-xs font-bold text-on-deep">
               Platform
-            </h4>
+            </h3>
             <ul className="space-y-2 text-xs">
               <li>
                 <Link href="/signup" className="hover:text-on-deep transition-colors">
@@ -87,9 +87,9 @@ export function LandingFooter() {
 
           {/* Security & Governance */}
           <div className="space-y-3">
-            <h4 className="text-xs font-bold text-faint">
+            <h3 className="text-xs font-bold text-on-deep">
               Security & Privacy
-            </h4>
+            </h3>
             <ul className="space-y-2 text-xs text-on-deep-2">
               <li>• Row-Level Security (RLS) Default Deny</li>
               <li>• Cryptographic 14-Day Bearer Tokens</li>
@@ -110,6 +110,13 @@ export function LandingFooter() {
           </p>
         </div>
       </div>
+      <p
+        aria-hidden="true"
+        translate="no"
+        className="pointer-events-none mt-8 select-none whitespace-nowrap text-center text-[17.5vw] font-medium leading-[0.72] tracking-[-0.05em] text-on-deep/15"
+      >
+        ScopeGuard
+      </p>
     </footer>
   );
 }

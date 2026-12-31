@@ -3,6 +3,7 @@
 import React from "react";
 import { Check, Info } from "lucide-react";
 import { ButtonLink } from "@/components/ui/ButtonLink";
+import { Reveal } from "@/components/marketing/Reveal";
 
 export function LandingPricing() {
   const tiers = [
@@ -39,7 +40,7 @@ export function LandingPricing() {
       ctaText: "Start Pro Trial",
       ctaHref: "/signup",
       popular: true,
-      variant: "primary" as const,
+      variant: "accent" as const,
     },
     {
       name: "Agency",
@@ -79,7 +80,7 @@ export function LandingPricing() {
   ];
 
   return (
-    <section id="pricing" className="scroll-mt-24 border-b border-line bg-canvas py-20 sm:py-28">
+    <section id="pricing" className="scroll-mt-20 bg-canvas py-16 sm:py-24">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
         <div className="max-w-3xl mx-auto text-center space-y-4 mb-10 sm:mb-14">
@@ -88,7 +89,7 @@ export function LandingPricing() {
             <span>Launch Hypotheses · Payments Not Yet Connected</span>
           </div>
 
-          <h2 className="text-3xl sm:text-5xl font-extrabold text-ink tracking-tight">
+          <h2 className="headline text-3xl text-ink sm:text-[2.5rem]">
             Transparent, Predictable Pricing
           </h2>
 
@@ -104,45 +105,42 @@ export function LandingPricing() {
         </div>
 
         {/* Pricing Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8">
-          {tiers.map((tier) => (
-            <div
+        <div className="grid grid-cols-1 gap-2 pt-3 md:grid-cols-2 lg:grid-cols-4">
+          {tiers.map((tier, index) => (
+            <Reveal
               key={tier.name}
-              className={`relative p-6 sm:p-7 rounded-2xl bg-surface border transition-[border-color,box-shadow] duration-200 flex flex-col justify-between ${
-                tier.popular
-                  ? "border-brand shadow-md ring-1 ring-brand"
-                  : "border-line shadow-xs hover:border-line-strong/70"
-              }`}
+              delay={index * 90}
+              className={`relative flex flex-col justify-between p-6 ${tier.popular ? "panel-deep" : "panel"}`}
             >
               {tier.popular && (
-                <div className="absolute -top-3 left-1/2 -translate-x-1/2 px-3 py-0.5 rounded-full bg-brand text-on-brand text-xs font-bold shadow-xs">
+                <div className="absolute -top-3 left-6 rounded-full bg-brand px-3 py-0.5 text-xs font-medium text-on-brand">
                   Most Popular
                 </div>
               )}
 
               <div className="space-y-5">
                 <div>
-                  <h3 className="text-lg font-bold text-ink">{tier.name}</h3>
-                  <p className="text-xs text-ink-2 mt-1 min-h-[32px]">{tier.description}</p>
+                  <h3 className={`text-lg font-semibold ${tier.popular ? "text-on-deep" : "text-ink"}`}>{tier.name}</h3>
+                  <p className={`mt-1 min-h-[40px] text-xs ${tier.popular ? "text-on-deep-2" : "text-ink-3"}`}>{tier.description}</p>
                 </div>
 
-                <div className="pt-2 pb-3 border-b border-divider">
+                <div>
                   <div className="flex items-baseline gap-1">
-                    <span className="text-3xl sm:text-4xl font-extrabold text-ink font-mono tracking-tight">
+                    <span className={`text-3xl font-medium tracking-tight tabular-nums sm:text-4xl ${tier.popular ? "text-on-deep" : "text-ink"}`}>
                       {tier.price}
                     </span>
                     {tier.price !== "Custom" && (
-                      <span className="text-xs text-ink-2 font-medium">/{tier.period.split(" ")[1] || "mo"}</span>
+                      <span className={`text-xs ${tier.popular ? "text-on-deep-2" : "text-ink-3"}`}>/{tier.period.split(" ")[1] || "mo"}</span>
                     )}
                   </div>
-                  <span className="text-xs text-ink-2 font-medium block mt-0.5 capitalize">{tier.period}</span>
+                  <span className={`mt-0.5 block text-xs capitalize ${tier.popular ? "text-on-deep-2" : "text-ink-3"}`}>{tier.period}</span>
                 </div>
 
                 {/* Features List */}
-                <ul className="space-y-2.5 text-xs text-ink-2">
-                  {tier.features.map((feature, idx) => (
-                    <li key={idx} className="flex items-start gap-2.5">
-                      <Check aria-hidden="true" className="w-4 h-4 text-success shrink-0 mt-0.5" />
+                <ul className={`space-y-2.5 text-xs ${tier.popular ? "text-on-deep-2" : "text-ink-2"}`}>
+                  {tier.features.map((feature) => (
+                    <li key={feature} className="flex items-start gap-2.5">
+                      <Check aria-hidden="true" className="mt-0.5 h-4 w-4 shrink-0 text-mint" />
                       <span>{feature}</span>
                     </li>
                   ))}
@@ -150,17 +148,12 @@ export function LandingPricing() {
               </div>
 
               {/* Action Button */}
-              <div className="pt-6 mt-6 border-t border-divider">
-                <ButtonLink
-                  href={tier.ctaHref}
-                  variant={tier.variant}
-                  size="md"
-                  className="w-full justify-center text-xs font-semibold"
-                >
+              <div className="pt-6">
+                <ButtonLink href={tier.ctaHref} variant={tier.variant} size="md" className="w-full">
                   {tier.ctaText}
                 </ButtonLink>
               </div>
-            </div>
+            </Reveal>
           ))}
         </div>
       </div>
